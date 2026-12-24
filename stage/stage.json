@@ -1,0 +1,4 @@
+{
+  "about": "The part of the picture every video shares: the frame, timing, captions, labels, and scene checks. Change the version whenever a file in this folder changes.",
+  "version": "1.16.0"
+}

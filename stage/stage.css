@@ -1,0 +1,250 @@
+/* Where things sit in the frame, the same for every style. Fonts and colors come from the style's look.css. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+#root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+/* The picture the world draws fills the frame. */
+#root > .clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+.leaders {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+}
+.tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+/* Captions stay clear of the column of like and share buttons the apps draw right of about 930 px,
+   and stay centered. A long phrase wraps to a second line. */
+.captions {
+  position: absolute;
+  left: 150px;
+  right: 150px;
+  bottom: 340px;
+  height: 190px;
+}
+/* In a clip the captions keep their place and aren't drawn: the video that plays the clip draws them over it. */
+.overlay[data-in="video"] :is(.captions, .shade) {
+  visibility: hidden;
+}
+.line {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  text-align: center;
+}
+/* A state label: the part's name and, on a second line, the word for the state the part is in, such as Locked
+   or Free. Every state word sits in the same cell and only the current one shows, so the label keeps its size
+   when the state changes. A change rolls up, as on a counter drum. */
+.tag.stated {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+.tag .state {
+  display: inline-grid;
+  justify-items: center;
+}
+.tag .state > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.tag .state > span.now {
+  visibility: visible;
+}
+/* While the word rolls over to the next state, the cell shows one line only, like the window of a counter. */
+.tag .state.rolling {
+  clip-path: inset(0);
+}
+/* A counter: a plate of its own in the bottom right corner of the safe box, the number large and the unit under
+   it. The number rolls from one value to the next in a window one digit high, as a state word does. The window
+   always clips: a clip-path that comes and goes makes the engine read two numbers in one place. */
+.counter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.counter .digits {
+  display: inline-grid;
+  justify-items: center;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.counter .digits > span {
+  grid-area: 1 / 1;
+}
+/* A readout: the counter's plate, mirrored, in the bottom left corner of the safe box, the number large and the
+   unit under it. The number cell also holds, hidden, the widest value the readout will show, so the plate keeps
+   its width while the number changes. */
+.readout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.readout .digits {
+  display: inline-grid;
+  justify-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.readout .digits > span {
+  grid-area: 1 / 1;
+}
+.readout .digits > .widest {
+  visibility: hidden;
+}
+/* The unit words share one cell, like state words: the plate keeps the width of the longest. */
+.counter .unit {
+  display: inline-grid;
+  justify-items: center;
+}
+.counter .unit > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.counter .unit > span.now {
+  visibility: visible;
+}
+/* A measure: its plate is a label's tag with the number and the unit in one line, in place of the part's name. */
+.tag.measured .reading {
+  white-space: nowrap;
+}
+.tag.measured .reading .value {
+  font-variant-numeric: tabular-nums;
+}
+/* Text in its own place: a big number, a board, a scale, a title, a story line, a fact card, two sides. Where it
+   stands is placed.js's, from the places in frame.js; how it looks is the style's, in look.css. A big number: the
+   number and its unit in a row, the note under them. A board and a fact card: one line under the other. Lines keep
+   to the side of the frame their place is at. */
+.placed {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.placed[data-side="left"] {
+  align-items: flex-start;
+}
+.placed[data-side="right"] {
+  align-items: flex-end;
+}
+.placed.number .figure {
+  display: flex;
+  align-items: baseline;
+}
+.placed.number .digits {
+  font-variant-numeric: tabular-nums;
+}
+/* Words that break into balanced lines within the width of their place rather than shrink: a title, a story line,
+   the name and the outcome of a side. */
+.placed.wraps {
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+}
+/* A scale: the share of the full bar as a number, the word, and the bar under them. The number rolls from one
+   value to the next in a window one digit high, as a counter's does, and keeps the width of the widest. The bar
+   fills from its start. */
+.placed.scale .digits {
+  position: relative;
+  display: inline-grid;
+  justify-items: start;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.placed.scale .digits > span {
+  grid-area: 1 / 1;
+}
+.placed.scale .digits > .widest {
+  visibility: hidden;
+}
+.placed.scale .bar {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.placed.scale .fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+}
+/* A side: the outcome has a line of its own under the name, which opens downwards at the moment of the outcome. */
+.placed.side .side-open {
+  display: block;
+  overflow: hidden;
+  text-align: center;
+}
+.placed.side .side-open > .side-outcome {
+  display: inline-block;
+}
+/* A number in an outcome takes the outcome's own color, in every style: the color a style gives numbers elsewhere
+   would paint the side that loses like the side that wins, or vanish on the outcome's plate. */
+.placed.side .value {
+  color: inherit;
+}
+/* A step number: a round plate on the part's point, in place of the label's dot. */
+.step {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* A window on a screen of a part or on a card: its ready elements stand where the window's grid puts them. How they
+   look is the style's, under .screen in look.css. */
+.screen .el {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+.screen .align-center { text-align: center; align-items: center; }
+.screen .align-right { text-align: right; align-items: flex-end; }
+.screen .valign-middle { justify-content: center; }
+.screen .valign-bottom { justify-content: flex-end; }
+.placed.window {
+  display: block;
+  white-space: normal;
+}

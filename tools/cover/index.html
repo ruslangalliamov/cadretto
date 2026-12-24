@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Cover</title>
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="cover.css" />
+    <link rel="stylesheet" href="look.css" />
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="cover"
+      data-start="0"
+      data-duration="1"
+      data-width="1080"
+      data-height="1920"
+      data-no-timeline
+    >
+      <div class="backdrop"></div>
+      <div id="object" class="clip" data-start="0" data-duration="1" data-track-index="1">
+        <img id="frame" src="frame.png" alt="" />
+      </div>
+      <h1 id="hook" class="clip" data-start="0" data-duration="1" data-track-index="2"></h1>
+    </div>
+    <script type="module" src="cover.js"></script>
+  </body>
+</html>

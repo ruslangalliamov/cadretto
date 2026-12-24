@@ -1,0 +1,28 @@
+/* The cover in Glass Mechanism: the dark studio of the videos, the hook in Inter Tight, white with gold words.
+   The system's cover layout places them; this file gives only their look. */
+/* The ground a cover's frame stands on, as look.js draws it. */
+:root {
+  --ground: #090c12;
+}
+html,
+body {
+  background: #07090f;
+}
+/* The same soft light behind the object as the video's backdrop. */
+.backdrop {
+  background: radial-gradient(ellipse 820px 900px at 50% 64%, #222b3a 0%, #0f141c 55%, #06080c 100%);
+}
+/* Lighten keeps the metal and the glass edges and drops the frame's own dark background. */
+#object {
+  mix-blend-mode: lighten;
+}
+#hook {
+  font-family: "Inter Tight", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #f4f6fa;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+}
+#hook em {
+  color: #ffbf45;
+}

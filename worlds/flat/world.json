@@ -1,0 +1,8 @@
+{
+  "id": "flat",
+  "name": "Flat",
+  "about": "A flat picture on a page: text, numbers, charts, icons, and windows placed on a grid, with no camera, depth, or floor. The scene describes them as data and the world draws them. Change the version whenever a file in this folder changes.",
+  "version": "1.10.2",
+  "coverArea": "safe",
+  "picture": "<div id=\"flat\" class=\"clip flat\" data-start=\"0\" data-duration=\"10\" data-track-index=\"1\" data-layout-allow-overflow></div>"
+}

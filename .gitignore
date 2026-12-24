@@ -1,0 +1,21 @@
+# Keys stay on this computer
+.env
+.env.*
+!.env.example
+
+# Installed by npm install
+node_modules/
+
+# Each channel's videos stay on this computer. The rest of a channel folder can be kept in git, and so can your
+# custom styles in library/custom-styles/.
+channels/*/projects/
+
+# Files the agent needs only while it works
+.work/
+
+# The video engine's own notes, and logs
+.hyperframes/
+*.log
+
+# macOS
+.DS_Store

@@ -1,0 +1,279 @@
+/* The look of the text layer: the font, the colors, and the shade behind the captions.
+   Where the captions and labels sit is the stage's, in stage.css. */
+html,
+body {
+  background: #07090f;
+}
+.overlay {
+  font-family: "Inter Tight", sans-serif;
+  color: #f4f6fa;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 46%, transparent 42%, rgba(3, 5, 9, 0.72) 100%);
+}
+.shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 720px;
+  background: linear-gradient(transparent, rgba(5, 7, 12, 0.9) 42%);
+}
+.leaders polyline {
+  fill: none;
+  stroke: #ffd591;
+  stroke-width: 3;
+}
+.leaders circle {
+  fill: #ffd591;
+}
+.tag {
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: rgba(12, 16, 24, 0.86);
+  border: 2px solid rgba(255, 213, 145, 0.7);
+  font-size: 34px;
+  font-weight: 800;
+}
+/* The label of an imagined part, one that shows what would go wrong: red, where the others are gold. */
+.leaders polyline.imagined {
+  stroke: #ff7a5c;
+}
+.leaders circle.imagined {
+  fill: #ff7a5c;
+}
+.tag.imagined {
+  border-color: rgba(255, 110, 80, 0.85);
+}
+/* The state word of a state label, such as Locked or Free: gold, like the leader, so it reads as what changes. */
+.tag .state {
+  color: #ffd591;
+}
+.tag.imagined .state {
+  color: #ff9a80;
+}
+/* A counter's plate and a readout's: the same plate as a label's, and the same as each other, so the two stand as
+   a pair. The number gold, like a state word, the unit white. */
+.counter,
+.readout {
+  padding: 10px 26px 14px;
+  border-radius: 14px;
+  background: rgba(12, 16, 24, 0.86);
+  border: 2px solid rgba(255, 213, 145, 0.7);
+  font-weight: 800;
+}
+.counter .digits,
+.readout .digits {
+  font-size: 92px;
+  line-height: 1.05;
+  color: #ffd591;
+}
+.counter .unit,
+.readout .unit {
+  font-size: 32px;
+  color: #f4f6fa;
+}
+.counter.imagined,
+.readout.imagined {
+  border-color: rgba(255, 110, 80, 0.85);
+}
+.counter.imagined .digits,
+.readout.imagined .digits {
+  color: #ff9a80;
+}
+/* A measure, as on a technical drawing: the leader's line with gold arrowheads, and on a label's plate the number
+   gold, like a state word, the unit white. The line, the arrowheads, the number and its plate are half as large
+   again as a label's, so a measure reads at the width of a phone and stands out from the labels beside it. */
+.leaders .measure polygon {
+  fill: #ffd591;
+}
+.leaders .measure.imagined polyline {
+  stroke: #ff7a5c;
+}
+.leaders .measure.imagined polygon {
+  fill: #ff7a5c;
+}
+.tag.measured {
+  padding: 12px 27px;
+  border-radius: 18px;
+  border-width: 3px;
+  font-size: 51px;
+}
+.leaders .measure polyline {
+  stroke-width: 4.5;
+}
+.tag.measured .value {
+  color: #ffd591;
+}
+.tag.measured .unit {
+  color: #f4f6fa;
+}
+/* Text in its own place: a big number and a board. Numbers gold, like a counter's; words white. A big number stands
+   large over the picture, without a plate: a dark outline under each sign and a tight dark shadow keep it clear of
+   any picture behind it, light or dark. A board stands on a plate of a label's kind, its text, padding, border and
+   corners half as large again as a label's. */
+.placed {
+  font-weight: 800;
+  color: #f4f6fa;
+}
+.placed.number {
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9), 0 0 22px rgba(0, 0, 0, 0.8);
+}
+.placed.number .digits,
+.placed .value {
+  color: #ffd591;
+}
+.placed.number .digits {
+  font-size: 200px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.placed.number .unit {
+  font-size: 68px;
+  margin-left: 20px;
+}
+.placed.number .note {
+  font-size: 46px;
+  color: rgba(244, 246, 250, 0.86);
+}
+.placed.number .digits,
+.placed.number .unit,
+.placed.number .note {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 12px rgba(5, 7, 12, 0.92);
+}
+.placed.number .unit {
+  -webkit-text-stroke-width: 8px;
+}
+.placed.number .note {
+  -webkit-text-stroke-width: 7px;
+}
+.placed.board {
+  padding: 15px 33px 18px;
+  border-radius: 21px;
+  background: rgba(12, 16, 24, 0.86);
+  border: 3px solid rgba(255, 213, 145, 0.7);
+}
+.placed.board .row {
+  font-size: 60px;
+  line-height: 1.25;
+}
+/* A step number: a gold number in a round plate on the part's point, in place of the label's dot. The plate is a
+   label's, half as large again, with a brighter rim, so the order reads at the width of a phone. */
+.step {
+  box-sizing: border-box;
+  min-width: 82px;
+  height: 82px;
+  padding: 0 14px 3px;
+  border-radius: 41px;
+  background: rgba(12, 16, 24, 0.86);
+  border: 3px solid rgba(255, 213, 145, 0.85);
+  color: #ffd591;
+  font-size: 51px;
+  font-weight: 800;
+  line-height: 1;
+}
+.step.imagined {
+  border-color: rgba(255, 110, 80, 0.85);
+  color: #ff9a80;
+}
+/* A scale: a readout's plate in the bottom left corner. The share of the full bar large and gold, the word white
+   under it, and under that the bar: a dark groove with a thin gold edge that fills gold. */
+.placed.scale {
+  padding: 10px 26px 20px;
+  border-radius: 14px;
+  background: rgba(12, 16, 24, 0.86);
+  border: 2px solid rgba(255, 213, 145, 0.7);
+}
+.placed.scale .digits {
+  font-size: 92px;
+  line-height: 1.05;
+  color: #ffd591;
+}
+.placed.scale .word {
+  font-size: 48px;
+  line-height: 1.2;
+}
+.placed.scale .bar {
+  width: 330px;
+  height: 36px;
+  margin-top: 12px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 213, 145, 0.45);
+}
+.placed.scale .fill {
+  background: #ffd591;
+}
+/* A title, large and gold at the top, and a story line, white in the captions' size: neither has a plate. As on a
+   big number, a dark outline under each sign and a tight dark shadow keep them clear of any picture behind. */
+.placed.title,
+.placed.story {
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9), 0 0 22px rgba(0, 0, 0, 0.8);
+}
+.placed.title .words,
+.placed.story .words {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 10px rgba(5, 7, 12, 0.92);
+}
+.placed.title .words {
+  font-size: 104px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #ffd591;
+}
+.placed.story .words {
+  font-size: 68px;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  -webkit-text-stroke-width: 8px;
+}
+/* A fact card and two sides: plates of a board's kind, half as large again as a label's. The thing's name gold on a
+   card, its lines white with any number gold. A side's name white, and its outcome white, or gold for the side that
+   wins. */
+.placed.fact,
+.placed.side {
+  padding: 12px 27px 15px;
+  border-radius: 18px;
+  background: rgba(12, 16, 24, 0.86);
+  border: 3px solid rgba(255, 213, 145, 0.7);
+}
+.placed.fact .name {
+  font-size: 51px;
+  line-height: 1.15;
+  color: #ffd591;
+}
+.placed.fact .row {
+  font-size: 44px;
+  line-height: 1.28;
+  font-weight: 700;
+}
+.placed.side {
+  padding: 12px 30px 15px;
+  line-height: 1.2;
+}
+.placed.side .side-name,
+.placed.side .side-outcome {
+  font-size: 51px;
+}
+.placed.side.wins .side-outcome {
+  color: #ffd591;
+}
+.line {
+  gap: 0 16px;
+  font-size: 68px;
+  line-height: 1.14;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: rgba(244, 246, 250, 0.55);
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.95);
+}
+.line .said {
+  color: #f4f6fa;
+}
+.line .on {
+  color: #ffc857;
+}

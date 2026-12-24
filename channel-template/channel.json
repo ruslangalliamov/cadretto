@@ -1,0 +1,4 @@
+{
+  "about": "Settings for the tools. All are optional: \"style\", a folder in library/system-styles or library/custom-styles; \"voice\", a voice of your ElevenLabs account, as its \"id\" and \"name\"; \"language\", such as \"en\"; \"checks\", what the scene checks measure for this channel besides defects. What you write in the sections comes first.",
+  "name": "My channel"
+}

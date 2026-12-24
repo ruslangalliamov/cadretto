@@ -1,0 +1,7 @@
+{
+  "id": "solid",
+  "name": "Solid",
+  "about": "3D parts, a camera that moves around them, and a floor for them to stand on. Change the version whenever a file in this folder changes.",
+  "version": "1.25.3",
+  "picture": "<canvas id=\"gl\" class=\"clip\" data-start=\"0\" data-duration=\"10\" data-track-index=\"1\" data-layout-allow-overflow></canvas>"
+}

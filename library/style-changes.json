@@ -1,0 +1,6 @@
+{
+  "about": "What has to change in a style that was made for an earlier version, newest last. A line is added when a change to the stage, a world, or the cover layout makes a style that worked need a change, and the first number of that version goes up with it. A line: { \"version\": \"2.0.0\", \"change\": \"what to change in the style, in one or two sentences, and where to read about it\" }. The cover layout's lines go under the stage. node tools/styles.mjs reads this file.",
+  "stage": [],
+  "flat": [],
+  "solid": []
+}
