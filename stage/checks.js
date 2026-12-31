@@ -17,7 +17,7 @@
 //               at once.
 // A world may know more, such as the solid world's surface and main, and says so in its own checks.
 import { APPS } from "./frame.js";
-import { labelNeeds } from "./overlay.js";
+import { CAPTION_SLACK, labelNeeds } from "./overlay.js";
 
 // What each kind of text in its own place is called in the checks' messages.
 const KIND_NAMES = { number: "a big number", board: "a board", scale: "a scale", title: "a title", story: "a story line", fact: "a fact card", sides: "two sides" };
@@ -872,6 +872,23 @@ export function audit({ timing: TIMING, world, overlay, display, pose, frame }) 
     const said = run.caption ? ` ("${run.text}")` : "";
     const fix = run.caption ? "Keep the captions where the stage puts them: the style's look.css moves them." : "Move the part's point, or the camera, so the text stands clear of the edge.";
     errors.push(`${run.what}${said} ${run.caption ? "stand" : "stands"} under ${run.app}' ${run.zone} ${when}, where the app covers it.${more} ${fix}`);
+  }
+
+  // Captions out of their place. The stage breaks a phrase into rows, and a long one into two captions, so that it fits.
+  // What still doesn't is a single word wider than the place, or letters or rows too tall for it. Each caption is looked
+  // at as it comes on: a short one can fall between the samples above.
+  const outOfPlace = [];
+  for (const time of overlay.captionTimes()) {
+    const drawn = pose(time).captions;
+    if (!drawn) continue;
+    const { text, box, place } = drawn;
+    if (box.left < place.left - CAPTION_SLACK || box.right > place.right + CAPTION_SLACK) outOfPlace.push({ time, text, how: `${Math.round(box.right - box.left)} px wide, and the place is ${Math.round(place.right - place.left)}` });
+    else if (box.top < place.top - CAPTION_SLACK || box.bottom > place.bottom + CAPTION_SLACK) outOfPlace.push({ time, text, how: `${Math.round(box.bottom - box.top)} px tall, and the place is ${Math.round(place.bottom - place.top)}` });
+  }
+  if (outOfPlace.length) {
+    const [first, ...others] = outOfPlace;
+    const more = others.length ? ` So do ${others.length} more: ${others.slice(0, 6).map((item) => `"${item.text}" at ${at(item.time)}`).join(", ")}${others.length > 6 ? ", and so on" : ""}.` : "";
+    errors.push(`The captions "${first.text}" at ${at(first.time)} stand out of their place in the frame: they are ${first.how}.${more} Set smaller captions in the style's look.css, or say a very long word another way.`);
   }
 
   framingAudit(warnings);

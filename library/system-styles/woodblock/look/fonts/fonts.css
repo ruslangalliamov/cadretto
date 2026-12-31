@@ -1,0 +1,39 @@
+/* The fonts of Woodblock, each under the SIL Open Font License 1.1: the text of each license is next to this file.
+   Zen Antique, cut with the soft, inked corners of a carved block, sets headlines; Shippori Mincho, with fine
+   hairlines, sets plain words and numbers. Both hold the letters of English and Western Europe. Alegreya, a book face
+   with the stroke of a broad pen, stands in for every letter they lack: the rest of Latin, Cyrillic, and Greek. */
+@font-face {
+  font-family: "Zen Antique";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(zen-antique.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Shippori Mincho";
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(shippori-mincho-500.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Shippori Mincho";
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(shippori-mincho-700.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Shippori Mincho";
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url(shippori-mincho-800.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Alegreya";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: block;
+  src: url(alegreya.ttf) format("truetype");
+}

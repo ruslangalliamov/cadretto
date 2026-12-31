@@ -13,6 +13,9 @@ channels/*/projects/
 # Files the agent needs only while it works
 .work/
 
+# A style's clip at full size, shot by tools/style-clip.mjs --full to look at. The library keeps the small clip.mp4.
+library/*/*/clip-full.mp4
+
 # The video engine's own notes, and logs
 .hyperframes/
 *.log

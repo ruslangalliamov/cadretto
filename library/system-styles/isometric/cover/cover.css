@@ -1,0 +1,20 @@
+/* The cover in Isometric: the pale field of the videos, the hook in Manrope on it, its marked words orange. */
+:root {
+  --ground: #e9eef7;
+}
+html,
+body {
+  background: #e9eef7;
+}
+.backdrop {
+  background: #e9eef7;
+}
+#hook {
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  color: #1c2145;
+}
+#hook em {
+  color: #c9480f;
+}

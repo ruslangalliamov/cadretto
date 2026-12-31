@@ -1,0 +1,36 @@
+/* The cover in Blueprint: the blue sheet with its grid, the hook in white Overpass capitals over a heavy rule and a thin
+   one, its marked words in the warm color with a stroke under them. */
+:root {
+  --ground: #1a4c90;
+}
+html,
+body {
+  background: #1a4c90;
+}
+.backdrop {
+  background:
+    linear-gradient(90deg, rgba(244, 248, 255, 0.045) 0 2px, transparent 2px) 0 0 / 135px 135px,
+    linear-gradient(0deg, rgba(244, 248, 255, 0.045) 0 2px, transparent 2px) 0 0 / 135px 135px,
+    linear-gradient(90deg, rgba(244, 248, 255, 0.022) 0 1.5px, transparent 1.5px) 0 0 / 27px 27px,
+    linear-gradient(0deg, rgba(244, 248, 255, 0.022) 0 1.5px, transparent 1.5px) 0 0 / 27px 27px,
+    radial-gradient(120% 75% at 50% 42%, #1a4c90 45%, #123a73 100%);
+}
+#hook {
+  font-family: "Overpass", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #f4f8ff;
+  padding-bottom: 28px;
+  border-bottom: 9px solid #f4f8ff;
+  box-shadow: 0 16px 0 -12px #f4f8ff;
+}
+#hook em {
+  font-style: normal;
+  color: #ff9147;
+  background: linear-gradient(180deg, transparent 0 86%, #ff9147 86% 95%, transparent 95%);
+  padding: 0 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

@@ -41,7 +41,8 @@ body {
   white-space: nowrap;
 }
 /* Captions stay clear of the column of like and share buttons the apps draw right of about 930 px,
-   and stay centered. A long phrase wraps to a second line. */
+   and stay centered. A long phrase stands on two even rows, and one that needs more room is said in two captions:
+   see setCaptions in overlay.js. */
 .captions {
   position: absolute;
   left: 150px;

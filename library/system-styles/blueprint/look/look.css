@@ -1,0 +1,416 @@
+/* Blueprint: a drawing sheet. White ruled lines on a blue field with a pale grid, one warm color for the thing that
+   matters, titles, numbers, and notes in the even capitals of Overpass, a program's words in JetBrains Mono. The
+   lines, the hatching, and the sizes of a drawing are made in look.js; where elements stand is the grid's; where
+   captions and labels sit is the stage's. */
+:root {
+  --sheet: #1a4c90;        /* the field */
+  --sheet-deep: #123a73;   /* its edges, and the inside of a frame */
+  --ink: #f4f8ff;          /* the lines and the words */
+  --accent: #ff9147;       /* the one warm color */
+  --muted: #a9c7ee;        /* pale blue: a note, water, a line that steps back */
+  --faint: #4a78b6;        /* blank bars, empty squares */
+  --accent-deep: #c2470f;  /* the warm color on a white block */
+  --grid-fine: color-mix(in srgb, var(--ink) 6%, transparent);
+  --grid-bold: color-mix(in srgb, var(--ink) 13%, transparent);
+  --head: "Overpass", sans-serif;
+  --code: "JetBrains Mono", monospace;
+}
+html,
+body {
+  background: var(--sheet);
+}
+
+/* The sheet: a fine grid every 27 px, a bolder one every 135 px, and a thin border with a tick at each zone. */
+.flat {
+  background:
+    linear-gradient(90deg, var(--grid-bold) 0 2px, transparent 2px) 0 0 / 135px 135px,
+    linear-gradient(0deg, var(--grid-bold) 0 2px, transparent 2px) 0 0 / 135px 135px,
+    linear-gradient(90deg, var(--grid-fine) 0 1.5px, transparent 1.5px) 0 0 / 27px 27px,
+    linear-gradient(0deg, var(--grid-fine) 0 1.5px, transparent 1.5px) 0 0 / 27px 27px,
+    radial-gradient(120% 75% at 50% 42%, var(--sheet) 45%, var(--sheet-deep) 100%);
+  color: var(--ink);
+  font-family: var(--head);
+  font-feature-settings: "tnum" 1;
+}
+.flat::before {
+  content: "";
+  position: absolute;
+  inset: 27px;
+  pointer-events: none;
+  border: 3px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 3px, transparent 3px) -1.5px 0 / 256px 14px repeat-x,
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 3px, transparent 3px) -1.5px 100% / 256px 14px repeat-x,
+    linear-gradient(0deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 3px, transparent 3px) 0 -1.5px / 14px 371px repeat-y,
+    linear-gradient(0deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 3px, transparent 3px) 100% -1.5px / 14px 371px repeat-y;
+}
+.flat .el {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 0 50%;
+}
+.flat .tone-ink { --tone: var(--ink); }
+.flat .tone-accent { --tone: var(--accent); }
+.flat .tone-muted { --tone: var(--muted); }
+.flat .tone-paper { --tone: var(--sheet); }
+.flat .el { color: var(--tone); }
+/* A solid block is white or the warm color; its words are the blue of the sheet. */
+.flat .el.fill-accent { background: var(--accent); --tone: var(--sheet-deep); padding: 26px 32px; }
+.flat .el.fill-ink { background: var(--ink); --tone: var(--sheet); padding: 26px 32px; }
+.flat .align-center { text-align: center; align-items: center; transform-origin: 50% 50%; }
+.flat .align-right { text-align: right; align-items: flex-end; transform-origin: 100% 50%; }
+.flat .valign-middle { justify-content: center; }
+.flat .valign-bottom { justify-content: flex-end; }
+
+/* Text: four sizes, all in the even capitals of a stencil. A note stands under a heavy rule and a thin one, as the
+   title of a view. Plain words keep their small letters. */
+.flat .text .body { width: 100%; }
+.flat .text.size-display { font-size: 148px; font-weight: 700; line-height: 0.98; letter-spacing: 0.01em; text-transform: uppercase; }
+.flat .text.size-title { font-size: 96px; font-weight: 700; line-height: 1.02; letter-spacing: 0.02em; text-transform: uppercase; }
+.flat .text.size-body { font-size: 54px; font-weight: 500; line-height: 1.18; }
+.flat .text.size-note { font-size: 40px; font-weight: 600; line-height: 1.22; letter-spacing: 0.08em; text-transform: uppercase; }
+.flat .text.size-note .body { border-top: 5px solid var(--tone); box-shadow: 0 -12px 0 -9px var(--tone); padding-top: 14px; }
+.flat .text.face-body.size-title,
+.flat .text.face-body.size-display { font-weight: 500; text-transform: none; letter-spacing: -0.01em; }
+/* A program's words: the mono, set apart in a thin frame, as a listing pasted onto the sheet. */
+.flat .text.face-code .body { width: auto; align-self: flex-start; padding: 0.04em 0.3em 0.08em; border: 3px solid var(--muted); font-family: var(--code); font-weight: 500; letter-spacing: 0; text-transform: none; }
+.flat .text.align-center.face-code .body { align-self: center; }
+.flat .text .strong { font-weight: 800; color: var(--accent); }
+.flat .text .ln.marked { line-height: 1.3; }
+/* The marker: the phrase gone over in the warm color, with a firm stroke under it. */
+.flat .hl { padding: 0 0.06em 0.08em; margin: 0 -0.02em; }
+.flat .hl-ink { color: var(--accent); background: linear-gradient(180deg, transparent 0 88%, var(--accent) 88% 96%, transparent 96%); }
+.flat .fill-accent .hl-ink { color: var(--sheet-deep); background: linear-gradient(180deg, transparent 0 88%, var(--sheet-deep) 88% 96%, transparent 96%); }
+.flat .fill-ink .hl-ink { color: var(--accent-deep); background: linear-gradient(180deg, transparent 0 88%, var(--accent-deep) 88% 96%, transparent 96%); }
+
+/* A source card: a cell of a title block, the tag in its narrow first column, the source beside it. */
+.flat .text.kind-source .card { width: 100%; align-items: baseline; gap: 6px 24px; padding: 16px 22px 18px; border: 4px solid var(--ink); background: color-mix(in srgb, var(--sheet-deep) 55%, transparent); }
+.flat .text.kind-source .source-tag { flex: 0 0 220px; color: var(--accent); font-size: 38px; font-weight: 700; line-height: 1.16; letter-spacing: 0.08em; text-transform: uppercase; }
+.flat .text.kind-source .what { flex: 1 1 320px; text-wrap: balance; font-size: 44px; font-weight: 500; line-height: 1.18; }
+
+/* A divider: a cutting plane's line across, dash and dot, its words in a gap of clean sheet at its left end. */
+.flat .text.kind-divider .divider-rule { height: 4px; margin-top: -2px; background: repeating-linear-gradient(90deg, var(--ink) 0 44px, transparent 44px 54px, var(--ink) 54px 62px, transparent 62px 72px); opacity: 1; }
+.flat .text.kind-divider .body { align-self: flex-start; width: auto; padding: 2px 20px 6px; border: 0; background: var(--sheet); color: var(--ink); font-size: 42px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.flat .text.kind-divider.align-center .body { align-self: center; }
+
+/* Numbers: drawn as the stencil draws them, even strokes, digits of one width; the caption in spaced capitals. */
+.flat .number .value { width: 100%; white-space: nowrap; font-weight: 600; line-height: 0.9; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.flat .number.size-display .value { font-size: 200px; }
+.flat .number.size-title .value { font-size: 128px; }
+.flat .number.size-body .value { font-size: 74px; }
+.flat .number.size-note .value { font-size: 44px; }
+.flat .number .caption { margin-top: 16px; font-size: 38px; font-weight: 600; line-height: 1.16; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.flat .number.fill-accent .caption,
+.flat .number.fill-ink .caption { color: var(--sheet-deep); }
+.flat .number.size-display .caption { margin-top: 26px; }
+
+/* Bars: outlines hatched at 45 degrees, as a cut face; the accent bar in the warm color. */
+.flat .chart-bars { justify-content: flex-end; gap: 34px; }
+.flat .chart-bars .bar { display: flex; flex-direction: column; flex: 1 1 0; min-height: min-content; max-height: 250px; }
+.flat .bar .head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; white-space: nowrap; margin-bottom: 10px; font-size: 42px; font-weight: 600; letter-spacing: 0.04em; }
+.flat .bar .amount { font-weight: 700; }
+.flat .bar .track { flex: 1; min-height: 46px; }
+.flat .bar .fill { display: block; height: 100%; min-height: 46px; border: 5px solid var(--tone); background: repeating-linear-gradient(-45deg, var(--tone) 0 2.5px, transparent 2.5px 15px); }
+.flat .bar.accent { color: var(--accent); }
+.flat .bar.accent .fill { border-color: var(--accent); background: repeating-linear-gradient(-45deg, var(--accent) 0 2.5px, transparent 2.5px 15px); }
+
+/* Line: a heavy white line over a faint fill, plotted on the sheet's own grid, its value at its head. */
+.flat .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.flat .chart-line .base { stroke: var(--ink); stroke-width: 4; }
+.flat .chart-line .trace { stroke: var(--tone); stroke-width: 7; stroke-linejoin: miter; stroke-linecap: butt; }
+.flat .chart-line .area { fill: var(--tone); opacity: 0.1; }
+.flat .chart-line .dot { fill: var(--sheet); stroke: var(--tone); stroke-width: 5; }
+.flat .chart-line .amount { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 92px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.flat .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 38px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+
+/* A field of units: squares drawn in thin line, the filled ones hatched solid white. */
+.flat .chart-units .cell { fill: none; stroke: var(--faint); stroke-width: 3; opacity: 1; }
+.flat .chart-units .cell.on { fill: var(--tone); stroke: var(--tone); }
+
+/* Icons: even lines with square corners, drawn with a ruler. */
+.flat .icon svg { width: 100%; height: 100%; stroke: var(--tone); stroke-width: 2.6; stroke-linecap: square; stroke-linejoin: miter; }
+
+/* A program's window: a framed view on the sheet, its name in capitals in a cell of its own, the lines in the mono. */
+.flat .window { border: 4px solid var(--ink); background: color-mix(in srgb, var(--sheet-deep) 60%, transparent); color: var(--ink); }
+.flat .window .bar { height: 74px; gap: 12px; padding: 0 24px; border-bottom: 4px solid var(--ink); color: var(--ink); font-size: 36px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.flat .window .bar .light { width: 16px; height: 16px; border: 3px solid var(--muted); }
+.flat .window .lines { display: flex; flex-direction: column; flex: 1; padding: 18px 0 22px; font-family: var(--code); font-size: 44px; font-weight: 500; line-height: 72px; }
+.flat .window .row { flex: 1 0 74px; max-height: 112px; padding: 0 24px; }
+.flat .window .row.kind-gap { flex: 0 0 28px; }
+.flat .window .gutter { width: 46px; min-width: 46px; color: var(--muted); font-weight: 700; }
+.flat .window .row.kind-command { font-weight: 700; }
+.flat .window .row.kind-added { font-weight: 700; }
+.flat .window .row.tone-muted,
+.flat .window .row.kind-removed { color: var(--muted); }
+.flat .window .strike { height: 4px; background: var(--accent); }
+.flat .window .stub { gap: 16px; }
+.flat .window .stub i { height: 20px; border: 2.5px solid var(--faint); background: transparent; opacity: 1; }
+.flat .window .mark-bar { background: transparent; border-bottom: 6px solid var(--accent); }
+.flat .window .row.on { color: var(--accent); font-weight: 700; }
+.flat .window .caret { width: 5px; height: 48px; margin-left: 6px; background: var(--ink); }
+.flat .window .row.on .caret { background: var(--accent); }
+.flat .window .line-tag { padding: 0 14px 2px; border: 3px solid var(--accent); color: var(--accent); font-family: var(--head); font-size: 32px; font-weight: 700; letter-spacing: 0.06em; line-height: 50px; text-transform: uppercase; }
+.flat .window .bubble { border: 3px solid var(--ink); border-radius: 4px; font-family: var(--head); }
+.flat .window .side-right .bubble { border-color: var(--accent); color: var(--accent); }
+.flat .window .author { color: var(--muted); font-family: var(--head); letter-spacing: 0.06em; text-transform: uppercase; }
+.flat .window .draft { border: 3px dashed var(--muted); border-radius: 0; font-family: var(--head); }
+/* A window that holds things: a view of the sheet framed in a rule, its title in capitals above it. */
+.flat .window.holds-pane { background: transparent; }
+
+/* A cursor: a white arrow outlined in the blue of the sheet, its name in a the warm color box. */
+.flat .cursor .arrow { fill: var(--ink); stroke: var(--sheet-deep); }
+.flat .cursor .ring { border-color: var(--accent); }
+.flat .cursor .name { border: 3px solid var(--accent); background: var(--sheet); color: var(--accent); font-family: var(--head); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* The size on a dimension line or a leader of a drawing: digits and a unit, on an edge of clean sheet, so the lines
+   and the hatching behind stay clear of it. */
+.flat .figure { position: absolute; white-space: pre; line-height: 1; font-family: var(--head); font-weight: 600; letter-spacing: 0.02em; color: var(--ink); paint-order: stroke fill; -webkit-text-stroke: 12px var(--sheet); }
+.flat .figure.on-accent { color: var(--accent); }
+.flat .figure.on-muted { color: var(--muted); }
+
+/* The slug: the story's name in capitals, the part of the story at the right, over a heavy rule and a thin one. */
+.flat .slug .slug-bar { padding-bottom: 12px; border-bottom: 5px solid var(--ink); box-shadow: 0 9px 0 -6px var(--ink); font-size: 38px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.15; text-transform: uppercase; }
+.flat .slug .name { font-weight: 800; }
+
+/* ---- The text layer: captions and labels, over the sheet, with no vignette and no shade. */
+.overlay {
+  font-family: var(--head);
+  color: var(--ink);
+}
+.vignette,
+.shade {
+  display: none;
+}
+.leaders polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+.leaders circle {
+  fill: var(--ink);
+}
+/* A label: capitals in a ruled box of clean sheet, as a note on a drawing. */
+.tag {
+  padding: 6px 18px 4px;
+  border: 3px solid var(--ink);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* The label of an imagined thing, one that shows what would go wrong, is in the warm color on a dashed leader. */
+.leaders polyline.imagined {
+  stroke: var(--accent);
+  stroke-dasharray: 16 10;
+}
+.leaders circle.imagined {
+  fill: var(--accent);
+}
+.tag.imagined {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.line {
+  gap: 0 16px;
+  font-size: 62px;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 42%, transparent);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 10px var(--sheet);
+}
+.line .said {
+  color: var(--ink);
+}
+.line .on {
+  color: var(--accent);
+}
+
+/* The state word of a label: under the name, past a thin rule, in the warm color. */
+.tag.stated {
+  align-items: stretch;
+  padding: 0;
+  text-align: center;
+}
+.tag.stated > :first-child {
+  padding: 6px 18px 4px;
+}
+.tag .state {
+  padding: 4px 14px 4px;
+  border-top: 3px solid var(--ink);
+  color: var(--accent);
+  font-weight: 700;
+}
+.tag.imagined .state {
+  border-color: var(--accent);
+}
+/* A step number: a part's balloon, a ring with the number in it. */
+.step {
+  min-width: 90px;
+  height: 90px;
+  padding: 6px 14px 0;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1;
+}
+.step.imagined {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---- Text in its own place. An edge of clean sheet round each sign keeps it clear of the lines behind. */
+.placed {
+  color: var(--ink);
+  font-weight: 500;
+}
+.placed .value {
+  font-weight: 700;
+}
+.placed.number .digits,
+.placed.number .unit,
+.placed.number .note,
+.placed.title .words,
+.placed.story .words {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 12px var(--sheet);
+}
+.placed.number .figure {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 22px;
+  max-width: 760px;
+}
+.placed.number .digits {
+  font-size: 186px;
+  font-weight: 600;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+.placed.number .unit {
+  font-size: 74px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.placed.number .note {
+  margin-top: 10px;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.placed.title .words {
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.placed.story .words {
+  font-size: 66px;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+/* A board: a cell of a title block, a heavy frame with a thin one inside, its lines in capitals. */
+.placed.board {
+  padding: 12px 28px 16px;
+  border: 4px solid var(--ink);
+  box-shadow: inset 0 0 0 8px var(--sheet), inset 0 0 0 10px color-mix(in srgb, var(--ink) 50%, transparent);
+  background: var(--sheet);
+}
+.placed.board .row {
+  font-size: 50px;
+  font-weight: 600;
+  line-height: 1.26;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* A fact card: a parts list, the name over a heavy rule and a thin one, a thin rule between the lines. */
+.placed.fact {
+  align-items: stretch;
+  min-width: 290px;
+  padding: 12px 24px 12px;
+  border: 4px solid var(--ink);
+  background: var(--sheet);
+}
+.placed.fact .name {
+  padding-bottom: 10px;
+  border-bottom: 5px solid var(--ink);
+  box-shadow: 0 9px 0 -6px var(--ink);
+  color: var(--accent);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.placed.fact .row {
+  padding: 8px 0 6px;
+  border-top: 2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  font-size: 44px;
+  line-height: 1.2;
+}
+.placed.fact .name + .row {
+  border-top: 0;
+  margin-top: 10px;
+}
+/* Two sides: each a cell of a title block, its name over a rule and its outcome under it; the side that wins in the warm color. */
+.placed.side {
+  align-items: stretch;
+  min-width: 330px;
+  border: 4px solid var(--ink);
+  background: var(--sheet);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.placed.side .side-name {
+  padding: 8px 24px 6px;
+  border-bottom: 3px solid var(--ink);
+  font-size: 52px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.placed.side .side-open {
+  color: var(--muted);
+}
+.placed.side .side-outcome {
+  padding: 8px 24px 6px;
+  font-size: 52px;
+}
+.placed.side.wins {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.placed.side.wins .side-name {
+  border-color: var(--accent);
+}
+
+/* On the frame a cover is cut from the grid is as faint as on the cover itself, so only the thing stands off it. */
+.flat.cover {
+  --grid-fine: color-mix(in srgb, var(--ink) 2.2%, transparent);
+  --grid-bold: color-mix(in srgb, var(--ink) 4.5%, transparent);
+}
+/* ---- The frame a cover is cut from: the picture without the border, the captions, the slug, and the notes. */
+.flat.cover::before,
+[data-composition-id]:has(.flat.cover) .captions,
+.flat.cover .slug,
+.flat.cover .text.size-note:not(.kind-divider):not(.kind-source) {
+  display: none;
+}
+.flat .text.size-note.kind-divider .body { box-shadow: none; }

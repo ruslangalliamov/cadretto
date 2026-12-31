@@ -1,0 +1,8 @@
+{
+  "id": "isometric",
+  "name": "Isometric",
+  "version": "1.0.1",
+  "status": "ready",
+  "feel": "Things and places seen from above at an angle with no perspective: a dark contour, three flat tones, and a pale field",
+  "world": "flat"
+}

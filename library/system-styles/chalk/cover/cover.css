@@ -1,0 +1,26 @@
+/* The cover in Chalk: the board of the videos, the hook in the hand in white chalk, its marked words in yellow, over
+   a chalk rule. The system's cover layout places them; this file gives only their look. */
+/* The ground a cover's frame stands on. */
+:root {
+  --ground: #1f2f28;
+}
+html,
+body {
+  background: #1f2f28;
+}
+.backdrop {
+  background: #1f2f28;
+}
+#hook {
+  font-family: "Shantell Sans", sans-serif;
+  font-weight: 800;
+  line-height: 1.04;
+  color: #f1efe4;
+  text-shadow: 0 0 4px rgba(241, 239, 228, 0.3);
+  padding-bottom: 26px;
+  border-bottom: 8px solid #f1efe4;
+}
+#hook em {
+  font-style: normal;
+  color: #f5d35a;
+}

@@ -13,8 +13,8 @@
 // it was shot fails, and one shot on parts the system has since changed is a warning. One that follows the voice fails
 // when its words have moved since, or when it plays at another moment than it was shot for, or runs out too soon.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { musicPlan, soundKit } from "./audio.mjs";
+import { basename, join } from "node:path";
+import { heard, musicPlan, soundKit } from "./audio.mjs";
 import {
   EARLIER_HEADING, REVIEW_HEADING, REVIEW_PLACEHOLDER, buildState, builtOn, clipNames, clipState, clipsState, isVoiceless, projectDir, readJson, reportParts, run, sceneCheck,
   syncStage, timingState, voiceState,
@@ -109,6 +109,28 @@ if (!silent) {
   check("Loudness near -14 LUFS", Math.abs(loudness + 14) <= 1.5, `${loudness} LUFS`);
   check("No clipping", peak <= -0.5, `${peak} dBFS peak`);
 }
+// One loudness for the whole video hides an opening nobody hears and an ending gone silent. With music, the sound
+// is heard within the first EDGE_LIMIT seconds and until the last ones. Music turned down with "musicLevel" may open
+// that much quieter. Without music, a scene with no words is as quiet as planned, so only the words are waited for.
+// A video of sound events alone sounds where its scene puts them.
+const EDGE_LIMIT = 1; // seconds
+const HEARD = -32; // LUFS, 18 dB under the whole video
+if (!silent && (mixed?.music || !voiceless)) {
+  const music = Boolean(mixed?.music);
+  const sounds = heard(video, HEARD + Math.min(0, mixed?.musicLevel ?? 0));
+  const start = music ? 0 : timing.words[0].start;
+  const end = music ? length : timing.words.at(-1).end;
+  const again = `then run node tools/render.mjs ${slug} --sound-only`;
+  const late = sounds && sounds.from - start >= EDGE_LIMIT;
+  const early = sounds && end - sounds.to >= EDGE_LIMIT;
+  const detail = !sounds
+    ? "nothing is heard in the whole video"
+    : [
+        late ? `almost silent until ${sounds.from} s. Give the music an opening that is heard, or turn up the sound events there, ${again}` : "",
+        early ? `silent from ${sounds.to} s to the end at ${length.toFixed(1)} s. ${music ? `If the music file ends there, use a longer one, ${again}` : `Run node tools/render.mjs ${slug} --sound-only`}` : "",
+      ].filter(Boolean).join(" / ") || `heard from ${sounds.from} s to ${Math.min(sounds.to, length).toFixed(1)} s`;
+  check("Sound from the start to the end", Boolean(sounds) && !late && !early, detail);
+}
 const soundDetail = mixed
   ? `${mixed.music ? (mixed.ownMusic ? "its own music" : "channel music") : "no music"}, ${mixed.effects} effects${mixed.effects ? ` (${Object.entries(mixed.sounds).map(([name, count]) => `${name} ${count}`).join(", ")})` : ""}`
   : voiceless ? "no record of the mix" : "voice only";
@@ -122,19 +144,24 @@ else if (!plannedEffects && !plannedMusic && !mixed?.effects) check("Voice only,
 else check("Music and sound effects", Boolean(mixed) && (Boolean(mixed.music) || !plannedMusic) && (mixed.effects > 0 || !plannedEffects), soundDetail);
 
 // With a voice, the music and the sound effects stay under it. The render measures this as it mixes. A stretch of
-// COVERED_LIMIT or more where they are louder than the voice drowns what it says.
+// COVERED_LIMIT or more where they are louder than the voice drowns what it says. Music that sits MUSIC_LOST or more
+// under it, past what "musicLevel" asked for, isn't heard at all.
 const COVERED_LIMIT = 0.5; // seconds
+const MUSIC_LOST = 40; // dB
 if (!voiceless && mixed && (mixed.music || mixed.effects > 0)) {
   const top = mixed.voiceOnTop;
   const span = (stretch) => Math.round((stretch.to - stretch.from) * 10) / 10;
   const drowned = (top?.covered ?? []).filter((stretch) => span(stretch) >= COVERED_LIMIT);
   const covered = Math.round((top?.covered ?? []).reduce((sum, stretch) => sum + span(stretch), 0) * 10) / 10;
+  const lost = Boolean(top && mixed.music) && top.under >= MUSIC_LOST - Math.min(0, mixed.musicLevel ?? 0);
   const detail = !top
-    ? `not measured: the video was mixed before this check. Run node tools/render.mjs ${slug}`
-    : drowned.length
-      ? `louder than the voice at ${drowned.map((stretch) => `${stretch.from}–${stretch.to} s by ${stretch.louder} dB`).join(", ")}. Turn down the sound events there in scene.js, then run node tools/render.mjs ${slug}`
-      : `${top.under} dB under the voice in the middle of the speech${covered ? `, louder than it for ${covered} s in short moments under ${COVERED_LIMIT} s` : ", never louder than it"}`;
-  check("Voice above the music and sound effects", Boolean(top) && !drowned.length, detail);
+    ? `not measured. Run node tools/render.mjs ${slug} --sound-only`
+    : lost
+      ? `no music is heard under the voice: the rest sits ${top.under} dB under it. Check music/music.mp3, then run node tools/render.mjs ${slug} --sound-only`
+      : drowned.length
+        ? `louder than the voice at ${drowned.map((stretch) => `${stretch.from}–${stretch.to} s by ${stretch.louder} dB`).join(", ")}. Turn down the sound events there in scene.js, then run node tools/render.mjs ${slug}`
+        : `${top.under} dB under the voice in the middle of the speech${covered ? `, louder than it for ${covered} s in short moments under ${COVERED_LIMIT} s` : ", never louder than it"}`;
+  check("Voice above the music and sound effects", Boolean(top) && !lost && !drowned.length, detail);
 }
 
 // The stage's scene checks: claims about the mechanism, label placement, the opening, and parts passing through each other.
@@ -168,7 +195,7 @@ for (let first = 0; first < count; first += PER_SHEET) {
   const file = join(folder, `sheet-${String(sheets.length + 1).padStart(2, "0")}.jpg`);
   args.push("-filter_complex", graph.join(";"), "-map", "[sheet]", "-frames:v", "1", "-q:v", "3", "-strict", "unofficial", file);
   run("ffmpeg", args);
-  sheets.push({ file: `output/review/${file.split("/").pop()}`, times: batch });
+  sheets.push({ file: `output/review/${basename(file)}`, times: batch });
 }
 
 const reportPath = join(dir, "quality-report.md");

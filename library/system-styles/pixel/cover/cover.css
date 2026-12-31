@@ -1,0 +1,21 @@
+/* The cover in Pixel: the dark ground of the videos, the hook in the pixel font on it, with gold words. */
+:root {
+  --ground: #17122f;
+}
+html,
+body {
+  background: #17122f;
+}
+.backdrop {
+  background: #17122f;
+}
+#hook {
+  font-family: "Cadretto Pixel", monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #fff6dc;
+  text-shadow: 0 10px 0 #0b0819;
+}
+#hook em {
+  color: #ffcf3a;
+}

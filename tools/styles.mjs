@@ -6,11 +6,12 @@
 // System styles, in library/system-styles, come with the system and change with it. Custom styles, the user's own, are in
 // library/custom-styles: an update never touches them, so after one they are checked here.
 // The check looks for the files a style needs, for what its world expects of it, and for a font without its license.
-// Then it draws the style's starter scene with captions, runs the scene checks on it, and saves a frame as sample.jpg in
-// the style's folder. It costs nothing and takes under a minute.
+// Then it draws the style's starter scene with captions, runs the scene checks on it, and saves a frame to look at: as
+// sample.jpg in the style's folder, or, once the style has its clip, in .work/, since the sample is then the clip's first
+// frame. It costs nothing and takes under a minute.
 // --record writes builtFor into style.json: the versions of the stage and the world the style was last made to work with.
 // It exits with 1 when a custom style is behind or fails its check.
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { CUSTOM_STYLES, ROOT, SYSTEM_STYLES, copyPicture, engineCheck, fail, isCustomStyle, noStyle, pictureParts, readJson, run, snapshot, styleFolder, styleIds, styleState, writeJson } from "./lib.mjs";
@@ -130,9 +131,13 @@ async function check(id) {
     if (checked.ok) {
       told({ sceneChecks: false });
       const [frame] = snapshot(join(work, "composition"), [2.2], join(work, "stills"));
-      const sample = join(folder, "sample.jpg");
+      // A style with a clip keeps the clip's first frame as its sample: the library starts the clip from it.
+      const shot = existsSync(join(folder, "clip.mp4"));
+      const sample = shot ? join(ROOT, ".work", "style-check", `${id}.jpg`) : join(folder, "sample.jpg");
+      if (shot) mkdirSync(join(ROOT, ".work", "style-check"), { recursive: true });
       run("ffmpeg", ["-v", "error", "-y", "-i", resolve(work, "composition", frame), "-vf", "scale=720:-2", "-q:v", "3", "-update", "1", sample]);
       console.log(`  A frame of it: ${relative(ROOT, sample)}`);
+      if (!shot) console.log(`  No clip for the library yet. Shoot it: node tools/style-clip.mjs ${id}`);
     }
   } finally {
     rmSync(work, { recursive: true, force: true });

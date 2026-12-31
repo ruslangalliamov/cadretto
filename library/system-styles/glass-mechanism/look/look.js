@@ -212,7 +212,7 @@ function herringbone(THREE, contrast) {
 const STRIPS_SCALE = 4;
 const GLASS_PANELS = STUDIO.slice(1);
 // The brightest a reflection on glass gets, in output brightness from 0 to 1. A strip mirrored along a whole
-// flat face, such as a door's edge in a close shot, stays a pale line and never outshines the gold accent.
+// flat face, such as a door's edge in a close shot, stays a pale line and never outshines the accent.
 const GLASS_PEAK = 0.4;
 function strips(THREE) {
   const width = 512;
@@ -305,27 +305,25 @@ export const CASE = { color: "#8f99a6", roughness: 0.4 };
 // Cloth and webbing. Webbing carries a herringbone weave and a darker selvage along each edge.
 // across: how many times the weave repeats over each unit of a strap's width. along: over each unit of its length.
 // contrast: how dark the weave's darker ribs are. selvage: how dark the edges are. Both as a share of the color.
-export const SOFT = { color: "#c2a878", across: 1.7, along: 0.56, contrast: 0.87, selvage: 0.38 };
+// This grey is the cloth of a scene that names none.
+export const SOFT = { color: "#7b8089", roughness: 0.8, across: 1.7, along: 0.56, contrast: 0.82, selvage: 0.5 };
 
-// Liquid: a deep violet, a little see-through, with a soft sheen and a faint glow in its own color, so a thin
-// column reads on a phone. opacity: how see-through. reflect: how strongly it reflects the studio. glow: how
-// much it lights itself. flow: how much lighter than the liquid the running dashes of its flow are.
-export const LIQUID = { color: "#7f45ff", opacity: 0.8, roughness: 0.3, clearcoat: 0.2, reflect: 0.35, glow: 0.08, flow: 0.55 };
-
-// The liquids a scene can name, as in life: what flows in its object. Each is drawn as LIQUID is, in its own color,
-// and none takes a color that shows a role. A scene that names none gets LIQUID, a liquid of no kind in particular.
+// The liquids a scene can name, as in life: what flows in its object. Each is a little see-through and glows faintly
+// in its own color, so a thin column reads on a phone, and none takes a color that shows a role. A scene that names
+// none gets water. opacity: how see-through. reflect: how strongly it reflects the studio. glow: how much it lights
+// itself. flow: how much lighter than the liquid the running dashes of its flow are.
 export const LIQUIDS = {
   // Water: a clear cool blue with a strong reflection of the studio. Paler, it reads as an empty vessel on the dark.
   water: { color: "#5f9fe0", opacity: 0.55, roughness: 0.05, clearcoat: 0.6, reflect: 0.9, glow: 0.06, flow: 0.6 },
-  // Oil: a deep amber, darker and browner than the gold accent, with a glossy sheen.
+  // Oil: a deep amber, darker and browner than brass, with a glossy sheen.
   oil: { color: "#b8650e", opacity: 0.84, roughness: 0.1, clearcoat: 0.5, reflect: 0.6, glow: 0.1, flow: 0.5 },
   // Blood: a deep red, darker than the red of a warning and not glowing as it does, nearly opaque.
   blood: { color: "#8e0c1c", opacity: 0.92, roughness: 0.2, clearcoat: 0.4, reflect: 0.45, glow: 0.1, flow: 0.45 },
 };
 
 // The cloths a scene can name, besides soft: webbing and fabric in the colors they have in life, each matte and
-// never a metal, in tones that keep the gold the one saturated warm color. strap() weaves them as it weaves soft.
-// roughness: below soft's for a synthetic sheen. contrast and selvage: as in SOFT.
+// never a metal, in quiet tones that leave the accent the one bright color. strap() weaves them as it weaves soft.
+// roughness: lower for a synthetic sheen. contrast and selvage: as in SOFT.
 export const CLOTHS = {
   clothBlack: { color: "#2b2e33", roughness: 0.7, contrast: 0.72, selvage: 0.6 },
   clothGrey: { color: "#7b8089", roughness: 0.8, contrast: 0.82, selvage: 0.5 },
@@ -336,7 +334,7 @@ export const CLOTHS = {
 };
 
 // Plastics: molded parts and cases, satin with a soft coat. Paints: enamel over metal, under a glossy coat.
-// Deep, slightly quiet colors, and none of red, gold, or turquoise, which show a role.
+// Deep, slightly quiet colors, and none of lime, red, or turquoise, which show a role.
 export const PLASTICS = {
   plasticWhite: "#e4e1da",
   plasticBlack: "#1f2227",
@@ -382,11 +380,10 @@ export function dress(THREE, scene, { frame, cover }) {
       current: new THREE.MeshBasicMaterial({ color: new THREE.Color(spec.color).lerp(new THREE.Color("#ffffff"), spec.flow), toneMapped: false, transparent: true, depthWrite: false }),
     };
   }
-  const own = pour(LIQUID);
+  const own = pour(LIQUIDS.water);
 
   const materials = {
-    // Brass: a paler, cooler yellow than the gold accent, with a satin sheen, so gold stays the one
-    // saturated warm color in the frame.
+    // Brass: a pale, cool yellow with a satin sheen, so it stays a metal and never competes with the accent.
     brass: new THREE.MeshStandardMaterial({ color: "#d8b86e", metalness: 1, roughness: 0.32 }),
     // Copper: a second warm metal, redder than brass, with the same finish. Two brass parts that touch or
     // overlap in the frame read as one part; in copper the one behind reads apart, on a phone as well.
@@ -397,21 +394,21 @@ export function dress(THREE, scene, { frame, cover }) {
     nickel: new THREE.MeshStandardMaterial({ color: "#d2d8df", metalness: 1, roughness: 0.22 }),
     steel: new THREE.MeshStandardMaterial({ color: "#8e98a6", metalness: 1, roughness: 0.34 }),
     brushed: new THREE.MeshStandardMaterial({ color: "#d3d8df", metalness: 1, roughness: 0.62, roughnessMap: brushed(THREE) }),
-    // The warm accent: a saturated gold that glows a little, so it reads as gold from every side,
-    // polished under a clear coat, so its highlights are the crispest in the frame.
-    accent: new THREE.MeshPhysicalMaterial({ color: "#ffbf45", metalness: 1, roughness: 0.22, emissive: "#a8650f", emissiveIntensity: 0.45, clearcoat: 1, clearcoatRoughness: 0.03 }),
-    // A darker, duller brass for the body around an accented part, so the accent stands out.
+    // The accent: a lime no metal has, so the part to look at is found at once. It glows a little, so it is the same
+    // lime from every side, and is polished under a clear coat, so its highlights are the crispest in the frame.
+    accent: new THREE.MeshPhysicalMaterial({ color: "#b4e34d", metalness: 1, roughness: 0.22, emissive: "#577613", emissiveIntensity: 0.45, clearcoat: 1, clearcoatRoughness: 0.03 }),
+    // Bronze: a darker, duller brass.
     bronze: new THREE.MeshStandardMaterial({ color: "#8c7444", metalness: 1, roughness: 0.34 }),
-    // Blued steel: a quiet dark blue for the main moving part, so the parts that ride on it read apart
-    // from it while none of them is gold.
-    blued: new THREE.MeshStandardMaterial({ color: "#48608a", metalness: 0.9, roughness: 0.4 }),
-    // Cloth and webbing: matte and warm, with no metal shine.
-    soft: new THREE.MeshStandardMaterial({ color: SOFT.color, metalness: 0, roughness: 0.92 }),
+    // Blued steel: nearly black, as on a drill bit or a clock's screws. The darkest metal, so parts of steel and
+    // brass read apart from it.
+    blued: new THREE.MeshStandardMaterial({ color: "#4a4f57", metalness: 0.9, roughness: 0.4 }),
+    // Cloth and webbing: matte, with no metal shine.
+    soft: new THREE.MeshStandardMaterial({ color: SOFT.color, metalness: 0, roughness: SOFT.roughness }),
     // Rubber: dark graphite, never a metal, with a sheen soft enough to show a round shape without turning
-    // glossy. In the warm color of cloth a tyre or a hose reads as brass, and a seal on brass disappears.
+    // glossy.
     rubber: new THREE.MeshStandardMaterial({ color: "#2c2f34", metalness: 0, roughness: 0.55 }),
     // What would go wrong: an imagined part that stands in for a real one. A red that glows a little, as
-    // the gold accent does, so it reads as red from every side.
+    // the accent does, so it reads as red from every side.
     warn: new THREE.MeshPhysicalMaterial({ color: "#ff5a3c", metalness: 1, roughness: 0.26, emissive: "#b3200c", emissiveIntensity: 0.55, clearcoat: 1, clearcoatRoughness: 0.05 }),
     // What is missing: a see-through red shape where a part was taken away. Unlit, so it is the same red
     // from every side.

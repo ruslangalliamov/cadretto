@@ -1,4 +1,4 @@
-/* The cover in Glass Mechanism: the dark studio of the videos, the hook in Inter Tight, white with gold words.
+/* The cover in Glass Mechanism: the dark studio of the videos, the hook in Inter Tight, white with the marked words in lime.
    The system's cover layout places them; this file gives only their look. */
 /* The ground a cover's frame stands on, as look.js draws it. */
 :root {
@@ -24,5 +24,5 @@ body {
   text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
 }
 #hook em {
-  color: #ffbf45;
+  color: #b4e34d;
 }

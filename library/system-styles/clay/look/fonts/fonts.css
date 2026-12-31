@@ -1,0 +1,9 @@
+/* Shantell Sans, a clear hand, writes every word and digit. Under the SIL Open Font License 1.1: its full text is in
+   OFL-ShantellSans.txt next to this file. Latin with accents, and Cyrillic. */
+@font-face {
+  font-family: "Shantell Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: block;
+  src: url(shantell-sans.ttf) format("truetype");
+}

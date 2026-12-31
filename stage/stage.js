@@ -7,16 +7,20 @@ import { audit } from "./checks.js";
 import { videosReady } from "./elements.js";
 import { areas } from "./frame.js";
 import { createOverlay } from "./overlay.js";
+import { createPixels } from "./pixels.js";
 
 const root = document.querySelector("[data-composition-id]");
 
 // The areas of the frame for this video: they differ when it has no voice, and so no captions.
 const frame = areas(TIMING);
-const { kit, world } = build(TIMING);
+const { kit, world, pixel } = build(TIMING);
 const display = createDisplay({ kit, world, timing: TIMING, frame, root });
 // The scene's scale and slow motion tell the text what the real object is like: its size and its speed. Its texts
 // stand in their own place in the frame, and its anchors are the points a measure measures between.
 const overlay = createOverlay(root, TIMING, world.callouts ?? [], kit, frame, { scale: world.scale, slow: world.slow, texts: world.texts ?? [], anchors: world.anchors ?? {} });
+// A look that draws in large pixels has its texts on them.
+const pixels = pixel === undefined ? null : createPixels(root, pixel);
+if (pixels) overlay.issues.push(...pixels.issues);
 
 // Poses the picture and the text layer for one moment of the video.
 function pose(time) {
@@ -30,7 +34,9 @@ let shown = null;
 async function draw(time) {
   if (time === shown) return;
   shown = null;
+  pixels?.loosen();
   pose(time);
+  pixels?.settle();
   await display.prepare?.(time);
   // A video in a window draws its frame once its clip has got there.
   await videosReady();
@@ -46,6 +52,8 @@ const fonts = [...document.fonts].map((face) => {
 async function setup() {
   await Promise.all(fonts.map((font) => document.fonts.load(font)));
   await document.fonts.ready;
+  // The captions break into rows by the width of their words, so they wait for the style's font.
+  overlay.setCaptions();
   // A world may load what its picture needs, such as the solid world's pictures on parts: the checks look at them too.
   await display.ready?.();
   // State words and counters roll from one value to the next around the moment the part changes: learn when.

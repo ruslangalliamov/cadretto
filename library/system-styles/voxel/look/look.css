@@ -1,0 +1,355 @@
+/* The look of Voxel's texts: the font, the colors, and plates built like flat blocks with stepped corners.
+   Where the captions and labels sit is the stage's, in stage.css. */
+:root {
+  --navy: #26324a;
+  --cobalt: #2458de;
+  --milk: #fffdf7;
+  --quiet: #68768b;
+  --crimson: #c8104f;
+  /* A plate's frame: four shadows leave each corner one step short, as a cube is missing there, and a side under it. */
+  --plate: 0 -5px 0 var(--navy), 5px 0 0 var(--navy), -5px 0 0 var(--navy), 0 5px 0 var(--navy), 0 12px 0 var(--navy);
+  --plate-crimson: 0 -5px 0 var(--crimson), 5px 0 0 var(--crimson), -5px 0 0 var(--crimson), 0 5px 0 var(--crimson), 0 12px 0 var(--crimson);
+}
+html,
+body {
+  background: #eef0ea;
+}
+.overlay {
+  font-family: "Rubik", sans-serif;
+  font-weight: 700;
+  color: var(--navy);
+}
+.vignette {
+  display: none;
+}
+/* Light under the captions, in the color of the air. */
+.shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 760px;
+  background: linear-gradient(rgba(243, 243, 236, 0), rgba(243, 243, 236, 0.9) 46%);
+}
+.leaders polyline {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 5;
+}
+.leaders circle {
+  fill: var(--navy);
+  r: 9px;
+}
+.tag,
+.counter,
+.readout,
+.step,
+.placed.board,
+.placed.scale,
+.placed.fact,
+.placed.side {
+  background: var(--milk);
+  border: 0;
+  border-radius: 0;
+  box-shadow: var(--plate);
+  color: var(--navy);
+}
+.tag {
+  padding: 6px 18px 8px;
+  font-size: 38px;
+  line-height: 1.16;
+}
+/* The label of an imagined part, one that shows what would go wrong: crimson, where the others are navy. */
+.leaders polyline.imagined {
+  stroke: var(--crimson);
+}
+.leaders circle.imagined {
+  fill: var(--crimson);
+}
+.tag.imagined,
+.counter.imagined,
+.readout.imagined,
+.step.imagined {
+  box-shadow: var(--plate-crimson);
+}
+.tag .state {
+  color: var(--cobalt);
+}
+.tag.imagined .state {
+  color: var(--crimson);
+}
+/* A counter's plate and a readout's: the number cobalt, the unit navy. */
+.counter,
+.readout {
+  padding: 8px 24px 12px;
+}
+.counter .digits,
+.readout .digits {
+  font-size: 92px;
+  line-height: 1;
+  color: var(--cobalt);
+}
+.counter .unit,
+.readout .unit {
+  font-size: 34px;
+  color: var(--navy);
+}
+.counter.imagined .digits,
+.readout.imagined .digits {
+  color: var(--crimson);
+}
+/* A measure: a navy dimension line with arrowheads, and on a plate half as large again as a label's the number
+   cobalt and the unit navy. */
+.leaders .measure polygon {
+  fill: var(--navy);
+}
+.leaders .measure polyline {
+  stroke-width: 5;
+}
+.leaders .measure.imagined polyline {
+  stroke: var(--crimson);
+}
+.leaders .measure.imagined polygon {
+  fill: var(--crimson);
+}
+.tag.measured {
+  padding: 10px 28px 13px;
+  font-size: 52px;
+}
+.tag.measured .value {
+  color: var(--cobalt);
+}
+.tag.measured .unit {
+  color: var(--navy);
+}
+/* A step number: a cobalt block with a white number on the part's point. */
+.step {
+  box-sizing: border-box;
+  min-width: 80px;
+  height: 80px;
+  padding: 0 14px 3px;
+  background: var(--cobalt);
+  color: #ffffff;
+  font-size: 52px;
+  line-height: 1;
+}
+.step.imagined {
+  color: #ffffff;
+  background: var(--crimson);
+}
+/* Text in its own place. Without a plate it stands navy or cobalt on a thick pale outline, which keeps it clear of
+   any picture behind it, light or dark. */
+.placed {
+  color: var(--navy);
+}
+.placed.number .digits,
+.placed .value {
+  color: var(--cobalt);
+}
+.placed.number .digits {
+  font-size: 230px;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+.placed.number .unit {
+  margin-left: 10px;
+  font-size: 150px;
+  color: var(--cobalt);
+}
+.placed.number .note {
+  font-size: 48px;
+}
+.placed.number .digits,
+.placed.number .unit,
+.placed.number .note {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 18px #fbf9f1;
+}
+.placed.number .unit {
+  -webkit-text-stroke-width: 14px;
+}
+.placed.number .note {
+  -webkit-text-stroke-width: 11px;
+}
+.placed.board {
+  padding: 16px 34px 20px;
+}
+.placed.board .row {
+  font-size: 60px;
+  line-height: 1.25;
+}
+/* A scale: the share of the full bar large and cobalt, its word navy, and a bar that fills with square blocks. */
+.placed.scale {
+  padding: 12px 28px 24px;
+}
+.placed.scale .digits {
+  font-size: 94px;
+  line-height: 1.05;
+  color: var(--cobalt);
+}
+.placed.scale .word {
+  font-size: 48px;
+  line-height: 1.2;
+}
+.placed.scale .bar {
+  width: 330px;
+  height: 36px;
+  margin-top: 14px;
+  box-sizing: border-box;
+  background: #dcdfe0;
+}
+.placed.scale .fill {
+  background: repeating-linear-gradient(90deg, var(--cobalt) 0 30px, #1b46b8 30px 33px);
+}
+.placed.title .words,
+.placed.story .words {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 16px #fbf9f1;
+}
+.placed.title .words {
+  font-size: 104px;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+.placed.story .words {
+  font-size: 66px;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  -webkit-text-stroke-width: 13px;
+}
+/* A fact card and two sides: the thing's name cobalt on a card, its lines navy with any number cobalt. The winning
+   outcome of two sides cobalt. */
+.placed.fact {
+  padding: 14px 30px 18px;
+}
+.placed.fact .name {
+  font-size: 52px;
+  line-height: 1.15;
+  color: var(--cobalt);
+}
+.placed.fact .row {
+  font-size: 44px;
+  line-height: 1.28;
+}
+.placed.side {
+  padding: 14px 30px 18px;
+  line-height: 1.2;
+}
+.placed.side .side-name,
+.placed.side .side-outcome {
+  font-size: 50px;
+}
+.placed.side.wins .side-outcome {
+  color: var(--cobalt);
+}
+/* Words printed on parts. */
+.print {
+  font-family: "Rubik", sans-serif;
+  font-weight: 700;
+  color: var(--navy);
+}
+.line {
+  gap: 0 16px;
+  font-size: 68px;
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--quiet);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 12px #f8f7f0;
+}
+.line .said {
+  color: var(--navy);
+}
+.line .on {
+  color: var(--cobalt);
+}
+
+/* Screens and window cards: a page of square blocks. Milk plates with stepped corners on a pale blue ground, navy
+   words, cobalt for what counts and for one's own side of a chat. */
+.screen {
+  --paper: #fffdf7;
+  --panel: #fffdf7;
+  --ink: #26324a;
+  --muted: #68768b;
+  --accent: #2458de;
+  --track: #c9dbe6;
+  --other: #7db7dd;
+  --rule: #26324a;
+  --marker: #ffd865;
+  --on-marker: #26324a;
+  --on-accent: #ffffff;
+  background: #e3f0f5;
+  color: var(--ink);
+  font-family: "Rubik", sans-serif;
+  font-weight: 700;
+  -webkit-font-smoothing: antialiased;
+}
+.screen .el { color: var(--ink); }
+.screen .el.fill-accent,
+.screen .el.fill-ink { padding: 14px 26px; border-radius: 0; }
+.screen .el.fill-accent { background: var(--accent); --tone: #ffffff; color: #ffffff; }
+.screen .el.fill-ink { background: var(--ink); --tone: #ffffff; color: #ffffff; }
+.screen .el.fill-accent .body,
+.screen .el.fill-ink .body { color: #ffffff; }
+.screen .tone-accent { --tone: var(--accent); color: var(--accent); }
+.screen .tone-muted { --tone: var(--muted); color: var(--muted); }
+.screen .align-center { text-align: center; align-items: center; }
+.screen .align-right { text-align: right; align-items: flex-end; }
+.screen .valign-middle { justify-content: center; }
+.screen .valign-bottom { justify-content: flex-end; }
+.screen .text .body { width: 100%; }
+.screen .text.size-display { font-size: 140px; line-height: 1; letter-spacing: -0.03em; }
+.screen .text.size-title { font-size: 72px; line-height: 1.06; letter-spacing: -0.02em; }
+.screen .text.size-body { font-size: 46px; line-height: 1.2; }
+.screen .text.size-note { font-size: 36px; line-height: 1.2; color: var(--muted); }
+.screen .hl { padding: 0 0.14em; background: var(--marker); color: var(--on-marker); }
+.screen .number .value { font-size: 104px; line-height: 0.95; letter-spacing: -0.035em; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.screen .number.size-display .value { font-size: 190px; }
+.screen .number.size-title .value { font-size: 120px; }
+.screen .number.size-body .value { font-size: 76px; }
+.screen .number .caption { margin-top: 12px; font-size: 40px; line-height: 1.15; color: var(--ink); }
+/* Charts: bars of square blocks, a line in steps' color over a pale fill, a field of units as cubes. */
+.screen .chart-bars { justify-content: space-between; gap: 18px; }
+.screen .chart-bars .bar { display: flex; flex-direction: column; flex: 1 1 0; min-height: min-content; max-height: 220px; }
+.screen .bar .head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; white-space: nowrap; margin-bottom: 8px; font-size: 44px; color: var(--ink); }
+.screen .bar .amount { font-variant-numeric: tabular-nums; }
+.screen .bar .track { flex: 1; min-height: 60px; background: var(--track); overflow: hidden; }
+.screen .bar .fill { display: block; height: 100%; background: repeating-linear-gradient(90deg, rgba(38, 50, 74, 0) 0 27px, rgba(38, 50, 74, 0.22) 27px 30px), repeating-linear-gradient(0deg, rgba(38, 50, 74, 0) 0 27px, rgba(38, 50, 74, 0.22) 27px 30px), var(--other); }
+.screen .bar.accent .head { color: var(--accent); }
+.screen .bar.accent .fill { background-color: var(--accent); }
+.screen .chart-line { --tone: var(--accent); }
+.screen .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.screen .chart-line .base { stroke: var(--ink); stroke-width: 6; }
+.screen .chart-line .trace { stroke: var(--tone); stroke-width: 14; stroke-linejoin: miter; }
+.screen .chart-line .area { fill: var(--track); }
+.screen .chart-line .dot { fill: var(--accent); stroke: var(--paper); stroke-width: 6; r: 18px; }
+.screen .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 34px; color: var(--ink); }
+.screen .chart-line .amount { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 64px; line-height: 0.9; color: var(--accent); font-variant-numeric: tabular-nums; }
+.screen .chart-units .cell { fill: var(--track); stroke: none; }
+.screen .chart-units .cell.on { fill: var(--accent); }
+.screen .icon svg { width: 100%; height: 100%; stroke: var(--tone, var(--ink)); stroke-width: 4.5; stroke-linejoin: miter; stroke-linecap: square; fill: none; }
+.screen .window { background: var(--panel); border-radius: 0; box-shadow: 0 0 0 5px var(--ink); }
+.screen .window .bar { height: 78px; gap: 14px; padding: 0 28px; background: var(--ink); font-size: 34px; color: var(--paper); justify-content: flex-start; }
+.screen .window .bar .light { display: none; }
+.screen .window .bar .sign { order: 5; width: 40px; height: 40px; margin-left: 14px; stroke: var(--paper); stroke-width: 4.5; }
+.screen .window .lines { padding: 22px 0 26px; font-size: 38px; line-height: 60px; }
+.screen .window .row { height: 60px; padding: 0 28px; }
+.screen .window .gutter { width: 50px; color: var(--muted); }
+.screen .window .caret { width: 14px; height: 42px; background: var(--accent); }
+.screen .window .chat { gap: 20px; padding: 26px 30px; font-size: 42px; line-height: 1.2; }
+.screen .window .author { font-size: 28px; color: var(--muted); }
+.screen .window .bubble { padding: 14px 24px 18px; border-radius: 0; background: #d5e7ef; color: var(--ink); }
+.screen .window .side-right .bubble { background: var(--accent); color: #ffffff; }
+.screen .window .bubble.dots i { border-radius: 0; background: var(--muted); }
+.screen .window .bubble .caret,
+.screen .window .draft .caret { width: 12px; height: 44px; margin: 2px 0 0 4px; background: var(--accent); }
+.screen .window .side-right .bubble .caret { background: #ffffff; }
+.screen .window .draft { margin: auto 30px 26px; padding: 10px 10px 10px 24px; border: 0; border-radius: 0; background: #d5e7ef; font-size: 38px; color: var(--ink); }
+.screen .window .draft .send { width: 58px; height: 58px; padding: 12px; background: var(--accent); stroke: #ffffff; stroke-width: 5; }
+.screen .cursor .arrow { fill: var(--ink); stroke: #ffffff; stroke-width: 2.6; }
+.screen .cursor .name { background: var(--accent); color: #ffffff; font-size: 30px; border-radius: 0; }
+.screen.card {
+  background: transparent;
+  box-shadow: 0 12px 0 var(--ink);
+}

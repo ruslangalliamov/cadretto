@@ -1,0 +1,214 @@
+/* Paper Cut: words on slips of cream paper, and large letters cut out of paper, on a page of colored paper. The uneven
+   cut and the soft shadow of a slip, a letter, and a bar come from the three filters below: they move the edge by a few
+   pixels and lay the shadow under it, down and to the right, as the sheets of the picture have it. */
+:root {
+  --page: #cfe5e6;
+  --ink: #2c2738;
+  --accent: #b73829;
+  --muted: #4c5a68;
+  --track: rgba(44, 39, 56, 0.2);
+  --slip: #fbf1de;
+  --slip-deep: #e4d0ae;
+  --on-slip: #2c2738;
+  --on-slip-muted: #75604a;
+  --say: #b73829;
+  --paper: #fbf1de;
+  --marker: #f4bb3e;
+  --on-marker: #2c2738;
+  --cut-letters: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='letters' x='-8%25' y='-12%25' width='118%25' height='134%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.016' numOctaves='1' seed='4' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='9' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeDropShadow in='d' dx='1' dy='2' stdDeviation='1.2' flood-color='%23241420' flood-opacity='0.3' result='s0'/%3E%3CfeDropShadow in='s0' dx='4' dy='8' stdDeviation='5' flood-color='%23241420' flood-opacity='0.32' result='s1'/%3E%3C/filter%3E%3C/svg%3E#letters");
+  --cut-slip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='slip' x='-8%25' y='-12%25' width='118%25' height='134%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='1' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='8' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeDropShadow in='d' dx='1' dy='2' stdDeviation='1.4' flood-color='%23241420' flood-opacity='0.3' result='s0'/%3E%3CfeDropShadow in='s0' dx='4' dy='8' stdDeviation='7' flood-color='%23241420' flood-opacity='0.32' result='s1'/%3E%3C/filter%3E%3C/svg%3E#slip");
+  --cut-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='small' x='-8%25' y='-12%25' width='118%25' height='134%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.016' numOctaves='1' seed='4' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='5' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3C/filter%3E%3C/svg%3E#small");
+  --cut-strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='strip' x='0%25' y='-8%25' width='100%25' height='112%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.009' numOctaves='1' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='16' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeDropShadow in='d' dx='0' dy='0' stdDeviation='9' flood-color='%23241420' flood-opacity='0.34' result='s0'/%3E%3C/filter%3E%3C/svg%3E#strip");
+  --video-round: 6px;
+}
+html,
+body {
+  background: var(--page);
+}
+.flat,
+.overlay,
+.screen {
+  font-family: "Rubik", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.flat {
+  background: var(--page);
+}
+/* Elements stand in their cells of the grid. */
+.flat .el {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+.flat .align-left { text-align: left; }
+.flat .align-center { text-align: center; }
+.flat .align-right { text-align: right; }
+.flat .valign-middle { justify-content: center; }
+.flat .valign-bottom { justify-content: flex-end; }
+/* Tones and slips. "ink" is a slip of cream paper, "accent" a slip of red paper: words read on them over any picture. */
+.flat .tone-ink { --tone: var(--ink); color: var(--ink); }
+.flat .tone-accent { --tone: var(--accent); color: var(--accent); }
+.flat .tone-muted { --tone: var(--muted); color: var(--muted); }
+.flat .tone-paper { --tone: var(--paper); color: var(--paper); }
+.flat .fill-ink,
+.flat .fill-accent {
+  padding: 10px 34px;
+  filter: var(--cut-slip);
+}
+.flat .fill-ink { --tone: var(--on-slip); --ink: var(--on-slip); --accent: var(--say); --muted: var(--on-slip-muted); background: var(--slip); color: var(--on-slip); }
+.flat .fill-accent { --tone: #fffaf0; --ink: #fffaf0; --muted: #ffd3cc; --marker: #fbf1de; background: #b73829; color: #fffaf0; }
+.flat .fill-ink.tone-accent { --tone: var(--say); color: var(--say); }
+.flat .fill-ink.tone-muted { --tone: var(--on-slip-muted); color: var(--on-slip-muted); }
+/* Text. The two large sizes are letters cut out of paper; the two small ones are printed. */
+.flat .text { white-space: normal; }
+.flat .size-display { font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+.flat .size-title { font-size: 92px; font-weight: 800; line-height: 1.06; letter-spacing: -0.02em; }
+.flat .size-body { font-size: 56px; font-weight: 700; line-height: 1.18; }
+.flat .size-note { font-size: 42px; font-weight: 600; line-height: 1.24; }
+.flat .text.size-display:not(.fill-ink, .fill-accent) .body,
+.flat .text.size-title:not(.fill-ink, .fill-accent) .body { filter: var(--cut-letters); }
+.flat .face-body { font-weight: 600; }
+.flat .face-code { font-family: "Rubik", monospace; font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: 0.01em; }
+.flat .hl { padding: 0 0.16em; }
+.flat .hl-ink { filter: var(--cut-small); }
+.flat .strong { font-weight: 900; color: var(--accent); }
+/* Numbers: digits cut out of paper, the caption printed under them. */
+.flat .number .value {
+  line-height: 0.92;
+  white-space: nowrap;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  filter: var(--cut-letters);
+}
+.flat .number.size-display .value { font-size: 236px; }
+.flat .number.size-title .value { font-size: 190px; }
+.flat .number.size-body .value { font-size: 110px; }
+.flat .number.size-note .value { font-size: 64px; }
+.flat .number.fill-ink .value,
+.flat .number.fill-accent .value { filter: none; }
+.flat .number .caption { margin-top: 14px; letter-spacing: -0.01em; font-size: 46px; font-weight: 700; line-height: 1.16; color: var(--ink); }
+/* Charts: a bar is a strip laid in a slot of the page's deeper paper. */
+.flat .chart-bars { gap: 28px; justify-content: center; }
+.flat .bar .head { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; margin-bottom: 8px; font-size: 44px; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.flat .bar .amount { font-weight: 900; font-variant-numeric: tabular-nums; }
+.flat .bar .track { height: 68px; background: var(--track); box-shadow: inset 3px 6px 8px rgba(36, 20, 32, 0.28); }
+.flat .bar .fill { display: block; height: 100%; background: #2c5f92; filter: var(--cut-slip); }
+.flat .bar.accent .fill { background: #e4543c; }
+.flat .bar.accent .amount { color: var(--accent); }
+.flat .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; filter: var(--cut-slip); }
+.flat .chart-line .base { stroke: var(--muted); stroke-width: 6; }
+.flat .chart-line .area { fill: var(--track); }
+.flat .chart-line .trace { stroke: #e4543c; stroke-width: 18; stroke-linejoin: round; stroke-linecap: round; }
+.flat .chart-line .dot { fill: var(--slip); stroke: #e4543c; stroke-width: 12; r: 20px; }
+.flat .chart-line .amount { position: absolute; left: 0; top: 0; font-size: 92px; font-weight: 900; line-height: 1; color: var(--ink); white-space: nowrap; filter: var(--cut-letters); }
+.flat .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 40px; font-weight: 600; line-height: 1.2; color: var(--muted); }
+.flat .chart-units { filter: var(--cut-slip); }
+.flat .chart-units .cell { fill: var(--track); stroke: none; }
+.flat .chart-units .cell.on { fill: #e4543c; }
+/* Icons: thick strips of paper. */
+.flat .icon { stroke: var(--tone); }
+.flat .icon svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 5.4; stroke-linecap: butt; stroke-linejoin: miter; overflow: visible; filter: var(--cut-slip); }
+/* Windows, chats, and cursors: a cream sheet with a strip of blue paper for its bar. */
+.flat .window,
+.screen .window {
+  --ink: var(--on-slip);
+  --muted: var(--on-slip-muted);
+  --accent: var(--say);
+  background: var(--slip);
+  color: var(--on-slip);
+  filter: var(--cut-slip);
+}
+.flat .window .bar { height: 92px; padding: 0 32px; gap: 16px; background: #2c5f92; color: #fffaf0; font-size: 40px; font-weight: 700; }
+.flat .window .light { width: 24px; height: 24px; border-radius: 50%; background: #97c4e4; }
+.flat .window .lines { padding: 26px 32px; font-size: 46px; font-weight: 600; line-height: 76px; }
+.flat .window .gutter { color: var(--muted); }
+.flat .window .row.on { color: var(--on-marker); }
+.flat .window .row.tone-muted { color: var(--muted); }
+.flat .window .row.kind-added { background: #d5e3b2; }
+.flat .window .row.kind-removed { background: #ffd3cc; }
+.flat .window .row.kind-button .words { border-width: 0; border-radius: 6px; background: #b73829; color: #fffaf0; }
+.flat .window .row.kind-button.pressed .words { background: #76201d; color: #fffaf0; }
+.flat .window .line-tag { padding: 0 18px; background: var(--marker); color: var(--on-marker); font-weight: 700; }
+.flat .window .bubble { border: none; border-radius: 8px; }
+.flat .window .side-left .bubble { background: #cfe5e6; }
+.flat .window .side-right .bubble { background: #2c5f92; color: #fffaf0; }
+.flat .window .author { opacity: 1; color: var(--muted); }
+.flat .window .draft { border: 4px solid #b79a74; background: #fffaf0; }
+.flat .window .bar .track { box-shadow: none; }
+.flat .cursor .name { padding: 4px 18px; background: #b73829; color: #fffaf0; font-size: 40px; font-weight: 700; }
+/* A source card, a divider, and the slug. */
+.flat .kind-source .card { padding: 18px 32px; background: var(--slip); color: var(--on-slip); font-size: 46px; line-height: 1.2; filter: var(--cut-slip); }
+.flat .kind-source .source-tag { font-weight: 800; color: var(--say); }
+.flat .kind-divider .body { padding: 4px 26px 6px; background: var(--slip); color: var(--on-slip); font-size: 44px; line-height: 1.2; filter: var(--cut-slip); }
+.flat .kind-divider .divider-rule { height: 10px; margin-top: -5px; opacity: 1; background: #e4543c; filter: var(--cut-slip); }
+.flat .slug { justify-content: center; }
+.flat .slug .slug-bar { align-items: center; align-self: flex-start; padding: 8px 28px 10px; gap: 22px; background: var(--slip); font-size: 42px; line-height: 1.2; filter: var(--cut-slip); }
+.flat .slug .name { color: var(--on-slip-muted); }
+.flat .slug .part { color: var(--say); }
+.flat.cover .slug { display: none !important; }
+/* The frame a cover is cut from has no captions, so no strip for them either. */
+:root:has(.flat.cover) .shade { display: none; }
+
+/* The text layer of the stage. The captions stand on a strip of cream paper laid over the foot of the picture. */
+.shade {
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  bottom: -20px;
+  height: 570px;
+  background: var(--slip);
+  filter: var(--cut-strip);
+}
+.captions { --caption-words: 4; }
+.line {
+  gap: 0 18px;
+  font-size: 66px;
+  font-weight: 800;
+  line-height: 78px;
+  color: #8a7356;
+}
+.line .said { color: var(--on-slip); }
+.line .on { color: var(--say); }
+.leaders polyline { fill: none; stroke: var(--slip); stroke-width: 9; stroke-linejoin: round; }
+.leaders circle { fill: var(--slip); }
+.leaders { filter: drop-shadow(1px 2px 1px rgba(36, 20, 32, 0.4)) drop-shadow(3px 5px 4px rgba(36, 20, 32, 0.3)); }
+.leaders polyline.imagined { stroke: #c9242f; }
+.leaders circle.imagined { fill: #c9242f; }
+.tag,
+.step,
+.placed.number,
+.placed.title,
+.placed.story,
+.placed.board,
+.placed.fact,
+.placed.side {
+  background: var(--slip);
+  color: var(--on-slip);
+  filter: var(--cut-slip);
+}
+.tag { padding: 10px 26px 12px; font-size: 46px; font-weight: 700; line-height: 1.15; }
+.tag.imagined { background: #ffd3cc; color: #76201d; }
+.tag .state { font-weight: 900; color: var(--say); }
+.step { min-width: 84px; height: 84px; border-radius: 50%; background: #b73829; color: #fffaf0; font-size: 50px; font-weight: 900; }
+.placed .value { color: var(--say); }
+.placed.number { padding: 14px 38px 20px; }
+.placed.title { padding: 12px 38px 20px; }
+.placed.story { padding: 12px 32px 16px; }
+.placed.number .digits { font-size: 200px; font-weight: 900; line-height: 0.95; letter-spacing: -0.035em; color: var(--say); }
+.placed.number .unit { margin-left: 16px; font-size: 84px; font-weight: 800; }
+.placed.number .note { font-size: 50px; font-weight: 700; line-height: 1.18; }
+.placed.title .words { font-size: 92px; font-weight: 900; line-height: 1.04; letter-spacing: -0.02em; }
+.placed.story .words { font-size: 54px; font-weight: 800; line-height: 1.18; }
+.placed.board { padding: 20px 38px 24px; }
+.placed.board .row { font-size: 48px; font-weight: 700; line-height: 1.3; }
+.placed.fact { padding: 22px 38px 26px; }
+.placed.side { padding: 16px 30px 20px; }
+.placed.fact .name { font-size: 58px; font-weight: 900; color: var(--say); }
+.placed.fact .row { font-size: 44px; font-weight: 600; line-height: 1.28; }
+.placed.side .side-name { font-size: 50px; font-weight: 800; }
+.placed.side .side-outcome { font-size: 48px; font-weight: 900; }
+.placed.side.wins .side-outcome { color: var(--say); }

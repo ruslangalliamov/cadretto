@@ -1,0 +1,20 @@
+/* The cover in Voxel: the plain light air, the hook in Rubik Bold, navy with the marked words in cobalt.
+   The system's cover layout places them; this file gives only their look. */
+/* The ground a cover's frame stands on, as look.js draws it. */
+:root {
+  --ground: #eef0ea;
+}
+html,
+body,
+.backdrop {
+  background: var(--ground);
+}
+#hook {
+  font-family: "Rubik", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #26324a;
+}
+#hook em {
+  color: #2458de;
+}

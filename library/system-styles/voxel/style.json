@@ -1,0 +1,8 @@
+{
+  "id": "voxel",
+  "name": "Voxel",
+  "version": "1.0.1",
+  "status": "ready",
+  "feel": "Anything built of small matte cubes of one size, in warm sun and light air",
+  "world": "solid"
+}

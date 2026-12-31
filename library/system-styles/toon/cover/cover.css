@@ -1,0 +1,24 @@
+/* The cover in Toon: the thing in its ink line on the plain light ground of the videos, and the hook in Fredoka, white
+   with a thick ink edge that stands a little lower, the marked words yellow. The system's cover layout places them. */
+/* The ground a cover's frame stands on, as look.js draws it: the picture joins it without a box. */
+:root {
+  --ground: #d9edf3;
+}
+html,
+body,
+.backdrop {
+  background: #d9edf3;
+}
+#hook {
+  font-family: "Fredoka", "Rubik", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #ffffff;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 26px #2b2440;
+  filter: drop-shadow(0 9px 0 #2b2440);
+}
+#hook em {
+  font-style: normal;
+  color: #ffcb3d;
+}

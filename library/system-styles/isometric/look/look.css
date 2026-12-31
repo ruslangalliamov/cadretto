@@ -1,0 +1,288 @@
+/* Isometric: a pale field, dark contours, and words in Manrope. A plate is a slab: a white face with a dark contour
+   and a short side that runs down to the right, as every thing in the picture has. Sizes and places on the grid are
+   set in look.js; where captions and labels sit is the stage's. */
+:root {
+  --field: #e9eef7;
+  --paper: #ffffff;
+  --ink: #1c2145;
+  --accent: #ff7f32;
+  --accent-side: #b9471a;
+  --accent-text: #c9480f;
+  --muted: #5f6a8e;
+  --faint: #cbd5e8;
+  --side: #8f9cbd;
+  --marker: #ffc93f;
+  --on-marker: #1c2145;
+}
+/* Whatever is a slab: the side of it, then the contour around the whole. */
+.fill-ink,
+.fill-accent,
+.flat .window,
+.card,
+.tag,
+.placed.board,
+.placed.fact,
+.placed.side {
+  --slab: 2px 1px 0 0 var(--side), 4px 2px 0 0 var(--side), 6px 4px 0 0 var(--side), 8px 5px 0 0 var(--side), 10px 6px 0 0 var(--side), 12px 7px 0 0 var(--side);
+  --slab-edge: 0 0 0 5px var(--ink), 2px 1px 0 5px var(--ink), 4px 2px 0 5px var(--ink), 6px 4px 0 5px var(--ink), 8px 5px 0 5px var(--ink), 10px 6px 0 5px var(--ink), 12px 7px 0 5px var(--ink);
+}
+html,
+body {
+  background: var(--field);
+}
+.flat,
+.overlay,
+.screen {
+  font-family: "Manrope", sans-serif;
+  font-variant-numeric: lining-nums;
+  font-weight: 700;
+  color: var(--ink);
+}
+.flat {
+  background: var(--field);
+}
+
+/* ---- The elements of the flat world. */
+.flat .el {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  color: var(--tone);
+}
+.flat .tone-ink { --tone: var(--ink); }
+.flat .tone-accent { --tone: var(--accent-text); }
+.flat .tone-muted { --tone: var(--muted); }
+.flat .tone-paper { --tone: var(--paper); }
+.flat .align-center { text-align: center; align-items: center; }
+.flat .align-right { text-align: right; align-items: flex-end; }
+.flat .valign-middle { justify-content: center; }
+.flat .valign-bottom { justify-content: flex-end; }
+/* Solid blocks: a white slab for words over the picture, an orange one for the thing that counts. */
+.flat .el.fill-ink,
+.flat .el.fill-accent {
+  padding: 12px 28px 14px;
+  justify-content: center;
+}
+.flat .el.fill-ink {
+  --tone: var(--ink);
+  background: var(--paper);
+  box-shadow: var(--slab), var(--slab-edge);
+}
+.flat .el.fill-accent {
+  --side: var(--accent-side);
+  --tone: var(--ink);
+  background: var(--accent);
+  box-shadow: var(--slab), var(--slab-edge);
+}
+
+/* Text in four sizes, one font for the headline and plain words, the same in a program's words, a little wider. */
+.flat .text .body { width: 100%; text-wrap: balance; }
+.flat .text.size-display { font-size: 148px; font-weight: 800; line-height: 0.98; letter-spacing: -0.045em; }
+.flat .text.size-title { font-size: 92px; font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; }
+.flat .text.size-body { font-size: 54px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; }
+.flat .text.size-note { font-size: 42px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.flat .text.face-body { font-weight: 600; }
+.flat .text.face-code { font-weight: 600; letter-spacing: 0.01em; }
+.flat .text .ln.marked { line-height: 1.26; }
+.flat .strong { font-weight: 800; color: var(--accent-text); }
+.flat .fill-accent .strong { color: var(--ink); }
+.flat .hl { padding: 0 0.16em 0.04em; margin: 0 -0.04em; }
+.flat .hl-ink { background: var(--marker); color: var(--on-marker); }
+
+/* Numbers: solid digits, an orange face and a side that runs down to the right, inside one dark contour. */
+.flat .number .value {
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.05em;
+}
+.flat .number.size-display .value { font-size: 204px; }
+.flat .number.size-title .value { font-size: 130px; }
+.flat .number.size-body .value { font-size: 78px; letter-spacing: -0.03em; }
+.flat .number.size-note .value { font-size: 50px; letter-spacing: -0.02em; }
+.flat .number.size-display:not([class*="fill-"]) .value,
+.flat .number.size-title:not([class*="fill-"]) .value {
+  color: var(--accent);
+  -webkit-text-stroke: 10px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 2px 1px 0 var(--ink), 4px 2px 0 var(--ink), 6px 4px 0 var(--ink), 8px 5px 0 var(--ink), 10px 6px 0 var(--ink), 12px 7px 0 var(--ink), 14px 8px 0 var(--ink);
+}
+.flat .number.size-display.tone-paper .value,
+.flat .number.size-title.tone-paper .value { color: var(--paper); }
+.flat .number .caption { margin-top: 18px; font-size: 46px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; color: var(--ink); }
+
+/* Bars: upright blocks in a row, each with a left side, a right side, and a top, its amount and its name under it.
+   The world gives a bar its length as a width: the track is laid on its side, so the length runs up. */
+.flat .chart-bars { flex-direction: row; align-items: stretch; justify-content: center; gap: 18px; }
+.flat .chart-bars .bar { position: relative; flex: 1 1 0; min-width: 0; max-width: 230px; container-type: size; }
+.flat .bar .head { position: absolute; left: 0; right: 0; bottom: 0; height: 116px; display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-start; white-space: nowrap; font-size: 40px; line-height: 1.16; font-weight: 700; letter-spacing: -0.02em; color: var(--muted); }
+.flat .bar .amount { font-size: 54px; line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+/* The upright edges are as long as the amount says, and the pointed foot and the top come on top of that, so two bars
+   compare as their numbers do. */
+.flat .bar .track {
+  --wide: min(150px, 100cqw - 20px);
+  --face: #5290f2;
+  --dark: #3568c8;
+  --light: #8fc0ff;
+  position: absolute;
+  left: calc(50cqw - var(--wide) / 2);
+  bottom: 134px;
+  width: calc(100cqh - 146px - var(--wide) * 0.5774);
+  height: var(--wide);
+  transform-origin: 0 100%;
+  transform: rotate(-90deg) translateY(100%);
+  filter: drop-shadow(5px 0 0 var(--ink)) drop-shadow(-5px 0 0 var(--ink)) drop-shadow(0 5px 0 var(--ink)) drop-shadow(0 -5px 0 var(--ink));
+}
+.flat .bar.accent .track { --face: #ff7f32; --dark: #d6581b; --light: #ffad73; }
+.flat .bar .fill { position: relative; display: block; height: 100%; }
+.flat .bar .fill::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% + var(--wide) * 0.5774);
+  height: 100%;
+  background: linear-gradient(var(--face) 50%, var(--dark) 50%);
+  clip-path: polygon(0 50%, calc(var(--wide) * 0.2887) 0, calc(100% - var(--wide) * 0.2887) 0, 100% 50%, calc(100% - var(--wide) * 0.2887) 100%, calc(var(--wide) * 0.2887) 100%);
+}
+.flat .bar .fill::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 0;
+  height: 100%;
+  width: calc(var(--wide) * 0.5774);
+  background: var(--light);
+  clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
+}
+.flat .bar.accent .amount { color: var(--accent-text); }
+
+/* A line, a field of squares, icons. */
+.flat .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.flat .chart-line .base { stroke: var(--ink); stroke-width: 6; }
+.flat .chart-line .area { fill: #ffd2b3; }
+.flat .chart-line .trace { stroke: var(--accent); stroke-width: 16; stroke-linejoin: round; stroke-linecap: round; }
+.flat .chart-line .dot { fill: var(--accent); stroke: var(--ink); stroke-width: 6; r: 18px; }
+.flat .chart-line .amount { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 92px; font-weight: 800; line-height: 1; letter-spacing: -0.045em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.flat .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 40px; font-weight: 700; color: var(--muted); }
+.flat .chart-units .cell { fill: var(--faint); stroke: none; opacity: 1; }
+.flat .chart-units .cell.on { fill: var(--accent); stroke: var(--ink); stroke-width: 4; }
+.flat .icon svg { width: 100%; height: 100%; stroke: var(--tone); stroke-width: 3.6; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Windows, chats, and cursors: a window is a slab with a blue bar. */
+.flat .window {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--slab), var(--slab-edge);
+}
+.flat .window .bar { height: 84px; gap: 14px; padding: 0 26px; background: #8fc0ff; color: var(--ink); border-bottom: 5px solid var(--ink); font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
+.flat .window .bar .light { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); }
+.flat .window .lines { padding: 20px 0 24px; font-size: 48px; font-weight: 600; line-height: 78px; letter-spacing: 0; }
+.flat .window .row { padding: 0 26px; }
+.flat .window .gutter { color: var(--muted); font-weight: 800; }
+.flat .window .row.kind-command { font-weight: 800; }
+.flat .window .row.kind-added { background: #d8f1c4; }
+.flat .window .row.kind-removed { background: #ffdcd8; color: var(--muted); }
+.flat .window .row.kind-button .words { border: 5px solid var(--ink); border-radius: 0; background: var(--marker); font-weight: 800; }
+.flat .window .strike { height: 5px; background: var(--muted); }
+.flat .window .stub i { background: var(--faint); opacity: 1; }
+.flat .window .mark-bar { background: var(--marker); }
+.flat .window .row.on { color: var(--on-marker); font-weight: 800; }
+.flat .window .caret { background: var(--accent); }
+.flat .window .line-tag { padding: 0 14px; background: var(--ink); color: var(--paper); font-size: 36px; font-weight: 800; }
+.flat .window .chat { font-size: 46px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em; }
+.flat .window .author { color: var(--muted); font-size: 36px; }
+.flat .bubble { border: 5px solid var(--ink); border-radius: 0; background: #dde4f1; color: var(--ink); }
+.flat .side-right .bubble { background: #ffad73; }
+.flat .draft { border: 5px solid var(--ink); border-radius: 0; background: var(--paper); font-size: 44px; }
+.flat .draft .send { background: var(--accent); stroke: var(--ink); }
+.flat .cursor .arrow { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.flat .cursor .name { padding: 4px 14px 6px; background: var(--ink); color: var(--paper); border-radius: 0; font-size: 36px; font-weight: 800; }
+
+/* A source card, a divider, and the slug. */
+.flat .text.kind-source .card { padding: 16px 26px 18px; background: var(--paper); box-shadow: var(--slab), var(--slab-edge); font-size: 44px; line-height: 1.2; letter-spacing: -0.02em; }
+.flat .text.kind-source .source-tag { color: var(--accent-text); font-weight: 800; }
+.flat .kind-divider .divider-rule { height: 6px; background: var(--ink); opacity: 1; }
+.flat .text.kind-divider .body { width: auto; padding: 0 20px; background: var(--field); font-size: 44px; font-weight: 800; }
+.flat .slug .slug-bar { font-size: 42px; line-height: 1.2; letter-spacing: -0.02em; }
+.flat .slug .name { font-weight: 800; }
+.flat .slug .part { color: var(--muted); }
+
+/* ---- The text layer of the stage. The field is light, so captions stand on it as they are; an edge of the field
+   around each letter keeps them clear of a floor or a place that runs under them. */
+.shade {
+  display: none;
+}
+.captions {
+  --caption-words: 4;
+}
+.line {
+  gap: 2px 20px;
+  font-size: 68px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #6c779b;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 12px var(--field);
+}
+.line .said { color: var(--ink); }
+.line .on { color: var(--accent-text); }
+.leaders polyline { fill: none; stroke: var(--ink); stroke-width: 5; }
+.leaders circle { fill: var(--accent); stroke: var(--ink); stroke-width: 5; }
+.leaders polyline.imagined { stroke: #ba3537; }
+.leaders circle.imagined { fill: #ffffff; stroke: #ba3537; }
+.tag,
+.placed.board,
+.placed.fact,
+.placed.side {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--slab), var(--slab-edge);
+}
+.tag { padding: 6px 22px 10px; font-size: 42px; font-weight: 800; letter-spacing: -0.02em; }
+.tag .state { color: var(--accent-text); }
+.tag.imagined { color: #ba3537; }
+.tag.imagined .state { color: #ba3537; }
+.step { min-width: 84px; height: 84px; padding: 0 14px 4px; border: 5px solid var(--ink); background: var(--marker); color: var(--ink); font-size: 48px; font-weight: 800; }
+.step.imagined { background: #ff968c; }
+.placed { font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+.placed .value { color: var(--accent-text); }
+.placed.number .digits {
+  font-size: 204px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  -webkit-text-stroke: 10px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 2px 1px 0 var(--ink), 4px 2px 0 var(--ink), 6px 4px 0 var(--ink), 8px 5px 0 var(--ink), 10px 6px 0 var(--ink), 12px 7px 0 var(--ink), 14px 8px 0 var(--ink);
+}
+.placed.number .unit { margin-left: 26px; font-size: 80px; }
+.placed.number .unit,
+.placed.number .note,
+.placed.title .words,
+.placed.story .words {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 12px var(--field);
+}
+.placed.number .note { margin-top: 10px; font-size: 48px; }
+.placed.title .words { font-size: 100px; line-height: 1.04; letter-spacing: -0.045em; }
+.placed.story .words { font-size: 66px; line-height: 1.14; }
+.placed.board { padding: 14px 30px 20px; }
+.placed.board .row { font-size: 52px; line-height: 1.28; }
+.placed.fact { padding: 18px 30px 24px; }
+.placed.fact .name { font-size: 54px; line-height: 1.16; }
+.placed.fact .row { font-size: 42px; line-height: 1.3; font-weight: 700; color: var(--muted); }
+.placed.side { padding: 14px 28px 20px; line-height: 1.18; }
+.placed.side .side-name,
+.placed.side .side-outcome { font-size: 52px; }
+.placed.side .side-outcome { color: var(--muted); }
+.placed.side.wins { --side: var(--accent-side); background: var(--accent); }
+.placed.side.wins .side-outcome { color: var(--ink); }
+
+/* The frame a cover is cut from: the picture without the captions and the slug. */
+[data-composition-id]:has(.flat.cover) .captions,
+.flat.cover .slug {
+  display: none !important;
+}

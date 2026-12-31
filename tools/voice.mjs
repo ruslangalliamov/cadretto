@@ -86,18 +86,61 @@ if (current) said.push(current);
 const expected = text.split(/\s+/).filter(Boolean).length;
 if (said.length !== expected) fail(`Word timing mismatch: ${said.length} words timed, ${expected} expected.`);
 
+const SAMPLES = 44100;
+const decoded = spawnSync("ffmpeg", ["-v", "error", "-i", audioPath, "-f", "s16le", "-ac", "1", "-ar", String(SAMPLES), "-"], { maxBuffer: 1 << 29 });
+if (decoded.status !== 0) fail("ffmpeg could not read audio/voice.mp3.");
+const samples = new Int16Array(decoded.stdout.buffer.slice(decoded.stdout.byteOffset, decoded.stdout.byteOffset + decoded.stdout.length - (decoded.stdout.length % 2)));
+
+// The service sometimes times a word across the silence next to it: a word that opens a phrase starts with the
+// pause before it, and a word that closes one is timed after it was said. Such a word stands on silence, so it is
+// moved to its sound. Only the times change, the recording stays as it is.
+const STEP = 0.01;
+const levels = [];
+for (let from = 0; from + STEP * SAMPLES <= samples.length; from += STEP * SAMPLES) {
+  let energy = 0;
+  for (let k = from; k < from + STEP * SAMPLES; k++) energy += samples[k] ** 2;
+  levels.push(10 * Math.log10(Math.max(1, energy / (STEP * SAMPLES)) / 32768 ** 2));
+}
+// Silence is 30 dB under the loud parts of this voice.
+const hush = [...levels].sort((a, b) => a - b)[Math.floor(levels.length * 0.9)] - 30;
+const silent = levels.map((level) => level < hush);
+const closes = (word) => !word || /[.,!?:;…—–]["'”’»)\]]*$/.test(word.text);
+let moved = 0;
+said.forEach((word, index) => {
+  const at = Math.round(word.start / STEP);
+  let first = at;
+  while (first < at + 5 && !silent[first]) first++;
+  if (!silent[first]) return;
+  let last = first;
+  while (silent[first - 1]) first--;
+  while (silent[last]) last++;
+  const [from, to] = [first * STEP, last * STEP]; // the silence the word stands on
+  // The closed lips inside a word like "spin" are shorter than this.
+  if (to - from < 0.15 || to - word.start < 0.12) return;
+  const previous = said[index - 1];
+  // The word was said on the side of the silence with more sound left for it. The end of a phrase on that side
+  // counts for as much as 0.15 s of sound: that is where a voice pauses.
+  const before = previous ? Math.max(0, from - previous.end) + (closes(word) ? 0.15 : 0) : 0;
+  const after = Math.max(0, word.end - to) + (closes(previous) ? 0.15 : 0);
+  if (after >= before) {
+    word.start = Math.min(to, word.end - 0.04);
+    word.last = Math.max(word.last, word.start);
+  } else {
+    let start = Math.max(previous.start + 0.04, Math.min(previous.end, from - 0.12));
+    while (start < from - 0.12 && silent[Math.round(start / STEP)]) start += STEP;
+    word.start = start;
+    word.end = Math.max(from, word.start + 0.04);
+    word.last = word.start;
+    previous.end = Math.min(previous.end, word.start);
+  }
+  moved++;
+});
+
 const probe = run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", audioPath]);
 const recorded = Number(probe.stdout.trim());
 
 // The quietest moment of the recording between two times: a silence put there doesn't cut a word.
-let samples = null;
-const SAMPLES = 44100;
 function quietest(from, to) {
-  if (!samples) {
-    const { stdout, status } = spawnSync("ffmpeg", ["-v", "error", "-i", audioPath, "-f", "s16le", "-ac", "1", "-ar", String(SAMPLES), "-"], { maxBuffer: 1 << 29 });
-    if (status !== 0) fail("ffmpeg could not read audio/voice.mp3.");
-    samples = new Int16Array(stdout.buffer.slice(stdout.byteOffset, stdout.byteOffset + stdout.length - (stdout.length % 2)));
-  }
   const window = Math.round(0.02 * SAMPLES);
   let best = Infinity;
   let at = (from + to) / 2;
@@ -178,4 +221,5 @@ writeJson(join(dir, "timing.json"), timing);
 syncStage(dir);
 console.log(`Voice ready: ${audioLength.toFixed(2)} s, ${words.length} words, ${timed.length} scenes.`);
 for (const scene of timed) console.log(`  ${scene.id}: ${scene.start.toFixed(2)} to ${scene.end.toFixed(2)}`);
+if (moved) console.log(`Moved ${moved} word(s) that were timed on silence to where they are said.`);
 if (pauses.length) console.log(`The voice waits in ${new Set(pauses.map((item) => item.word)).size} place(s): ${total(silence).toFixed(2)} s added between its words. The recording is unchanged, no credits spent on that.`);

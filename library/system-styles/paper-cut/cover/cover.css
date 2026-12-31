@@ -1,0 +1,23 @@
+/* The cover in Paper Cut: the page of the video, and the hook in letters cut out of paper, with the marked words in the
+   accent color. A video in one of the style's palettes gets the cover in it. */
+:root {
+  --ground: var(--page, #cfe5e6);
+  --cut-letters: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='letters' x='-8%25' y='-12%25' width='118%25' height='134%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.016' numOctaves='1' seed='4' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='9' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeDropShadow in='d' dx='1' dy='2' stdDeviation='1.2' flood-color='%23241420' flood-opacity='0.3' result='s0'/%3E%3CfeDropShadow in='s0' dx='4' dy='8' stdDeviation='5' flood-color='%23241420' flood-opacity='0.32' result='s1'/%3E%3C/filter%3E%3C/svg%3E#letters");
+}
+html,
+body {
+  background: var(--page, #cfe5e6);
+}
+.backdrop {
+  background: var(--page, #cfe5e6);
+}
+#hook {
+  font-family: "Rubik", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--ink, #2c2738);
+  filter: var(--cut-letters);
+}
+#hook em {
+  color: var(--accent, #b73829);
+}

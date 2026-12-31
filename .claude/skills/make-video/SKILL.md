@@ -5,7 +5,7 @@ description: Turns a topic into a finished short vertical video. Use when the us
 
 # Make a video
 
-Before the first stage, check the setup: `node_modules` exists, and `.env` has `ELEVENLABS_API_KEY`. If either is missing, follow "Setup" in `AGENTS.md`.
+Before the first stage, check the setup: `node_modules` exists, and `.env` has `ELEVENLABS_API_KEY`. If either is missing, follow "Setup" in `AGENTS.md`. A video without a voice needs the key only when new sound effects or music are to be made for it.
 
 Then find the channel: `node tools/channel.mjs` lists the channels and their empty sections. With none, follow "The first run" in the `channel` skill. With one, that is the channel. With several, take the one the user's words point to, and ask only when they point to none.
 

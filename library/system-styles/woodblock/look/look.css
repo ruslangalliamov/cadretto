@@ -1,0 +1,434 @@
+/* Woodblock: the page, the elements, and every text. The picture itself is drawn by look.js. Words stand on cartouches:
+   bare paper in a double ink rule, as the title strip of a print, or a red seal with paper words. Where elements stand is
+   the grid's, set in look.js; where captions, labels, and the stage's texts sit is the stage's. */
+:root {
+  --paper: #f1e8d2;
+  --leaf: #fbf6e8;       /* a cartouche: paper left bare by the blocks */
+  --ink: #24201d;
+  --accent: #b83b28;     /* red: the seal and the one thing that matters */
+  --indigo: #2b4468;
+  --indigo-pale: #8fa6b8;
+  --ochre: #d9a650;      /* marked words */
+  --ochre-pale: #f0d79d;
+  --muted: #7a6f60;      /* worn ink */
+  --faint: #cdbf9f;      /* blank bars, empty units, rules */
+  --marker: var(--ochre);
+  --on-marker: var(--ink);
+  --head: "Zen Antique", "Alegreya", serif;
+  --book: "Shippori Mincho", "Alegreya", Georgia, serif;
+}
+html,
+body {
+  background: var(--paper);
+}
+/* The sheet under a video that has no picture of its own: paper with a fine grain, still. */
+.flat {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27256%27%20height%3D%27256%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%270.75%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.32%200%200%200%200%200.24%200%200%200%200%200.14%200%200%200%200.09%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27256%27%20height%3D%27256%27%20filter%3D%27url(%23n)%27%2F%3E%3C%2Fsvg%3E");
+  color: var(--ink);
+  font-family: var(--book);
+  font-variant-numeric: lining-nums;
+}
+.flat.cover { background-image: none; }
+
+/* ---- The elements of the flat world. */
+.flat .el {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 0 50%;
+}
+.flat .tone-ink { --tone: var(--ink); }
+.flat .tone-accent { --tone: var(--accent); }
+.flat .tone-muted { --tone: var(--muted); }
+.flat .tone-paper { --tone: var(--leaf); }
+.flat .el { color: var(--tone); }
+/* An ink block is a cartouche: bare paper in a double ink rule, its words ink. An accent block is a seal: red, its
+   words paper. */
+.flat .el.fill-ink { background: var(--leaf); padding: 18px 30px 22px; box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 9px var(--leaf), inset 0 0 0 11px var(--ink); }
+.flat .el.fill-ink.tone-paper { --tone: var(--ink); }
+.flat .el.fill-accent { background: var(--accent); --tone: var(--leaf); padding: 18px 30px 22px; box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 9px var(--accent), inset 0 0 0 11px var(--leaf); }
+.flat .align-center { text-align: center; align-items: center; transform-origin: 50% 50%; }
+.flat .align-right { text-align: right; align-items: flex-end; transform-origin: 100% 50%; }
+.flat .valign-middle { justify-content: center; }
+.flat .valign-bottom { justify-content: flex-end; }
+
+/* Text: four sizes. Headlines are Zen Antique, carved and soft at the corners; plain words Shippori Mincho; a note is
+   a printer's line: red capitals, spaced, after a small square seal. */
+.flat .text .body { width: 100%; }
+.flat .text.size-display { font-family: var(--head); font-size: 168px; font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
+.flat .text.size-title { font-family: var(--head); font-size: 104px; font-weight: 400; line-height: 1.04; letter-spacing: 0; }
+.flat .text.size-body { font-size: 58px; font-weight: 700; line-height: 1.2; }
+.flat .text.size-note { font-size: 40px; font-weight: 800; line-height: 1.25; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.flat .text.size-note .body::before { content: ""; display: inline-block; width: 0.62em; height: 0.62em; margin: 0 0.5em 0.06em 0; background: var(--accent); box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px var(--leaf); vertical-align: middle; }
+.flat .text.align-center.size-note .body::before,
+.flat .text.align-right.size-note .body::before { display: none; }
+.flat .text.tone-muted.size-note,
+.flat .text.tone-ink.size-note { color: var(--tone); }
+/* Plain words at the large sizes stay in the mincho; a program's words are the mincho on a strip of bare paper,
+   ruled above and below, as a list copied into a print. */
+.flat .text.face-body.size-title,
+.flat .text.face-body.size-display { font-family: var(--book); font-weight: 800; letter-spacing: -0.01em; }
+.flat .text.face-body.size-display { font-size: 140px; line-height: 1.02; }
+.flat .text.face-body.size-title { font-size: 90px; line-height: 1.06; }
+.flat .text.face-code { font-family: var(--book); letter-spacing: 0.02em; }
+.flat .text.face-code.size-display { font-size: 110px; }
+.flat .text.face-code.size-title { font-size: 76px; }
+.flat .text.face-code .body { width: auto; align-self: flex-start; padding: 0.06em 0.34em 0.12em; background: var(--leaf); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); font-weight: 700; }
+.flat .text.align-center.face-code .body { align-self: center; }
+/* Strong words are red. */
+.flat .text .strong { color: var(--accent); font-weight: 800; }
+.flat .fill-accent .strong { color: var(--ochre-pale); }
+.flat .text .ln.marked { line-height: 1.18; }
+/* The marker: a block of yellow printed under the words, its edges a little soft, the words ink on it. */
+.flat .hl { display: inline-block; padding: 0.02em 0.16em 0.06em; margin: 0 -0.08em; line-height: inherit; }
+.flat .hl-ink { line-height: inherit; background: var(--ochre); color: var(--ink); box-shadow: inset 0 -0.14em 0 rgba(150, 95, 30, 0.28), 0 0 0 2px rgba(110, 74, 44, 0.35); border-radius: 2px; }
+.flat .fill-accent .hl-ink,
+.flat .fill-ink .hl-ink { color: var(--ink); }
+
+/* A source card: a cartouche of bare paper in a double rule, its tag a red seal-word. */
+.flat .text.kind-source .card {
+  width: 100%;
+  align-items: baseline;
+  gap: 4px 20px;
+  padding: 18px 26px 20px;
+  background: var(--leaf);
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 6px var(--leaf), inset 0 0 0 7.5px var(--ink);
+  font-family: var(--book);
+}
+.flat .text.kind-source .source-tag { flex: none; padding: 2px 12px 4px; background: var(--accent); color: var(--leaf); font-size: 34px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.2; }
+.flat .text.kind-source .what { flex: 1 1 300px; text-wrap: balance; font-size: 42px; font-weight: 500; line-height: 1.2; }
+
+/* A divider: a double ink rule, its words red on bare paper. */
+.flat .text.kind-divider .divider-rule { height: 8px; margin-top: -4px; background: linear-gradient(var(--ink) 0 3px, transparent 3px 6px, var(--ink) 6px 7.5px); opacity: 1; }
+.flat .text.kind-divider .body { align-self: flex-start; width: auto; padding: 0 22px 4px; background: var(--paper); color: var(--accent); font-size: 40px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; border: 0; }
+.flat .text.kind-divider.align-center .body { align-self: center; }
+
+/* Numbers: the mincho's figures, heavy, of one width; the caption a printer's line under them. */
+.flat .number .value { width: 100%; white-space: nowrap; font-family: var(--book); font-weight: 800; line-height: 0.95; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em; }
+.flat .number.size-display .value { font-size: 240px; }
+.flat .number.size-title .value { font-size: 150px; }
+.flat .number.size-body .value { font-size: 86px; }
+.flat .number.size-note .value { font-size: 50px; }
+.flat .number .caption { width: 100%; margin-top: 14px; color: var(--accent); font-size: 42px; font-weight: 800; line-height: 1.15; letter-spacing: 0.1em; text-transform: uppercase; }
+.flat .fill-accent.number .caption { color: var(--ochre-pale); }
+
+/* Bars: one row each, the name, the bar, its sum. A bar is graded as a print's sky: deep indigo at its root, let down
+   toward its end, in an ink keyline; the bar that matters is red graded the same way. */
+.flat .chart-bars { justify-content: flex-end; gap: 24px; }
+.flat .chart-bars .bar { display: flex; flex-direction: row; align-items: center; gap: 0 20px; flex: 1 1 0; min-height: min-content; max-height: 110px; }
+.flat .chart-bars.fill-ink,
+.flat .chart-bars.fill-accent { padding: 34px 36px; }
+.flat .bar .head { display: contents; }
+.flat .bar .name { order: 0; flex: 0 0 150px; font-size: 46px; font-weight: 700; line-height: 1; }
+.flat .bar .amount { order: 2; flex: 0 0 auto; min-width: 150px; text-align: right; font-family: var(--book); font-weight: 800; font-size: 64px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.flat .bar .track { order: 1; flex: 1 1 0; align-self: stretch; min-height: 54px; }
+.flat .bar .fill { display: block; height: 100%; min-height: 54px; background: linear-gradient(90deg, var(--indigo) 0, var(--indigo) 35%, var(--indigo-pale) 100%); box-shadow: 0 0 0 3px var(--ink); }
+.flat .bar.accent .fill { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 80%, var(--ink)) 0, var(--accent) 40%, color-mix(in srgb, var(--accent) 55%, var(--leaf)) 100%); }
+.flat .bar.accent .amount { color: var(--accent); }
+
+/* Line: an ink line cut by the key block over a graded wash of indigo, its value at its head. */
+.flat .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.flat .chart-line .base { stroke: var(--ink); stroke-width: 5; }
+.flat .chart-line .trace { stroke: var(--ink); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+.flat .chart-line .area { fill: var(--indigo-pale); opacity: 0.6; }
+.flat .chart-line .dot { fill: var(--accent); stroke: var(--ink); stroke-width: 5; }
+.flat .chart-line .amount { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: var(--book); font-size: 100px; font-weight: 800; line-height: 1; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+.flat .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; color: var(--accent); font-size: 38px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* On a cartouche a line and a field of units stand inside its rule. */
+.flat :is(.chart-line, .chart-units):is(.fill-ink, .fill-accent) { container-type: size; padding: 0; }
+.flat :is(.chart-line, .chart-units):is(.fill-ink, .fill-accent) > * { scale: 0.84; transform-origin: 50cqw 50cqh; }
+.flat .chart-line:is(.fill-ink, .fill-accent) > .axis { transform-origin: 50% calc(100% - 50cqh); }
+
+/* A field of units: squares of indigo in an ink keyline; the empty ones a faint keyline on bare paper. */
+.flat .chart-units .cell { rx: 2px; ry: 2px; fill: none; stroke: var(--faint); stroke-width: 4; opacity: 1; }
+.flat .chart-units .cell.on { fill: var(--indigo); stroke: var(--ink); stroke-width: 3; }
+.flat .chart-units.tone-accent .cell.on { fill: var(--accent); }
+
+/* Icons: cut by the key block, ink and a little heavy. */
+.flat .icon svg { width: 100%; height: 100%; stroke: var(--tone); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.flat .icon.tone-accent svg { stroke: var(--accent); }
+
+/* A program's window: a cartouche of bare paper in a double ink rule, its name after a red seal over a fine
+   rule. Lines in the mincho; a marked line is printed over a block of yellow; a removed line worn and struck. */
+.flat .window { border: 3px solid var(--ink); background: var(--leaf); color: var(--ink); box-shadow: inset 0 0 0 6px var(--leaf), inset 0 0 0 7.5px var(--ink), 6px 8px 0 color-mix(in srgb, var(--indigo) 22%, transparent); }
+.flat .window .bar { height: 74px; gap: 14px; padding: 8px 26px 0; margin: 0 10px; background: transparent; color: var(--ink); border-bottom: 2px solid var(--ink); font-family: var(--book); font-size: 40px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.flat .window .bar .light { width: 24px; height: 24px; border-radius: 0; background: var(--accent); box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px var(--leaf); }
+.flat .window .bar .light ~ .light { display: none; }
+.flat .window .bar .sign { display: none; }
+.flat .window .title { margin-left: 0; }
+.flat .window .lines { display: flex; flex-direction: column; flex: 1; padding: 16px 0 22px; font-family: var(--book); font-size: 44px; font-weight: 700; line-height: 68px; }
+.flat .window .row { flex: 1 0 70px; max-height: 106px; padding: 0 30px; }
+.flat .window .row.kind-gap { flex: 0 0 28px; }
+.flat .window .gutter { width: 44px; min-width: 44px; color: var(--accent); font-weight: 800; }
+.flat .window .row.kind-command { font-weight: 800; }
+.flat .window .row.kind-added { font-weight: 800; color: var(--indigo); }
+.flat .window .row.tone-muted,
+.flat .window .row.kind-removed { color: var(--muted); }
+.flat .window .strike { height: 4px; background: var(--accent); }
+.flat .window .stub { gap: 16px; }
+.flat .window .stub i { height: 18px; background: var(--faint); opacity: 1; border-radius: 2px; }
+.flat .window .row > .mark-bar { top: 8px; bottom: 8px; left: 20px; right: 20px; height: auto; background: var(--ochre); box-shadow: inset 0 -6px 0 rgba(150, 95, 30, 0.25); border-radius: 2px; }
+.flat .window .row.on { color: var(--ink); font-weight: 800; }
+.flat .window .caret { width: 5px; height: 50px; margin-left: 4px; background: var(--accent); }
+.flat .window .line-tag { padding: 0 10px; background: var(--accent); color: var(--leaf); font-family: var(--book); font-size: 32px; font-weight: 800; letter-spacing: 0.1em; line-height: 46px; text-transform: uppercase; }
+.flat .window .bubble { border: 3px solid var(--ink); background: var(--leaf); font-family: var(--book); font-weight: 700; border-radius: 2px; box-shadow: inset 0 0 0 4px var(--leaf), inset 0 0 0 5.5px var(--ink); }
+.flat .window .side-right .bubble { background: var(--indigo); border-color: var(--ink); color: var(--leaf); box-shadow: inset 0 0 0 4px var(--indigo), inset 0 0 0 5.5px var(--leaf); }
+.flat .window .author { color: var(--accent); font-family: var(--book); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 1; }
+.flat .window .draft { border: 3px solid var(--ink); border-radius: 2px; font-family: var(--book); font-weight: 700; }
+
+/* A window that holds things is a print: a narrow margin of paper in a double keyline, its title in a strip of bare
+   paper across the top. */
+.flat .window.holds-pane { border: 3px solid var(--ink); background: var(--leaf); box-shadow: inset 0 0 0 5px var(--leaf), inset 0 0 0 6.5px var(--ink), 6px 8px 0 color-mix(in srgb, var(--indigo) 22%, transparent); }
+.flat .window.holds-pane .bar { height: 66px; padding: 6px 22px 0; margin: 0 8px; border-bottom: 2px solid var(--ink); background: transparent; color: var(--ink); justify-content: flex-start; }
+.flat .window.holds-pane .title { margin-left: 0; }
+.flat .window.holds-pane .bar .light { width: 22px; height: 22px; }
+.flat .window.holds-pane .bar .sign { display: none; }
+
+/* A cursor: an ink arrow edged in paper, its name in a small cartouche. */
+.flat .cursor .arrow { fill: var(--ink); stroke: var(--leaf); }
+.flat .cursor .ring { border-color: var(--accent); }
+.flat .cursor .name { background: var(--leaf); color: var(--ink); box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 5px var(--leaf), inset 0 0 0 6.5px var(--ink); font-family: var(--book); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.flat .cursor .caret { background: var(--accent); }
+
+/* The slug: the title cartouche of a print, set into the top of the sheet: the story's short name in Zen Antique,
+   the part of the story at the right in red, in a double rule. */
+.flat .slug .slug-bar { padding: 8px 22px 10px; background: var(--leaf); box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 5px var(--leaf), inset 0 0 0 6.5px var(--ink); color: var(--ink); font-family: var(--book); font-size: 38px; font-weight: 800; line-height: 1.15; letter-spacing: 0.1em; text-transform: uppercase; }
+.flat .el.slug:is(.fill-ink, .fill-accent) { padding: 0; background: none; box-shadow: none; }
+.flat .slug .name { font-family: var(--head); font-weight: 400; letter-spacing: 0.01em; text-transform: none; font-size: 50px; }
+.flat .slug .part { color: var(--accent); }
+
+/* ---- The text layer: captions and labels, over the sheet. No vignette and no shade: the paper is light. */
+.overlay {
+  font-family: var(--book);
+  color: var(--ink);
+}
+.vignette,
+.shade {
+  display: none;
+}
+.leaders polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.leaders circle {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.tag {
+  padding: 6px 20px 10px;
+  background: var(--leaf);
+  color: var(--ink);
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 5px var(--leaf), inset 0 0 0 6.5px var(--ink);
+}
+/* The label of an imagined thing, one that shows what would go wrong, is a red seal with a dashed leader. */
+.leaders polyline.imagined {
+  stroke-dasharray: 12 10;
+}
+.leaders circle.imagined {
+  fill: var(--leaf);
+}
+.tag.imagined {
+  background: var(--accent);
+  color: var(--leaf);
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 5px var(--accent), inset 0 0 0 6.5px var(--leaf);
+}
+/* Captions: a strip of bare paper in a double rule; the spoken word red, words to come worn. */
+.captions { --caption-words: 4; }
+.line {
+  inset: 18px 0;
+  gap: 0 16px;
+  padding: 6px 22px 12px;
+  background: var(--leaf);
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 5px var(--leaf), inset 0 0 0 6.5px var(--ink);
+  font-size: 58px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.line .said {
+  color: var(--ink);
+}
+.line .on {
+  color: var(--accent);
+}
+
+/* The state word of a label: a block of yellow under the name. */
+.tag.stated {
+  align-items: stretch;
+  padding: 0;
+  text-align: center;
+}
+.tag.stated > :first-child {
+  padding: 6px 20px;
+}
+.tag .state {
+  margin: 0 9px 9px;
+  padding: 0 14px 4px;
+  background: var(--ochre);
+  color: var(--ink);
+}
+.tag.imagined .state {
+  background: var(--leaf);
+  color: var(--accent);
+}
+/* A step number: a square red seal, its number cut out in paper. */
+.step {
+  min-width: 88px;
+  height: 88px;
+  padding: 0 14px 6px;
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--leaf);
+  font-family: var(--book);
+  font-size: 58px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 6px var(--accent), inset 0 0 0 8px var(--leaf);
+}
+.step.imagined {
+  background: var(--leaf);
+  color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent), inset 0 0 0 6px var(--leaf), inset 0 0 0 8px var(--accent);
+}
+
+/* ---- Text in its own place. */
+.placed {
+  color: var(--ink);
+  font-family: var(--book);
+  font-weight: 800;
+}
+.placed .value {
+  font-family: var(--book);
+  font-weight: 800;
+}
+/* A big number, a title, and a story line have no plate: an edge of paper around each sign keeps them clear of the
+   picture behind. The title is Zen Antique; the number the mincho's figures, its unit red. */
+.placed.number .digits,
+.placed.number .unit,
+.placed.number .note,
+.placed.title .words,
+.placed.story .words {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 12px var(--leaf);
+}
+.placed.number .figure {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 22px;
+  max-width: 760px;
+}
+.placed.number .digits {
+  font-family: var(--book);
+  font-size: 210px;
+  font-weight: 800;
+  line-height: 0.95;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.placed.number .unit {
+  color: var(--accent);
+  font-size: 76px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.placed.number .note {
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 44px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.placed.title .words {
+  font-family: var(--head);
+  font-size: 112px;
+  font-weight: 400;
+  line-height: 1.04;
+}
+.placed.story .words {
+  font-size: 66px;
+  font-weight: 700;
+  line-height: 1.18;
+}
+/* A board: a cartouche of indigo in a double paper rule, its words paper, its numbers yellow. */
+.placed.board {
+  padding: 16px 30px 20px;
+  background: var(--indigo);
+  color: var(--leaf);
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 6px var(--indigo), inset 0 0 0 8px var(--leaf);
+}
+.placed.board .row {
+  font-size: 50px;
+  line-height: 1.26;
+}
+.placed.board .value {
+  color: var(--ochre-pale);
+}
+/* A fact card: a cartouche of bare paper; the name in Zen Antique over a double rule, fine rules between the rest. */
+.placed.fact {
+  align-items: stretch;
+  min-width: 290px;
+  padding: 14px 26px 10px;
+  background: var(--leaf);
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 6px var(--leaf), inset 0 0 0 7.5px var(--ink);
+}
+.placed.fact .name {
+  padding: 6px 4px 12px;
+  border-bottom: 3px double var(--ink);
+  font-family: var(--head);
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1.08;
+}
+.placed.fact .row {
+  padding: 8px 4px 10px;
+  border-top: 2px solid var(--faint);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.placed.fact .name + .row {
+  border-top: 0;
+}
+/* Two sides: the name on a block of indigo; under it the outcome on bare paper, or on yellow for the side that wins. */
+.placed.side {
+  align-items: stretch;
+  min-width: 330px;
+  background: var(--indigo);
+  color: var(--leaf);
+  line-height: 1.14;
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 6px var(--indigo), inset 0 0 0 8px var(--leaf);
+}
+.placed.side .side-name {
+  padding: 10px 26px 12px;
+  font-family: var(--head);
+  font-size: 60px;
+  font-weight: 400;
+}
+.placed.side .side-open {
+  background: var(--leaf);
+  color: var(--ink);
+}
+.placed.side .side-outcome {
+  padding: 8px 26px 12px;
+  font-size: 50px;
+}
+.placed.side.wins .side-open {
+  background: var(--ochre);
+  color: var(--ink);
+}
+
+/* ---- The frame a cover is cut from: the picture without the captions, the slug, and the printer's notes. */
+[data-composition-id]:has(.flat.cover) .captions,
+.flat.cover .slug,
+.flat.cover .text.size-note:not(.kind-divider):not(.kind-source) {
+  display: none;
+}

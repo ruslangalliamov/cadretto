@@ -1,0 +1,461 @@
+/* The look of Riso: a stencil print in two transparent inks on uncoated paper. The first ink is the darker one and
+   carries most of the words; the second is bright and marks the one thing that matters. Where the two lie on each
+   other they mix into a third, deep color, which sets plain words. Every solid of ink has its grain, and big type is
+   printed in both inks, the second a few pixels off. look.js prints the pictures, and big words over them, with
+   these same colors; text-shadow stands in for it in a scene without a picture. Where elements stand is the grid's,
+   set in look.js; where captions, labels, and the stage's texts sit is the stage's. */
+:root {
+  /* The pair of inks. Change these three lines together to print the style in another pair: --both is what the first
+     ink looks like under the second. */
+  --ink-a: #0078bf;   /* the first ink: blue */
+  --ink-b: #ff48b0;   /* the second ink: fluorescent pink */
+  --both: #1a2a7c;    /* the two inks on each other */
+  --paper: #f4efe4;   /* warm uncoated paper */
+  --tint-a: color-mix(in srgb, var(--ink-a) 26%, var(--paper));
+  --tint-b: color-mix(in srgb, var(--ink-b) 24%, var(--paper));
+  --ink: var(--ink-a);
+  --accent: var(--ink-b);
+  --muted: color-mix(in srgb, var(--ink-a) 55%, var(--paper));
+  --marker: var(--ink-b);
+  --on-marker: var(--both);
+  /* The grain: paper-colored specks laid over a solid of ink, 2 to 4 pixels across, still on the page. */
+  --grain: url(grain.svg);
+  /* A tone of an ink as the screen makes it: round dots in slanted rows. */
+  --dots: radial-gradient(circle at 25% 25%, var(--ink-a) 27%, transparent 32%) 0 0 / 20px 20px, radial-gradient(circle at 75% 75%, var(--ink-a) 27%, transparent 32%) 0 0 / 20px 20px;
+  --off: 7px 5px 0 var(--ink-b);
+  --head: "Anton", "Bricolage Grotesque", sans-serif;
+  --sans: "Bricolage Grotesque", sans-serif;
+  --mono: "JetBrains Mono", Menlo, monospace;
+}
+html,
+body {
+  background: var(--paper);
+}
+
+.flat {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-feature-settings: "tnum" 1;
+}
+/* ---- The elements of the flat world. Nothing leans on its own and nothing casts a shadow but the second ink's. */
+.flat .el {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 0 50%;
+}
+.flat .tone-ink { --tone: var(--ink); }
+.flat .tone-accent { --tone: var(--accent); }
+.flat .tone-muted { --tone: var(--muted); }
+.flat .tone-paper { --tone: var(--paper); }
+.flat .el { color: var(--tone); }
+/* A block is a solid of ink with the grain, square corners, its words in the deep color or the paper. */
+.flat .el.fill-accent { background: var(--grain) 0 0 / 256px 256px, var(--accent); --tone: var(--both); padding: 24px 30px; }
+.flat .el.fill-ink { background: var(--grain) 0 0 / 256px 256px, var(--ink-a); --tone: var(--paper); padding: 24px 30px; }
+.flat .align-center { text-align: center; align-items: center; transform-origin: 50% 50%; }
+.flat .align-right { text-align: right; align-items: flex-end; transform-origin: 100% 50%; }
+.flat .valign-middle { justify-content: center; }
+.flat .valign-bottom { justify-content: flex-end; }
+
+/* Text: four sizes. Headlines are heavy capitals, in the first ink, with the second ink's shadow off register. Plain
+   words are the deep color, set clean. A note is small spaced capitals in the deep color under a short bar of the
+   second ink. */
+.flat .text .body { width: 100%; }
+.flat .text.size-display { font-family: var(--head); font-size: 156px; font-weight: 400; line-height: 0.92; letter-spacing: 0.005em; text-transform: uppercase; text-shadow: var(--off); }
+.flat .text.size-title { font-family: var(--head); font-size: 112px; font-weight: 400; line-height: 0.96; letter-spacing: 0.01em; text-transform: uppercase; text-shadow: 5px 4px 0 var(--ink-b); }
+.flat .text.size-body { font-size: 54px; font-weight: 600; line-height: 1.12; color: var(--both); }
+.flat .text.size-note { font-size: 36px; font-weight: 700; line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; color: var(--both); }
+.flat .text.size-note .body::before { content: ""; display: block; width: 72px; height: 12px; margin-bottom: 16px; background: var(--ink-b); }
+.flat .text.size-note.align-center .body::before { margin-left: auto; margin-right: auto; }
+.flat .text.size-note.align-right .body::before { margin-left: auto; }
+/* Words in the accent tone print in both inks: the second ink alone is too pale on paper to read, so it stands as their
+   shadow. */
+.flat .text.tone-accent { color: var(--both); text-shadow: 5px 4px 0 var(--ink-b); }
+.flat .text.tone-muted.size-body,
+.flat .text.tone-muted.size-note { color: var(--muted); }
+.flat .text.tone-paper { text-shadow: none; }
+.flat .fill-accent.text,
+.flat .fill-ink.text { text-shadow: none; }
+.flat .fill-accent.text.size-body,
+.flat .fill-accent.text.size-note { color: var(--both); }
+.flat .fill-ink.text.size-body,
+.flat .fill-ink.text.size-note { color: var(--paper); }
+.flat .fill-accent.text.size-note .body::before,
+.flat .fill-ink.text.size-note .body::before { background: var(--paper); }
+/* Plain words and a program's words at the large sizes keep their own faces. */
+.flat .text.face-body.size-title,
+.flat .text.face-body.size-display { font-family: var(--sans); font-weight: 700; text-transform: none; letter-spacing: -0.02em; }
+.flat .text.face-body.size-display { font-size: 132px; line-height: 0.98; }
+.flat .text.face-body.size-title { font-size: 92px; line-height: 1.02; }
+.flat .text.face-code { font-family: var(--mono); text-transform: none; text-shadow: none; }
+.flat .text.face-code.size-display { font-size: 96px; }
+.flat .text.face-code.size-title { font-size: 68px; }
+.flat .text.face-code .body { width: auto; align-self: flex-start; padding: 0.06em 0.3em 0.1em; background: var(--grain) 0 0 / 256px 256px, var(--ink-a); color: var(--paper); font-weight: 700; letter-spacing: -0.02em; }
+.flat .text.align-center.face-code .body { align-self: center; }
+.flat .text .strong { color: var(--both); text-decoration: underline 0.14em var(--ink-b); text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+.flat .fill-accent .strong { color: var(--both); text-decoration-color: var(--paper); }
+.flat .fill-ink .strong { color: var(--paper); text-decoration-color: var(--ink-b); }
+.flat .text .ln.marked { line-height: 1.08; }
+/* The marker: a stroke of the second ink behind the words, with its grain, the words in the deep color and without
+   the shadow, as the two inks print on each other. On a block of the second ink it is the first. */
+.flat .hl { display: inline-block; padding: 0.04em 0.12em 0; margin: 0 -0.04em; line-height: inherit; text-shadow: none; }
+.flat .hl-ink { line-height: inherit; background: var(--grain) 0 0 / 256px 256px, var(--ink-b); color: var(--both); }
+.flat .fill-accent .hl-ink { background: var(--grain) 0 0 / 256px 256px, var(--ink-a); color: var(--paper); }
+.flat .fill-ink .hl-ink { background: var(--grain) 0 0 / 256px 256px, var(--ink-b); color: var(--both); }
+
+/* A source card: a slip of the first ink's tint, its tag a chip of the second ink. */
+.flat .text.kind-source .card {
+  width: 100%;
+  align-items: baseline;
+  gap: 6px 22px;
+  padding: 20px 26px 22px;
+  background: var(--grain) 0 0 / 256px 256px, var(--tint-a);
+  color: var(--both);
+  font-family: var(--sans);
+  text-shadow: none;
+}
+.flat .text.kind-source .source-tag { flex: none; padding: 4px 14px 6px; background: var(--ink-b); color: var(--both); font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; }
+.flat .text.kind-source .what { flex: 1 1 300px; text-wrap: balance; font-size: 42px; font-weight: 600; line-height: 1.16; text-transform: none; }
+
+/* A divider: a thick bar of the first ink, its words on a chip of the second at its left end, in its middle when
+   centered. */
+.flat .text.kind-divider .divider-rule { height: 12px; margin-top: -6px; background: var(--grain) 0 0 / 256px 256px, var(--ink-a); opacity: 1; }
+.flat .text.kind-divider .body { align-self: flex-start; width: auto; padding: 6px 20px 8px; background: var(--ink-b); color: var(--both); font-size: 36px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-shadow: none; }
+.flat .text.kind-divider .body::before { display: none; }
+.flat .text.kind-divider.align-center .body { align-self: center; }
+
+/* Numbers: heavy, digits of one width, in the first ink with the second ink's shadow. The caption in
+   spaced capitals of the deep color. */
+.flat .number .value { width: 100%; white-space: nowrap; font-family: var(--head); font-weight: 400; line-height: 0.96; letter-spacing: 0; font-variant-numeric: tabular-nums; text-shadow: var(--off); }
+.flat .number.size-display .value { font-size: 280px; text-shadow: 9px 7px 0 var(--ink-b); }
+.flat .number.size-title .value { font-size: 190px; text-shadow: 7px 6px 0 var(--ink-b); }
+.flat .number.size-body .value { font-size: 108px; text-shadow: 5px 4px 0 var(--ink-b); }
+.flat .number.size-note .value { font-size: 62px; text-shadow: 3px 3px 0 var(--ink-b); }
+.flat .number .caption { margin-top: 16px; font-size: 40px; font-weight: 700; line-height: 1.12; letter-spacing: 0.12em; text-transform: uppercase; color: var(--both); text-shadow: none; }
+.flat .number.tone-accent .value { color: var(--both); }
+.flat .number.fill-accent .value,
+.flat .number.fill-ink .value { text-shadow: none; }
+.flat .number.fill-accent .caption { color: var(--both); }
+.flat .number.fill-ink .caption { color: var(--paper); }
+.flat .number.size-display .caption { margin-top: 22px; }
+
+/* Bars: one row each, the name, a solid bar of the first ink with its grain, and its value at the right. The bar that
+   matters is the second ink. */
+.flat .chart-bars { justify-content: flex-end; gap: 22px; }
+.flat .chart-bars .bar { display: flex; flex-direction: row; align-items: center; gap: 0 20px; flex: 1 1 0; min-height: min-content; max-height: 130px; }
+.flat .bar .head { display: contents; }
+.flat .bar .name { order: 0; flex: 0 0 236px; font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; color: var(--both); }
+.flat .bar .amount { order: 2; flex: 0 0 auto; min-width: 186px; text-align: right; font-family: var(--head); font-weight: 400; font-size: 84px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink-a); text-shadow: 4px 3px 0 var(--ink-b); }
+.flat .bar .track { order: 1; flex: 1 1 0; align-self: stretch; min-height: 60px; }
+.flat .bar .fill { display: block; height: 100%; min-height: 60px; background: var(--grain) 0 0 / 256px 256px, var(--ink-a); }
+.flat .bar.accent .fill { background: var(--grain) 0 0 / 256px 256px, var(--ink-b); }
+.flat .bar.accent .amount { color: var(--both); text-shadow: 4px 3px 0 var(--ink-b); }
+
+/* Line: a thick line of the first ink over a field of the second ink's tint, its value at its head. */
+.flat .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.flat .chart-line .base { stroke: var(--both); stroke-width: 5; }
+.flat .chart-line .trace { stroke: var(--ink-a); stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
+.flat .chart-line .area { fill: var(--ink-b); opacity: 0.4; }
+.flat .chart-line .dot { fill: var(--ink-b); stroke: var(--ink-a); stroke-width: 6; }
+.flat .chart-line .amount { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: var(--head); font-size: 116px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink-a); text-shadow: 5px 4px 0 var(--ink-b); }
+.flat .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 36px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--both); }
+
+/* A field of units: solid round dots of the first ink; the empty ones its tint. */
+.flat .chart-units .cell { rx: 999px; ry: 999px; fill: var(--tint-a); stroke: none; opacity: 1; }
+.flat .chart-units .cell.on { fill: var(--tone); }
+
+/* Icons: thick round strokes in the element's tone. */
+.flat .icon svg { width: 100%; height: 100%; stroke: var(--tone); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* A program's window: a panel of the first ink's tint with its grain, square corners, a solid band of the first ink
+   for its top bar, lines in the mono in the deep color. A marked line is a row of the second ink; a tag a chip of it. */
+.flat .window { background: var(--grain) 0 0 / 256px 256px, var(--tint-a); color: var(--both); }
+.flat .window .bar { height: 72px; gap: 14px; padding: 0 24px; background: var(--grain) 0 0 / 256px 256px, var(--ink-a); color: var(--paper); font-family: var(--sans); font-size: 34px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.flat .window .bar .light { width: 22px; height: 22px; border-radius: 50%; background: var(--ink-b); }
+.flat .window .bar .sign { stroke: var(--paper); }
+.flat .window .lines { display: flex; flex-direction: column; flex: 1; padding: 18px 0 22px; font-family: var(--mono); font-size: 40px; font-weight: 600; line-height: 70px; }
+.flat .window .row { flex: 1 0 72px; max-height: 110px; padding: 0 26px; }
+.flat .window .row.kind-gap { flex: 0 0 26px; }
+.flat .window .gutter { width: 46px; min-width: 46px; font-weight: 800; color: var(--ink-b); }
+.flat .window .row.tone-muted,
+.flat .window .row.kind-removed { color: color-mix(in srgb, var(--both) 50%, var(--tint-a)); }
+.flat .window .strike { height: 6px; background: var(--ink-b); }
+.flat .window .stub { gap: 16px; }
+.flat .window .stub i { height: 22px; background: color-mix(in srgb, var(--ink-a) 45%, var(--paper)); opacity: 1; }
+.flat .window .mark-bar { background: var(--grain) 0 0 / 256px 256px, var(--ink-b); }
+.flat .window .row.on { color: var(--both); }
+.flat .window .caret { width: 18px; height: 44px; margin-left: 6px; background: var(--ink-b); }
+.flat .window .line-tag { padding: 0 14px 2px; background: var(--ink-b); color: var(--both); font-family: var(--sans); font-size: 32px; font-weight: 700; letter-spacing: 0.12em; line-height: 52px; text-transform: uppercase; }
+.flat .window .bubble { border: 0; background: var(--paper); color: var(--both); font-family: var(--sans); font-weight: 600; }
+.flat .window .side-right .bubble { background: var(--grain) 0 0 / 256px 256px, var(--ink-a); color: var(--paper); }
+.flat .window .author { font-family: var(--sans); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+.flat .window .draft { border: 4px solid var(--ink-a); background: var(--paper); font-family: var(--sans); font-weight: 600; }
+
+/* A window that holds things is a sheet of paper under a thick rule of the first ink, its name in small capitals. */
+.flat .window.holds-pane { background: var(--paper); box-shadow: inset 0 0 0 4px var(--ink-a); }
+.flat .window.holds-pane .bar { height: 60px; padding: 0 16px; background: var(--paper); color: var(--both); border-bottom: 10px solid var(--ink-a); font-size: 32px; }
+.flat .window.holds-pane .bar .light { display: none; }
+.flat .window.holds-pane .bar .sign { width: 34px; height: 34px; stroke: var(--both); stroke-width: 4.5; }
+
+/* A cursor: an arrow of the deep color with a paper edge, its name on a chip of the second ink. */
+.flat .cursor .arrow { fill: var(--both); stroke: var(--paper); }
+.flat .cursor .ring { border-color: var(--ink-b); }
+.flat .cursor .name { background: var(--ink-b); color: var(--both); font-family: var(--sans); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* The slug: a band of the first ink across the top, the story's short name in paper, the part on a chip of the second ink. */
+.flat .slug .slug-bar { padding: 10px 22px 12px; background: var(--grain) 0 0 / 256px 256px, var(--ink-a); color: var(--paper); font-family: var(--sans); font-size: 36px; font-weight: 700; line-height: 1.15; letter-spacing: 0.12em; text-transform: uppercase; }
+.flat .slug .name { font-weight: 800; letter-spacing: 0.04em; }
+.flat .slug .part { padding: 0 12px; background: var(--ink-b); color: var(--both); }
+
+/* ---- The text layer: captions and labels, over the sheet. No vignette and no shade: inks are flat. */
+.overlay {
+  font-family: var(--sans);
+  color: var(--both);
+}
+.vignette,
+.shade {
+  display: none;
+}
+.leaders polyline {
+  fill: none;
+  stroke: var(--both);
+  stroke-width: 5;
+}
+.leaders circle {
+  fill: var(--ink-b);
+  stroke: var(--both);
+  stroke-width: 4;
+}
+.tag {
+  padding: 8px 20px 10px;
+  background: var(--paper);
+  color: var(--both);
+  box-shadow: inset 0 0 0 4px var(--ink-a);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+/* The label of an imagined thing, one that shows what would go wrong, is a chip of the second ink with a dashed leader. */
+.leaders polyline.imagined {
+  stroke-dasharray: 16 12;
+}
+.tag.imagined {
+  background: var(--ink-b);
+  box-shadow: none;
+  color: var(--both);
+}
+/* Captions: paper words on a strip of the first ink no longer than they are, the spoken word on the second ink, words
+   to come pale. Every word brings its own piece of the strip. */
+.captions { --caption-words: 4; }
+.line {
+  gap: 6px 0;
+  font-size: 60px;
+  line-height: 1.1;
+  font-weight: 700;
+ 
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--paper) 55%, var(--ink-a));
+}
+.line > * {
+  margin: 0 -0.5px;
+  padding: 9px 11px 11px;
+  background: var(--ink-a);
+}
+.line .said {
+  color: var(--paper);
+}
+.line .on {
+  color: var(--both);
+  background: var(--ink-b);
+}
+
+/* The state word of a label: a strip of the second ink under the name. */
+.tag.stated {
+  align-items: stretch;
+  padding: 0;
+  text-align: center;
+}
+.tag.stated > :first-child {
+  padding: 8px 20px;
+}
+.tag .state {
+  padding: 4px 16px 6px;
+  background: var(--ink-b);
+  color: var(--both);
+  font-weight: 800;
+}
+.tag.imagined .state {
+  background: var(--both);
+  color: var(--ink-b);
+}
+/* A step number: a disc of the second ink with a deep number. */
+.step {
+  min-width: 92px;
+  height: 92px;
+  padding: 0 16px 2px;
+  border-radius: 46px;
+  background: var(--ink-b);
+  color: var(--both);
+  font-family: var(--head);
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1;
+}
+.step.imagined {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 5px var(--ink-b);
+  color: var(--both);
+}
+
+/* ---- Text in its own place. */
+.placed {
+  color: var(--ink-a);
+  font-family: var(--sans);
+  font-weight: 700;
+}
+.placed .value {
+  font-family: var(--head);
+  font-weight: 400;
+ 
+}
+/* A big number, a title, and a story line have no plate: an edge of paper around each sign keeps them clear of the
+   picture behind, and the big ones carry the second ink's shadow. */
+.placed.number .digits,
+.placed.number .unit,
+.placed.number .note,
+.placed.title .words,
+.placed.story .words {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 14px var(--paper);
+}
+.placed.number .figure {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 22px;
+  max-width: 760px;
+}
+.placed.number .digits {
+  font-family: var(--head);
+  font-size: 256px;
+  font-weight: 400;
+ 
+  line-height: 0.92;
+  text-shadow: 9px 7px 0 var(--ink-b);
+}
+.placed.number .unit {
+  font-family: var(--head);
+  font-size: 92px;
+  line-height: 1.1;
+  font-weight: 400;
+ 
+  text-transform: uppercase;
+}
+.placed.number .note {
+  margin-top: 10px;
+  font-size: 42px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--both);
+}
+.placed.title .words {
+  font-family: var(--head);
+  font-size: 126px;
+  font-weight: 400;
+ 
+  line-height: 0.96;
+  text-transform: uppercase;
+  text-shadow: 6px 5px 0 var(--ink-b);
+}
+.placed.story .words {
+  font-size: 64px;
+ 
+  line-height: 1.12;
+  color: var(--both);
+}
+/* A board: a solid of the first ink with its grain, its numbers on chips of the second ink. */
+.placed.board {
+  padding: 16px 30px 20px;
+  background: var(--grain) 0 0 / 256px 256px, var(--ink-a);
+  color: var(--paper);
+}
+.placed.board .row {
+  font-size: 50px;
+  line-height: 1.26;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.placed.board .value {
+  padding: 0 10px;
+  background: var(--ink-b);
+  color: var(--both);
+}
+/* A fact card: a slip of the first ink's tint. The name heavy over a thick bar of the second ink, thin rules
+   of the deep color between lines. */
+.placed.fact {
+  align-items: stretch;
+  min-width: 290px;
+  padding: 18px 24px 8px;
+  background: var(--grain) 0 0 / 256px 256px, var(--tint-a);
+  color: var(--both);
+}
+.placed.fact .name {
+  padding-bottom: 12px;
+  border-bottom: 10px solid var(--ink-b);
+  font-family: var(--head);
+  font-size: 66px;
+  font-weight: 400;
+ 
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ink-a);
+}
+.placed.fact .row {
+  padding: 8px 0 10px;
+  border-top: 3px solid var(--both);
+  font-size: 44px;
+  line-height: 1.2;
+}
+.placed.fact .name + .row {
+  border-top: 0;
+}
+/* Two sides: the name on a solid of the first ink; under it the outcome on its tint, or on the second ink for the side
+   that wins. */
+.placed.side {
+  align-items: stretch;
+  min-width: 330px;
+  background: var(--grain) 0 0 / 256px 256px, var(--ink-a);
+  color: var(--paper);
+  line-height: 1.12;
+}
+.placed.side .side-name {
+  padding: 10px 24px 14px;
+  font-family: var(--head);
+  font-size: 66px;
+  font-weight: 400;
+ 
+  text-transform: uppercase;
+}
+.placed.side .side-open {
+  background: var(--tint-a);
+  color: var(--both);
+}
+.placed.side .side-outcome {
+  padding: 10px 24px 14px;
+  font-size: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.placed.side.wins .side-open {
+  background: var(--ink-b);
+  color: var(--both);
+}
+
+/* ---- The frame a cover is cut from: the picture without the captions, the slug, and the small notes. */
+[data-composition-id]:has(.flat.cover) .captions,
+.flat.cover .slug,
+.flat.cover .text.size-note:not(.kind-divider):not(.kind-source) {
+  display: none;
+}

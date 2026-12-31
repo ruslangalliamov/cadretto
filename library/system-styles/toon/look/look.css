@@ -1,0 +1,355 @@
+/* The words of Toon: round letters in dark ink on white cards with an ink edge, as stuck onto a picture book's page.
+   Words without a card are white with a thick ink edge, so they read over any color. Numbers are coral on white and
+   yellow in ink. Where each text sits is the stage's, in stage.css. */
+html,
+body {
+  background: #d9edf3;
+}
+.overlay {
+  --ink: #2b2440;
+  --paper: #ffffff;
+  --coral: #e23f22;
+  --yellow: #ffcb3d;
+  --muted: #766f88;
+  --warn: #c81834;
+  font-family: "Fredoka", "Rubik", sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+}
+/* The leader: an ink line with a white ringed dot on the part. */
+.leaders polyline {
+  fill: none;
+  stroke: #2b2440;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.leaders circle {
+  fill: #ffffff;
+  stroke: #2b2440;
+  stroke-width: 5;
+}
+.leaders polyline.imagined,
+.leaders circle.imagined {
+  stroke: #c81834;
+}
+/* A label: ink words on a white pill. */
+.tag {
+  padding: 5px 24px 7px;
+  border-radius: 40px;
+  background: var(--paper);
+  border: 5px solid var(--ink);
+  font-size: 44px;
+  line-height: 1.12;
+  text-align: center;
+}
+.tag .state {
+  color: var(--coral);
+}
+.tag.imagined {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.tag.imagined .state {
+  color: var(--warn);
+}
+/* Every card: white, round, an ink edge, and a hard ink shadow under it. */
+.counter,
+.readout,
+.tag.measured,
+.placed.board,
+.placed.fact,
+.placed.side,
+.placed.scale {
+  border: 6px solid var(--ink);
+  border-radius: 30px;
+  background: var(--paper);
+  box-shadow: 0 9px 0 var(--ink);
+  color: var(--ink);
+}
+.counter,
+.readout {
+  padding: 8px 30px 14px;
+}
+.counter .digits,
+.readout .digits {
+  font-size: 104px;
+  line-height: 1.05;
+  color: var(--coral);
+}
+.counter .unit,
+.readout .unit {
+  font-size: 38px;
+  line-height: 1.1;
+}
+.counter.imagined,
+.readout.imagined {
+  border-color: var(--warn);
+  box-shadow: 0 9px 0 var(--warn);
+}
+.counter.imagined .digits,
+.readout.imagined .digits {
+  color: var(--warn);
+}
+/* A measure: an ink dimension line, the number on a small card. */
+.leaders .measure polygon {
+  fill: #2b2440;
+}
+.leaders .measure polyline {
+  stroke-width: 6;
+}
+.leaders .measure.imagined polyline {
+  stroke: #c81834;
+}
+.leaders .measure.imagined polygon {
+  fill: #c81834;
+}
+.tag.measured {
+  padding: 5px 24px 8px;
+  border-radius: 24px;
+  box-shadow: 0 6px 0 var(--ink);
+  font-size: 54px;
+}
+.tag.measured .value {
+  color: var(--coral);
+}
+.tag.measured .unit {
+  color: var(--ink);
+}
+/* A step number: a round yellow button. */
+.step {
+  box-sizing: border-box;
+  min-width: 88px;
+  height: 88px;
+  padding: 0 14px 4px;
+  border-radius: 44px;
+  background: var(--yellow);
+  border: 6px solid var(--ink);
+  color: var(--ink);
+  font-size: 56px;
+  line-height: 1;
+}
+.step.imagined {
+  background: var(--warn);
+  color: #ffffff;
+}
+/* Words without a card: white letters with a thick ink edge that stands a little lower, as a cartoon's title. */
+.placed {
+  color: var(--ink);
+}
+.placed.number .digits,
+.placed.number .unit,
+.placed.number .note,
+.placed.title .words,
+.placed.story .words {
+  color: #ffffff;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 16px var(--ink);
+  stroke-linejoin: round;
+}
+.placed.number,
+.placed.title,
+.placed.story {
+  filter: drop-shadow(0 7px 0 #2b2440);
+}
+.placed .value {
+  color: var(--coral);
+}
+.placed.number .digits {
+  font-size: 270px;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--yellow);
+  -webkit-text-stroke-width: 28px;
+}
+.placed.number .unit {
+  font-size: 130px;
+  margin-left: 18px;
+  color: var(--yellow);
+  -webkit-text-stroke-width: 24px;
+}
+.placed.number .note {
+  font-size: 60px;
+  line-height: 1.2;
+  margin-top: 8px;
+}
+.placed.title .words {
+  font-size: 108px;
+  line-height: 1.06;
+  -webkit-text-stroke-width: 22px;
+}
+.placed.story .words {
+  font-size: 70px;
+  line-height: 1.18;
+}
+.placed.board {
+  padding: 14px 34px 20px;
+}
+.placed.board .row {
+  font-size: 60px;
+  line-height: 1.24;
+}
+.placed.board .value,
+.placed.fact .value {
+  color: var(--coral);
+}
+.placed.fact {
+  padding: 14px 32px 22px;
+}
+.placed.fact .name {
+  font-size: 58px;
+  line-height: 1.16;
+  color: var(--coral);
+}
+.placed.fact .row {
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.placed.side {
+  padding: 10px 32px 16px;
+  line-height: 1.18;
+}
+.placed.side.wins {
+  background: var(--yellow);
+}
+.placed.side .side-name,
+.placed.side .side-outcome {
+  font-size: 54px;
+}
+.placed.side .side-outcome {
+  color: var(--muted);
+}
+.placed.side.wins .side-outcome {
+  color: var(--ink);
+}
+.placed.scale {
+  padding: 8px 30px 26px;
+}
+.placed.scale .digits {
+  font-size: 104px;
+  line-height: 1.05;
+  color: var(--coral);
+}
+.placed.scale .word {
+  font-size: 46px;
+  line-height: 1.15;
+}
+.placed.scale .bar {
+  box-sizing: border-box;
+  width: 340px;
+  height: 46px;
+  margin-top: 12px;
+  border-radius: 23px;
+  background: #ece7f1;
+  border: 5px solid var(--ink);
+}
+.placed.scale .fill {
+  background: var(--yellow);
+}
+/* Words printed on parts. */
+.print {
+  font-family: "Fredoka", "Rubik", sans-serif;
+  font-weight: 700;
+  color: #2b2440;
+}
+/* Captions: white with a thick ink edge; the word being said is yellow, the ones to come are paler. */
+.line {
+  --caption-words: 4;
+  gap: 4px 20px;
+  font-size: 78px;
+  line-height: 1.16;
+  letter-spacing: 0.005em;
+  color: #d5cfe2;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 17px #2b2440;
+  filter: drop-shadow(0 6px 0 #2b2440);
+}
+.line .said {
+  color: #ffffff;
+}
+.line .on {
+  color: #ffcb3d;
+}
+
+/* What a live screen or a window card shows: the same round letters, white panels, thick ink rules, and flat color. */
+.screen {
+  --ink: #2b2440;
+  --paper: #ffffff;
+  --panel: #ffffff;
+  --accent: #ff5a3c;
+  --coral: #e23f22;
+  --muted: #766f88;
+  --rule: #e6e0ee;
+  --marker: #ffe08a;
+  --on-marker: #2b2440;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: "Fredoka", "Rubik", sans-serif;
+  font-weight: 600;
+}
+.screen .el { color: var(--ink); }
+.screen .el.fill-accent,
+.screen .el.fill-ink { border-radius: 34px; }
+.screen .el.fill-accent { background: var(--coral); --tone: #ffffff; color: #ffffff; }
+.screen .el.fill-ink { background: var(--ink); --tone: #ffffff; color: #ffffff; }
+.screen .el.fill-accent .body,
+.screen .el.fill-ink .body { color: #ffffff; }
+.screen .tone-accent { --tone: var(--coral); color: var(--coral); }
+.screen .tone-muted { --tone: var(--muted); color: var(--muted); }
+.screen .text .body { width: 100%; }
+.screen .text.size-display { font-size: 150px; font-weight: 700; line-height: 1; }
+.screen .text.size-title { font-size: 72px; font-weight: 700; line-height: 1.06; }
+.screen .text.size-body { font-size: 48px; line-height: 1.18; }
+.screen .text.size-note { font-size: 36px; line-height: 1.2; color: var(--muted); }
+.screen .hl-ink { background: var(--marker); border-radius: 14px; }
+.screen .number .value { font-size: 120px; font-weight: 700; line-height: 0.95; color: var(--coral); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.screen .number.size-display .value { font-size: 190px; }
+.screen .number.size-title .value { font-size: 140px; }
+.screen .number.size-body .value { font-size: 84px; }
+.screen .number .caption { margin-top: 10px; font-size: 44px; line-height: 1.12; color: var(--ink); }
+.screen .chart-bars { justify-content: flex-end; gap: 26px; }
+.screen .chart-bars .bar { display: flex; flex-direction: column; flex: 1 1 0; min-height: min-content; max-height: 190px; }
+.screen .bar .head { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; white-space: nowrap; margin-bottom: 8px; font-size: 52px; }
+.screen .bar .amount { font-weight: 700; font-variant-numeric: tabular-nums; }
+.screen .bar .track { flex: 1; min-height: 54px; box-sizing: border-box; border: 6px solid var(--ink); border-radius: 999px; background: #ece7f1; overflow: hidden; }
+.screen .bar .fill { display: block; height: 100%; background: #73c9f0; border-right: 6px solid var(--ink); box-sizing: border-box; }
+.screen .bar.accent .head { color: var(--coral); }
+.screen .bar.accent .fill { background: var(--accent); }
+.screen .chart-line { --tone: var(--accent); }
+.screen .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.screen .chart-line .base { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.screen .chart-line .trace { stroke: var(--accent); stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
+.screen .chart-line .area { fill: #ffe3dc; }
+.screen .chart-line .dot { fill: #ffffff; stroke: var(--ink); stroke-width: 7; r: 16px; }
+.screen .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 40px; color: var(--muted); }
+.screen .chart-line .amount { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 76px; font-weight: 700; line-height: 0.9; color: var(--coral); font-variant-numeric: tabular-nums; }
+.screen .chart-units rect { rx: 6px; }
+.screen .icon svg { width: 100%; height: 100%; stroke: var(--tone, var(--ink)); stroke-width: 4; fill: none; }
+.screen .window { background: var(--panel); border-radius: 34px; box-shadow: inset 0 0 0 6px var(--ink); overflow: hidden; }
+.screen .window .bar { height: 92px; gap: 16px; padding: 0 34px; border-bottom: 6px solid var(--ink); background: #ffe08a; font-size: 42px; font-weight: 700; justify-content: flex-start; }
+.screen .window .bar .light { display: none; }
+.screen .window .bar .sign { width: 46px; height: 46px; stroke: var(--ink); stroke-width: 4.5; }
+.screen .window .lines { padding: 34px 0 24px; font-size: 50px; line-height: 92px; }
+.screen .window .row { height: 92px; padding: 0 34px; }
+.screen .window .gutter { width: 56px; color: var(--muted); }
+.screen .window .row.kind-added { background: #dcf5d6; }
+.screen .window .row.kind-removed { background: #ffdcd8; }
+.screen .window .row.kind-button .tx { padding: 6px 30px 8px; border-radius: 40px; background: var(--coral); color: #ffffff; }
+.screen .window .caret { width: 6px; height: 52px; background: var(--coral); }
+.screen .window .chat { gap: 22px; padding: 30px 32px; font-size: 50px; line-height: 1.18; }
+.screen .window .author { font-size: 32px; color: var(--muted); }
+.screen .window .bubble { padding: 14px 30px 18px; border: 5px solid var(--ink); border-radius: 38px; border-bottom-left-radius: 10px; background: #ffffff; color: var(--ink); }
+.screen .window .side-right .bubble { border-radius: 38px; border-bottom-right-radius: 10px; background: #bfe8fb; }
+.screen .window .bubble.dots i { background: var(--ink); }
+.screen .window .bubble .caret,
+.screen .window .draft .caret { width: 6px; height: 52px; margin: 3px 0 0 3px; background: var(--coral); }
+.screen .window .draft { margin: auto 30px 28px; padding: 8px 10px 8px 30px; border: 5px solid var(--ink); border-radius: 44px; background: #ffffff; font-size: 42px; }
+.screen .window .draft .send { width: 60px; height: 60px; padding: 13px; border-radius: 50%; background: var(--coral); stroke: #ffffff; stroke-width: 5; }
+.screen .cursor .arrow { fill: #ffffff; stroke: var(--ink); stroke-width: 4; }
+.screen .cursor .name { background: var(--ink); color: #ffffff; font-size: 32px; border-radius: 14px; }
+.screen.card {
+  border-radius: 34px;
+  box-shadow: 0 9px 0 var(--ink);
+  background: transparent;
+}

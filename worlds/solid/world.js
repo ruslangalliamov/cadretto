@@ -865,15 +865,16 @@ export function createKit({ timing, look, frame, time }) {
       uniforms,
       vertexShader: `
         attribute vec2 corner;
-        varying vec3 vDir;
+        varying vec3 toBackdrop;
         void main() {
           vec4 view = inverse(projectionMatrix) * vec4(corner, 1.0, 1.0);
-          vDir = (inverse(viewMatrix) * vec4(view.xyz / view.w, 0.0)).xyz;
+          toBackdrop = (inverse(viewMatrix) * vec4(view.xyz / view.w, 0.0)).xyz;
           gl_Position = vec4(corner, 1.0, 1.0);
         }
       `,
-      fragmentShader: `${glsl}
-        void main() { gl_FragColor = vec4(backdrop(cameraPosition, vDir), 1.0); }
+      fragmentShader: `varying vec3 toBackdrop;
+        ${glsl}
+        void main() { gl_FragColor = vec4(backdrop(cameraPosition, toBackdrop), 1.0); }
       `,
     });
     // Two triangles over the whole frame. Their corners come in their own attribute and every position is the origin,

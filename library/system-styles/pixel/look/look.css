@@ -1,0 +1,220 @@
+/* Pixel: a dark ground, plates with stepped edges, and one pixel font. A pixel of the art is 6 px of the frame, and
+   so is every border here. A pixel of a letter is one, two, or three of them: the font is drawn ten pixels high, so
+   letters are 60, 120, or 180 px and no other size. Every line height, padding, and gap is a multiple of 6. The stage
+   puts each plate and each run of letters onto the art's pixels: `pixel` in look.js asks for it. */
+:root {
+  --night: #17122f;
+  --ground: #0b0819;
+  --plate: #0b0819;
+  --ink: #fff6dc;
+  --paper: #17122f;
+  --accent: #ffcf3a;
+  --muted: #b3a6e0;
+  --marker: #ffcf3a;
+  --on-marker: #17122f;
+}
+html,
+body {
+  background: var(--night);
+}
+.flat,
+.overlay,
+.screen {
+  font-family: "Cadretto Pixel", monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink);
+  -webkit-font-smoothing: none;
+}
+.flat {
+  background: var(--night);
+}
+/* Elements stand in their cells of the grid. */
+.flat .el {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+.flat .align-left { text-align: left; }
+.flat .align-center { text-align: center; }
+.flat .align-right { text-align: right; }
+.flat .valign-middle { justify-content: center; }
+.flat .valign-bottom { justify-content: flex-end; }
+/* Tones and solid blocks. The dark plate is the style's usual ground for words: they read over any picture. */
+.flat .tone-ink { --tone: var(--ink); color: var(--ink); }
+.flat .tone-accent { --tone: var(--accent); color: var(--accent); }
+.flat .tone-muted { --tone: var(--muted); color: var(--muted); }
+.flat .tone-paper { --tone: var(--paper); color: var(--paper); }
+/* One line of words on a plate is one row of the grid high. */
+.flat .fill-ink,
+.flat .fill-accent {
+  padding: 6px 24px;
+}
+.flat .fill-ink {
+  background: var(--plate);
+  box-shadow: 0 -6px 0 0 var(--edge, #6f5fc4), 0 6px 0 0 var(--edge, #6f5fc4), -6px 0 0 0 var(--edge, #6f5fc4), 6px 0 0 0 var(--edge, #6f5fc4);
+}
+.flat .fill-accent {
+  background: var(--accent);
+  color: var(--paper);
+  box-shadow: 0 -6px 0 0 #8a5a00, 0 6px 0 0 #8a5a00, -6px 0 0 0 #8a5a00, 6px 0 0 0 #8a5a00;
+}
+/* A sign: one line of words on the gold block, one row of the grid high. */
+.flat .text.fill-accent {
+  padding: 0 24px;
+  justify-content: center;
+  text-align: center;
+}
+/* Text. Three sizes of letter: the note is as large as the body, since nothing smaller stands on the art's pixels. */
+.flat .text { white-space: normal; }
+.flat .size-display { font-size: 180px; line-height: 168px; }
+.flat .size-title { font-size: 120px; line-height: 132px; }
+.flat .size-body { font-size: 60px; line-height: 72px; }
+.flat .size-note { font-size: 60px; line-height: 72px; }
+.flat .face-body,
+.flat .face-code {
+  font-family: "Cadretto Pixel", monospace;
+}
+.flat .hl { padding: 0 6px; }
+.flat .strong { font-weight: 400; color: var(--accent); }
+/* Numbers: the digits gold and as large as their size, the caption under them. */
+.flat .number .value {
+  line-height: 0.9;
+  white-space: nowrap;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.flat .number.tone-ink .value { color: var(--ink); }
+.flat .number.fill-accent .value { color: var(--paper); }
+.flat .number .caption {
+  margin-top: 6px;
+  font-size: 60px;
+  line-height: 72px;
+  color: var(--ink);
+}
+.flat .number.fill-accent .caption { color: var(--paper); }
+/* Charts. */
+.flat .chart-bars { gap: 30px; justify-content: center; }
+/* A name and its amount never touch: a name too long for its bar shows as one that doesn't fit. */
+.flat .bar .head { display: flex; justify-content: space-between; gap: 18px; font-size: 60px; line-height: 72px; white-space: nowrap; }
+.flat .bar .amount { font-weight: 400; }
+.flat .bar .track { height: 66px; background: #2a2154; }
+.flat .bar .fill { display: block; height: 100%; background: #7c6cf0; box-shadow: inset 0 -12px 0 0 #4d3fb8, inset 0 6px 0 0 #a79bff; }
+.flat .bar.accent .fill { background: var(--accent); box-shadow: inset 0 -12px 0 0 #c98a00, inset 0 6px 0 0 #fff0a8; }
+.flat .bar.accent .amount { color: var(--accent); }
+.flat .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.flat .chart-line .plot { shape-rendering: crispEdges; }
+.flat .chart-line .base { stroke: #6f5fc4; stroke-width: 6; }
+.flat .chart-line .area { fill: rgba(255, 207, 58, 0.18); }
+.flat .chart-line .trace { stroke: var(--accent); stroke-width: 12; stroke-linejoin: miter; }
+.flat .chart-line .dot { fill: var(--ink); }
+.flat .chart-line .amount { position: absolute; left: 0; top: 0; font-size: 120px; line-height: 120px; color: var(--accent); white-space: nowrap; }
+.flat .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 60px; line-height: 72px; color: var(--muted); }
+.flat .chart-units .cell { stroke: #6f5fc4; opacity: 0.6; }
+.flat .chart-units .cell.on { fill: var(--tone, var(--accent)); }
+.flat .icon svg { width: 100%; height: 100%; }
+.flat .icon { stroke: var(--tone); }
+.flat .icon svg { stroke: currentColor; stroke-width: 5; stroke-linecap: butt; stroke-linejoin: miter; }
+/* Windows, chats, and cursors. */
+.flat .window,
+.screen .window {
+  background: #1f1842;
+  color: var(--ink);
+  box-shadow: 0 -6px 0 0 #6f5fc4, 0 6px 0 0 #6f5fc4, -6px 0 0 0 #6f5fc4, 6px 0 0 0 #6f5fc4;
+}
+.flat .window .bar { height: 84px; padding: 0 24px; gap: 12px; background: #6f5fc4; font-size: 60px; }
+.flat .window .light { width: 24px; height: 24px; background: #17122f; }
+.flat .window .lines { padding: 18px 24px; font-size: 60px; line-height: 84px; }
+.flat .window .row.on { color: var(--on-marker); }
+.flat .window .row.kind-added { background: #17452f; }
+.flat .window .row.kind-removed { background: #57203a; }
+.flat .window .row.kind-button .words { border-width: 6px; border-radius: 0; }
+.flat .window .line-tag { padding: 0 12px; background: var(--accent); color: var(--paper); }
+.flat .bubble { border-width: 6px; }
+.flat .window .side-left .bubble { background: #2f2660; border-color: #6f5fc4; }
+.flat .draft { border-width: 6px; }
+.flat .cursor .name { font-size: 60px; }
+.flat .cursor .arrow { shape-rendering: crispEdges; }
+/* A source card, a divider, and the slug. */
+.flat .kind-source .card { padding: 12px 24px; background: var(--ink); color: var(--paper); font-size: 60px; line-height: 72px; }
+.flat .kind-source .source-tag { color: #6a3d00; }
+.flat .kind-divider .body { padding: 0 18px; background: var(--night); font-size: 60px; }
+.flat .kind-divider .divider-rule { height: 6px; opacity: 1; background: #6f5fc4; }
+.flat .slug { justify-content: center; }
+.flat .slug .slug-bar { font-size: 60px; line-height: 60px; gap: 24px; align-items: center; }
+.flat .slug .name { color: var(--muted); }
+.flat .slug .part { color: var(--accent); }
+.flat.cover .slug { display: none !important; }
+/* The frame a cover is cut from has no captions, so no band for them either. */
+:root:has(.flat.cover) .shade { display: none; }
+
+/* The text layer of the stage. The captions stand on the ground under the picture, which is always dark. */
+.shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 552px;
+  /* Bare ground with a few lighter grains, one pixel of the art each. */
+  background: var(--ground);
+  border-top: 6px solid #6f5fc4;
+}
+.shade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    conic-gradient(from 270deg at 6px 6px, #1d1638 90deg, transparent 0),
+    conic-gradient(from 270deg at 12px 6px, #171030 90deg, transparent 0),
+    conic-gradient(from 270deg at 6px 6px, #171030 90deg, transparent 0);
+  background-size: 174px 138px, 246px 186px, 102px 222px;
+  background-position: 30px 24px, 96px 78px, 60px 132px;
+}
+.captions { --caption-words: 4; }
+.line {
+  gap: 0 24px;
+  font-size: 60px;
+  line-height: 72px;
+  color: #8f84c4;
+}
+.line .said { color: var(--ink); }
+.line .on { color: var(--accent); }
+/* A label's line: the stage draws it in the art's pixels, with an edge as dark as a thing's outline. */
+.leaders { --leader-edge: #0b0819; }
+.leaders polyline { fill: none; stroke: var(--ink); stroke-width: 6; }
+.leaders circle { fill: var(--ink); }
+.leaders polyline.imagined { stroke: #ff6b7f; }
+.leaders circle.imagined { fill: #ff6b7f; }
+.tag,
+.step,
+.placed.board,
+.placed.fact,
+.placed.side {
+  background: var(--plate);
+  box-shadow: 0 -6px 0 0 #6f5fc4, 0 6px 0 0 #6f5fc4, -6px 0 0 0 #6f5fc4, 6px 0 0 0 #6f5fc4;
+}
+.tag { padding: 6px 18px; font-size: 60px; line-height: 72px; }
+.tag.imagined { box-shadow: 0 -6px 0 0 #ff6b7f, 0 6px 0 0 #ff6b7f, -6px 0 0 0 #ff6b7f, 6px 0 0 0 #ff6b7f; }
+.tag .state { color: var(--accent); }
+.step { min-width: 84px; height: 84px; font-size: 60px; color: var(--accent); }
+.placed .value,
+.placed.number .digits { color: var(--accent); }
+.placed.number,
+.placed.title,
+.placed.story {
+  text-shadow: 6px 0 0 var(--ground), -6px 0 0 var(--ground), 0 6px 0 var(--ground), 0 -6px 0 var(--ground), 6px 6px 0 var(--ground), -6px 6px 0 var(--ground), 6px -6px 0 var(--ground), -6px -6px 0 var(--ground), 0 12px 0 var(--ground);
+}
+.placed.number .digits { font-size: 180px; line-height: 0.9; }
+.placed.number .unit { font-size: 60px; margin-left: 18px; }
+.placed.number .note { font-size: 60px; line-height: 72px; }
+.placed.title .words { font-size: 120px; line-height: 132px; color: var(--accent); }
+.placed.story .words { font-size: 60px; line-height: 72px; }
+.placed.board { padding: 12px 30px; }
+.placed.board .row { font-size: 60px; line-height: 72px; }
+.placed.fact,
+.placed.side { padding: 12px 30px; }
+.placed.fact .name { font-size: 60px; color: var(--accent); }
+.placed.fact .row { font-size: 60px; line-height: 72px; }
+.placed.side .side-name,
+.placed.side .side-outcome { font-size: 60px; }
+.placed.side.wins .side-outcome { color: var(--accent); }

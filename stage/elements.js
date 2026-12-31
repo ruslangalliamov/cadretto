@@ -49,7 +49,7 @@
 //            the part of the story it is in, retyped at each at.
 //   video    a finished video file shown in a window of the frame, such as a clip in another style made by the
 //            system beforehand. src: the file's path inside the project's composition/ folder, such as
-//            "clips/bento.mp4". start: the second of the clip on screen when the element comes in, 0 by default.
+//            "clips/pixel.mp4". start: the second of the clip on screen when the element comes in, 0 by default.
 //            shape: the window's width over its height, such as 3 / 4: the largest window of that shape stands in
 //            the middle of the element's place. Left out, the window is the whole place. The clip covers the
 //            window: focus { x, y }, each from 0 to 1, is the point of the clip that stays in view when the window
@@ -63,9 +63,10 @@
 //            frame when it runs out: hold: true says that is meant, and the tools don't name it then. Its sound
 //            never plays. The checks see a picture, not words: words inside the clip are part of its picture, and
 //            what lies over the window may cover them.
-//   custom   draw(node, t, box): the way out, for a picture the others can't make. The checks see a picture, not
-//            words: its words are only the nodes of the drawing marked data-words, and nothing may cover those. What
-//            lies over it may cover the rest, and a cursor's name may rest on it.
+//   custom   draw(node, t, box): a drawing of the scene's own, the whole picture in a style that draws, or what
+//            the others can't make. The checks see a picture, not words: its words are only the nodes of the
+//            drawing marked data-words, and nothing may cover those. What lies over it may cover the rest, and a
+//            cursor's name may rest on it.
 import { ICONS } from "./icons.js";
 
 const TYPES = ["text", "number", "chart", "icon", "window", "cursor", "slug", "video", "custom"];
@@ -416,7 +417,7 @@ function planText(base, item, words, motion, id, issues) {
 // A finished video file in a window: where the window stands, and which frame of the clip it shows at a time.
 function planVideo(base, item, id) {
   if (typeof item.src !== "string" || !item.src || /^[a-z]+:|^\/|\.\./i.test(item.src)) {
-    throw new Error(`Video "${id}" needs "src": the path of its file inside the project's composition/ folder, such as "clips/bento.mp4".`);
+    throw new Error(`Video "${id}" needs "src": the path of its file inside the project's composition/ folder, such as "clips/pixel.mp4".`);
   }
   const start = item.start ?? 0;
   if (!Number.isFinite(start) || start < 0) throw new Error(`Video "${id}" starts its clip at ${JSON.stringify(item.start)}. Give start, in seconds of the clip, 0 or more.`);

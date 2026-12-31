@@ -1,0 +1,23 @@
+/* The cover in Hologram: the plain near-black ground, the thing of light on it, and the hook in Exo 2, pale with a cold
+   glow, the marked words white-hot over a warm one. The system's cover layout places them; this file gives only their look. */
+/* The ground a cover's frame stands on, as holo.js draws it: one plain color, so the picture joins it without a box. */
+:root {
+  --ground: #050b14;
+}
+html,
+body,
+.backdrop {
+  background: #050b14;
+}
+#hook {
+  font-family: "Exo 2", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  color: #e6f5ff;
+  text-shadow: 0 0 26px rgba(92, 196, 244, 0.7), 0 0 4px rgba(92, 196, 244, 0.5), 0 3px 0 #02060c;
+}
+#hook em {
+  font-style: normal;
+  color: #ffb669;
+  text-shadow: 0 0 28px rgba(255, 148, 48, 0.75), 0 3px 0 #02060c;
+}

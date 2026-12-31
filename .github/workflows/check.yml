@@ -1,0 +1,31 @@
+# Installs Cadretto on a clean computer and checks its files, on every push and pull request.
+# It makes no video and calls no paid service, so it needs no key.
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install the packages
+        run: npm ci
+      - name: Check the files
+        run: node .github/check.mjs
+      - name: Look for known holes in the packages
+        run: npm audit --audit-level=high

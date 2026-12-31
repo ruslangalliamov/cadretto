@@ -1,0 +1,22 @@
+/* The cover in Woodblock: the bare paper of the videos, the hook in ink over a double rule, its marked words red. */
+:root {
+  --ground: #f1e8d2;
+}
+html,
+body,
+.backdrop {
+  background: #f1e8d2;
+}
+#hook {
+  font-family: "Zen Antique", "Alegreya", serif;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: 0;
+  color: #24201d;
+  padding-bottom: 26px;
+  border-bottom: 9px double #24201d;
+}
+#hook em {
+  font-style: normal;
+  color: #b83b28;
+}

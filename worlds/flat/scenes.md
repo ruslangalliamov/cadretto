@@ -1,6 +1,13 @@
 # Scenes in the flat world
 
-Read this when the style's `style.json` says `"world": "flat"`. A flat picture has no object, no camera, and no mechanism: it is words, numbers, charts, and icons on a grid, coming in and going at moments of the voice. This file holds what the `scenes`, `quality-check`, `package`, and `revise` skills and the reviewer leave to the world. Everything else in those skills holds. A flat video always has a voice.
+Read this when the style's `style.json` says `"world": "flat"`. A flat picture is a page: the world gives it no 3D parts and no camera that goes round them. This file holds what the `scenes`, `quality-check`, `package`, and `revise` skills and the reviewer leave to the world. Everything else in those skills holds.
+
+The style's `style.md` says which of two ways its pictures are made:
+
+- **From the ready elements.** Words, numbers, charts, icons, and windows stand on the grid, and come in and go.
+- **As a drawing.** The picture of a scene is one `custom` element that takes the whole grid, drawn with the style's tools: a person, a place, a thing cut open, whatever the video shows. The ready elements give only the words, numbers, and charts over it.
+
+What follows holds for both, and says so where they differ. Where it speaks of the voice, a video without one goes by [A video without a voice](#a-video-without-a-voice).
 
 ## What a scene is
 
@@ -10,7 +17,7 @@ Read this when the style's `style.json` says `"world": "flat"`. A flat picture h
 |---|---|
 | `elements` | Everything on screen: a list of elements, each with its type, its place on the grid, and its time |
 | `claims` | What the voice says the screen shows, checked before every preview and render. Make them with `kit.claimShows(...)` |
-| `callouts` | Labels with a leader line, as in every world. A flat picture rarely needs them: the words are on screen already |
+| `callouts` | Labels with a leader line, as in every world: the fields that place them, such as `dx` and `dy`, are in the table of labels in `worlds/solid/kit.md`. A drawing takes them for the names of its parts; a picture of ready elements rarely needs them, as the words are on screen already |
 | `anchors` | Optional points for labels: `{ name: { element, x, y } }`, x and y from 0 to 1 across the element's place |
 | `sounds` | Sound events, from the sound effects the video can use: the channel's and the video's own. With none, `sounds: []` |
 | `palette` | Optional: the name of one of the style's palettes, for the whole video. Without it, the style's own colors |
@@ -39,19 +46,19 @@ The fields of every element are described at the top of `stage/elements.js`: rea
 | `cursor` | A pointer with a name that goes from thing to thing and rides the words it works on; or a caret that jumps from line to line | `label`, `side`, `kind`, `stops: [{ at, over, to, line, span, draft, send, edge, x, y, click }]` |
 | `slug` | The story's short name and the part of the story, across the top for the whole video | `label`, `parts: [{ at, label }]` |
 | `video` | A finished video file in a window, such as a clip in another style | `src`, its path in `composition/`; `start`, `shape`, `focus`, `zoom`, `round`; `place: "frame"` for the whole frame. See [Clips](#clips) |
-| `custom` | Anything the others can't make | `draw(node, t, box)`, which draws into `node` at time `t`; words of its own in nodes marked `data-words` |
+| `custom` | The whole picture, in a style that draws; elsewhere, anything the others can't make | `draw(node, t, box)`, which draws into `node` at time `t`; words of its own in nodes marked `data-words` |
 
 A `text` also takes `face` (`head`, `body`, or `code`: the style's font for headlines, plain words, or a program's text), `kind` (`source` for a source card with a small `tag` word, `divider` for a rule with words on it; where along the rule they stand is the style's look), and `marks`: see [Marked words](#marked-words).
 
 Every element has `place: { row, rows, col, cols }` on the grid, `at` (or `scene` with `delay`) for when it comes in, and `until` (or `duration`) for when it goes; by default it goes at the end of its scene. Any element can lean (`tilt`), lie over another (`over`), and stand in a window (`on`): see [Windows that lean, lie over one another, and hold things](#windows-that-lean-lie-over-one-another-and-hold-things). A cursor has no place of its own. Words never live in `scene.js`: every phrase, caption, and bar name is a key of `labels` in `scenes.json`.
 
-The grid is the safe part of the frame, clear of the captions and of what the apps lay over the video, cut into the columns and rows the style's `look.js` sets. Rows and columns count from 0 at the top left. Nothing stands outside the grid, so nothing lands under the captions or the apps' buttons.
+The grid is the safe part of the frame, clear of the captions and of what the apps lay over the video, cut into the columns and rows the style's `look.js` sets. Rows and columns count from 0 at the top left. No element stands outside the grid, so nothing lands under the captions or the apps' buttons. A drawing may paint on past its place, to the edges of the frame, where its style says so: past the grid goes only the ground, such as the sky, a wall, or grass, and what matters stays inside.
 
 **Palettes.** A style may give other colors of its look by name, as `palettes` in its `look.js`; its `style.md` lists them and what each suits. `palette: "<name>"` in what `createWorld` returns paints the whole video in one: the page, the elements, the labels, the captions, and the cover. Pick it by the topic, and by what the channel's sections say. A name the style doesn't have stops the scene with an error that lists the names it has. Without it, the video has the style's own colors.
 
 ## Clips
 
-A `video` element plays a finished video file in a window: a clip the system made beforehand in another style, so one video can show several styles while its own frame stays in its style. The file lies in the project's `composition/clips/`, and `src` names it from `composition/`, as `"clips/bento.mp4"`. A clip at 30 frames a second, the rate the system renders at, goes frame for frame. It holds its last frame when it runs out, and its sound never plays. A video can also show the places of its story each in a style of its own, one clip after another over the whole frame, with the flat frame holding the captions and the words on the picture: see [Places in other styles](#places-in-other-styles).
+A `video` element plays a finished video file in a window: a clip the system made beforehand in another style, so one video can show several styles while its own frame stays in its style. The file lies in the project's `composition/clips/`, and `src` names it from `composition/`, as `"clips/pixel.mp4"`. A clip at 30 frames a second, the rate the system renders at, goes frame for frame. It holds its last frame when it runs out, and its sound never plays. A video can also show the places of its story each in a style of its own, one clip after another over the whole frame, with the flat frame holding the captions and the words on the picture: see [Places in other styles](#places-in-other-styles).
 
 - **The window.** `shape`, width over height, sets it inside the element's place: the largest window of that shape stands in its middle. A vertical clip in a window of another shape is cut: `focus` keeps a point of it in view, the middle by default. In a video without a voice the action stands a little above the middle, at about `{ y: 0.44 }`.
 - **The whole frame.** `place: "frame"` gives the clip the whole frame, past the grid and under the apps' buttons, as any video's picture: a vertical clip fills it uncut. Everything else on screen lies over it, and a later clip of the whole frame lies over an earlier one, so one can fade in over another. The frame's own words over it need a solid block, `fill`, to read on every clip.
@@ -82,14 +89,14 @@ node tools/clip.mjs <project-name> ankles <style-id> clip-scenes/ankles.js --fro
 ## Writing the scene
 
 1. **Read the style and the channel's staging.** The style's `style.md` says which elements and sizes it uses and how color works. The channel's `staging.md`, and the files it points to, say what the channel wants of the picture.
-2. **Sketch each scene on the grid first.** For every scene of `scenes.json`, write down which elements are on screen at its fullest, and the rows each one takes. One idea per screen. The `visual` of the scene says what the viewer sees: build that.
-3. **Bring each thing in on its words.** An element comes in at the mark of the words it shows, or a moment before. Within a scene, things can come in one after another as the voice reaches them.
-4. **Fill the grid at every moment.** The things on screen together reach from the top rows to the bottom rows, from the first moment of a scene, not only once everything is in. A thing that comes in late gets room that the earlier ones don't leave empty for long: start the scene with the large element low on the grid, or give the first element more rows. A line that grows over many seconds leaves its place empty until it climbs: give it fewer rows, or put what the voice is saying above it. The checks warn about a band of empty paper when the channel asks for it.
-5. **Keep it moving.** Something comes in, goes, counts, or grows at least every few seconds, on the voice. A scene that holds one still screen for longer than a sentence needs a second thing to come in.
+2. **Sketch each scene on the grid first.** For every scene of `scenes.json`, write down which elements are on screen at its fullest, and the rows each one takes. For a drawing, write down what is drawn, how large it is, and where the words stand clear of it. One idea per screen. The `visual` of the scene says what the viewer sees: build that.
+3. **Bring each thing in on its words.** An element comes in at the mark of the words it shows, or a moment before. Within a scene, things can come in one after another as the voice reaches them. A drawing can be there from the start of the scene: then what happens in it, a part that lights up, a thing that starts to move, comes on the words.
+4. **Fill the grid at every moment.** A drawing takes the whole grid by itself: how large its main thing is, and how much empty ground it keeps, is the style's to say. For ready elements, the things on screen together reach from the top rows to the bottom rows, from the first moment of a scene, not only once everything is in. A thing that comes in late gets room that the earlier ones don't leave empty for long: start the scene with the large element low on the grid, or give the first element more rows. A line that grows over many seconds leaves its place empty until it climbs: give it fewer rows, or put what the voice is saying above it. The checks warn about a band of empty paper when the channel asks for it.
+5. **Keep it moving.** Something comes in, goes, counts, grows, or moves at least every few seconds, on the voice. A scene that holds one still screen for longer than a sentence needs a second thing to come in.
 6. **Mark the words the picture reacts to,** such as `{year|eighteen hundred and twenty-five dollars}`, in the `text` of `scenes.json`. New marks need no new voiceover.
 7. **Hold every number to the voice.** See [Numbers](#numbers).
 8. **Leave room to read.** A phrase stays on screen at least 0.7 s plus 0.3 s a word. The checks warn when it doesn't.
-9. **Use `custom` last.** When the ready elements can't show something the voice needs, a `custom` element draws it into its own place. Keep its look to the style's colors and font. A style can give its own drawings for it, such as a photo in its print: its `look.js` exports `builders(kit)`, and the scene finds them in `kit.style`, as `const { halftone } = kit.style`. The style's `style.md` lists them. Use them as they are, and don't copy their code into `scene.js`. To the checks a drawing is a picture, not words: a thing with a plate may lie over it, and a cursor's name may rest on it. Words the drawing must keep in view, such as a sign in a photo, go in a node of the drawing marked `data-words`: nothing may cover them, and they stay in the grid when it leans. Words it draws without the mark are part of the picture.
+9. **Use `custom` as the style does.** In a style that draws, it is the picture: start with it. In a style of ready elements it comes last, when they can't show something the voice needs, and it draws that into its own place. Either way keep to the style's colors and font. A style can give tools and drawings for it, such as a brush or a photo in its print: its `look.js` exports `builders(kit)`, and the scene finds them in `kit.style`, as `const { halftone } = kit.style`. The style's `style.md` lists them. Use them as they are, and don't copy their code into `scene.js`. To the checks a drawing is a picture, not words: a thing with a plate may lie over it, and a cursor's name may rest on it. Words the drawing must keep in view, such as a sign in a photo, go in a node of the drawing marked `data-words`: nothing may cover them, and they stay in the grid when it leans. Words it draws without the mark are part of the picture.
 
 ```js
 export function createWorld(kit) {
@@ -108,6 +115,12 @@ export function createWorld(kit) {
   };
 }
 ```
+
+## A video without a voice
+
+- **The plan in place of the voice.** Show what the `visual` of each scene says, and take the times from `beat(id)`: there are no marks. Where this file says "on the voice", read "when it happens in the picture", and where a style keeps a color for what the voice is about, give it to what the scene is about at that moment.
+- **More room.** There are no captions, so the grid reaches lower. An element that takes every row fills it.
+- **Claims.** A number on screen still gets its claim: the value is the one the plan states, and `at` is the moment it lands, counted from `beat(id).start`.
 
 ## Marked words
 
@@ -205,11 +218,11 @@ The checks about a camera, parts in motion, framing an object, and parts passing
 When you look at preview frames, and in step 3 of `quality-check`, check each scene against this list. What the channel's `checks.md` asks holds too.
 
 - **Reads on a phone.** Every word and digit is large and clear on the frame at half size. Nothing is cut off at the edge of its place.
-- **Fills the frame.** The things on screen spread down the grid. No wide band of paper sits between the picture and the captions, at any moment, not only when the scene is complete.
+- **Fills the frame.** The main thing of a drawing is as large as `style.md` asks, and the empty ground round it is on purpose. Ready elements spread down the grid: no wide band of paper sits between the picture and the captions, at any moment, not only when the scene is complete.
 - **Numbers are true.** Every number on screen matches the voice at the moment it is said, and matches `facts.md`. No caption or label sits under a number that hasn't landed. A bar's amount matches its length.
-- **Shows what the voice says.** While the voice says a thing, the screen shows it: the number, the phrase, the bar, or the line.
+- **Shows what the voice says.** While the voice says a thing, the screen shows it: the thing itself, the number, the phrase, the bar, or the line.
 - **One thing has the accent.** The style's accent color marks the one thing the voice is about now, as `style.md` says.
-- **Moves on the voice.** Across a sheet the frames differ: something came in, counted, or grew. Three nearly identical frames in a row is a problem.
+- **Moves on the voice.** Across a sheet the frames differ: something came in, counted, grew, or moved. Three nearly identical frames in a row is a problem.
 - **On the grid.** Elements line up on the grid's columns, and nothing covers anything else, except a thing that lies over another's plain parts on purpose.
 - **Every seam holds.** In a video that changes its style, the sheet of seams shows what [Places in other styles](#places-in-other-styles) asks.
 - **Words in clips read.** A clip in a window is smaller than the frame it was made for: its labels and numbers still read at half size, or the scene shows it larger.
@@ -231,14 +244,14 @@ What `revise` says holds, with these for a flat picture:
 
 The reviewer judges the video from the frames, the way a viewer would. For a flat picture it adds these to its points about the whole video:
 
-1. **The first seconds.** Something comes in within 1.5 seconds, and the first screen says what the video is about: the first number or phrase of the voice is on screen while it is said.
+1. **The first seconds.** Something comes in within 1.5 seconds, and the first screen says what the video is about: the first thing, number, or phrase the voice names is on screen while it is said.
 2. **The numbers.** Every number on screen matches the number the voice says, at the moment it says it, and matches `facts.md`. A number that is still counting carries no caption that states a fact. A comparison shows its sides together.
 3. **Accuracy.** Nothing on screen contradicts the voice or `facts.md`: a bar's length matches its amount, a line rises where the amount grows.
-4. **The picture.** Text is large enough to read on a phone and nothing covers anything else. The things on screen fill the frame: no wide band of empty paper sits between the picture and the captions for long.
+4. **The picture.** Text is large enough to read on a phone and nothing covers anything else. The things on screen fill the frame as the style asks: outside a drawing's own ground, no wide band of empty paper sits between the picture and the captions for long.
 5. **Pace.** The screen changes with the voice. Several phrases in a row with nearly the same frame is a problem.
 
 A Must fix here: a number on screen disagrees with the voice or the facts, a caption states a value the number hasn't reached, a phrase can't be read, the thing the voice names isn't on screen when it is named, or a stretch of the video stands still.
 
 ## The cover
 
-A flat video's cover is a frame from the video, under the hook, in the cover layout of the channel or the system, with the style's cover font and colors. The frame comes without captions. On it a style may also hide the slug and note-size texts: what the cover must show is never a note. There is nothing on screen before the voice starts, so always pass `tools/package.mjs` the time of the frame the channel's `packaging.md` names, after its number or chart has landed. Check that the number or chart on the cover is whole, large, and true without the voice, and that nothing is cut off in the grid crop.
+A flat video's cover is a frame from the video, under the hook, in the cover layout of the channel or the system, with the style's cover font and colors. The frame comes without captions. On it a style may also hide the slug and note-size texts: what the cover must show is never a note. There may be nothing on screen before the voice starts, so always pass `tools/package.mjs` the time of the frame the channel's `packaging.md` names, after its number or chart has landed or its drawing is whole. Check that the thing, number, or chart on the cover is whole, large, and true without the voice, and that nothing is cut off in the grid crop.

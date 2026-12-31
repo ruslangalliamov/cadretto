@@ -298,7 +298,7 @@ The music is the channel's, in `music/music.mp3` in the channel folder, or the v
 |---|---|
 | `THREE` | The three.js r180 core: every geometry (such as `LatheGeometry`, `TubeGeometry`, `ExtrudeGeometry`, `CapsuleGeometry`, `Shape`, `Curve`), every material, and the math classes. Add-ons from `three/examples` are not included |
 | `scene`, `camera` | The 3D world, already lit. The camera has a 26° vertical field of view |
-| `lights` | `key`, a spot light, and `back` |
+| `lights` | `key`, the main light, and the style's others by name, such as `back` or `sky`: its `look.js` returns them |
 | `materials` | The style's materials by name. Every solid style gives `steel`, `accent`, and `flow`, for force marks; most also give `soft` for cloth, `liquid` with `current` for the dashes that show it flowing, and `warn` and `ghost` for imagined parts. Some give more than one of a kind, such as several cloths, plastics, or paints: see [The style's choices](#the-styles-choices). The style's `style.md` lists them all and how each looks |
 | `shell(geometry, parent, options)` | A housing: solid until the reveal, clear glass after it. Options: `edge` and `tint` colors, `strength` and `power` of the bright edges, the body's `opacity`, and `reflection` of the studio's strips, 1 by default and 0 for none, in a style whose glass reflects them; `skin`, the name of one of the style's materials the housing is made of in life, such as a plastic, in place of the style's own skin |
 | `shots(list, { drift })` | Camera moves, and when the surface shows. Returns `aim(t)`, which you call in `update` |
@@ -497,7 +497,7 @@ Some parts need a shape of their own, such as a curved blade that rises gently a
 
 #### The style's own builders
 
-A style can give every scene its own shapes and things, such as a phone, a faceted tree, or ground of triangles: its `look.js` exports `builders(kit)`, which returns them by name, and the scene finds them in `kit.style`. Use them as they are, and don't copy their code into `scene.js`. A part the style has no builder for is the scene's own. To give a style a new builder, add it to the look's `builders()` with a line in its `style.md`, and change the style's version.
+A style can give every scene tools of its own, such as a way to press clay or to cut a thing open, and some give ready shapes, such as a phone or a faceted tree: its `look.js` exports `builders(kit)`, which returns them by name, and the scene finds them in `kit.style`. Use them as they are, and don't copy their code into `scene.js`. A part the style has no builder for is the scene's own. To give a style a new builder, add it to the look's `builders()` with a line in its `style.md`, and change the style's version.
 
 #### Wound strips
 

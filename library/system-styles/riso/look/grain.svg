@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- The grain of a solid of ink: specks of paper where the stencil let no ink through, 2 to 4 pixels across. It is
+       laid over every solid block of the style's words and charts, and tiles without a seam. The specks are a
+       neutral paper, between the warm and the cool, so they sit right on either paper of the palettes. -->
+  <filter id="n" x="0" y="0" width="256" height="256" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="5" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 0.949  0 0 0 0 0.941  0 0 0 0 0.914  15.6 0 0 0 -10.6"/>
+  </filter>
+  <rect width="256" height="256" filter="url(#n)"/>
+</svg>

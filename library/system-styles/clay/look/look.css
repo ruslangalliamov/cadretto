@@ -1,0 +1,364 @@
+/* The look of the text layer. Plates are tiles of pale clay, pressed flat, with a thick rolled edge; large words without a
+   plate are letters cut from cream clay, standing a little off the wall. Where they sit is the stage's, in stage.css.
+   One hand writes everything, Shantell Sans, its letters a little uneven, as if each was cut by itself. */
+html,
+body {
+  background: #43716c;
+}
+.overlay {
+  font-family: "Shantell Sans", sans-serif;
+  font-weight: 700;
+  font-variation-settings: "BNCE" 14, "INFM" 0;
+  color: #fff4e0;
+}
+/* A veil of the wall behind the captions. */
+.shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 660px;
+  background: linear-gradient(rgba(26, 50, 50, 0), rgba(26, 50, 50, 0.84) 38%);
+}
+.leaders polyline {
+  fill: none;
+  stroke: #fff1d8;
+  stroke-width: 3.5;
+}
+.leaders circle {
+  fill: #fff1d8;
+}
+.tag {
+  padding: 6px 22px 10px;
+  border-radius: 22px;
+  background: #f3e6cd;
+  border: 4px solid #c08a5c;
+  box-shadow: 0 5px 0 #a87148, 0 12px 20px rgba(18, 44, 40, 0.45);
+  font-size: 38px;
+  font-weight: 700;
+  color: #3a2420;
+}
+/* The label of an imagined part, one that shows what would go wrong: a red frame and red words of state. */
+.leaders polyline.imagined {
+  stroke: #ff6a3c;
+}
+.leaders circle.imagined {
+  fill: #ff6a3c;
+}
+.tag.imagined {
+  border-color: #d8401c;
+}
+.tag .state {
+  color: #b4471f;
+}
+.tag.imagined .state {
+  color: #c22c0c;
+}
+/* A counter and a readout: a larger tile of the same clay. */
+.counter,
+.readout {
+  padding: 6px 26px 8px;
+  border-radius: 28px;
+  background: #f3e6cd;
+  border: 5px solid #c08a5c;
+  box-shadow: 0 7px 0 #a87148, 0 16px 26px rgba(18, 44, 40, 0.5);
+  color: #3a2420;
+}
+.counter .digits,
+.readout .digits {
+  font-size: 84px;
+  line-height: 1;
+  font-weight: 700;
+  color: #b4471f;
+}
+.counter .unit,
+.readout .unit {
+  font-size: 34px;
+  line-height: 1.15;
+  color: #3a2420;
+}
+.counter.imagined,
+.readout.imagined {
+  border-color: #d8401c;
+}
+.counter.imagined .digits,
+.readout.imagined .digits {
+  color: #c22c0c;
+}
+/* A measure: a cream dimension line, and the number on a tile. */
+.leaders .measure polygon {
+  fill: #fff1d8;
+}
+.leaders .measure polyline {
+  stroke-width: 5;
+}
+.leaders .measure.imagined polyline {
+  stroke: #ff6a3c;
+}
+.leaders .measure.imagined polygon {
+  fill: #ff6a3c;
+}
+.tag.measured {
+  padding: 4px 26px 8px;
+  border-radius: 10px;
+  font-size: 54px;
+}
+.tag.measured .value {
+  color: #b4471f;
+  font-weight: 700;
+}
+.tag.measured .unit {
+  color: #3a2420;
+}
+/* A step number: a yellow clay button with a rolled edge. */
+.step {
+  box-sizing: border-box;
+  min-width: 88px;
+  height: 88px;
+  padding: 0 14px 2px;
+  border-radius: 44px;
+  background: radial-gradient(circle at 36% 30%, #f9ca5c, #eaa821 55%, #cf8c14);
+  border: 5px solid #a76a10;
+  box-shadow: 0 6px 14px rgba(28, 40, 38, 0.45);
+  color: #3a2420;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+}
+.step.imagined {
+  background: #d8401c;
+  border-color: #8e2408;
+  color: #fff4e2;
+}
+.placed {
+  font-weight: 700;
+  color: #fff4e0;
+}
+.placed.number,
+.placed.title,
+.placed.story {
+  text-shadow: 0 2px 0 #e7c9a8, 0 5px 0 #a8573a, 0 7px 0 #8a3f24, 0 14px 22px rgba(14, 40, 36, 0.55);
+}
+.placed .value {
+  color: #ffd15c;
+}
+.placed.number .digits {
+  font-size: 190px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffd15c;
+}
+.placed.number .unit {
+  font-size: 110px;
+  margin-left: 18px;
+}
+.placed.number .note {
+  font-size: 50px;
+}
+.placed.title .words {
+  font-size: 100px;
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.placed.story .words {
+  font-size: 70px;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+}
+/* A board, a fact card, two sides, and a scale: tiles of pale clay with a rolled edge. */
+.placed.board,
+.placed.fact,
+.placed.side,
+.placed.scale {
+  border-radius: 30px;
+  background: #f3e6cd;
+  border: 6px solid #c08a5c;
+  box-shadow: 0 8px 0 #a87148, 0 18px 28px rgba(18, 44, 40, 0.5);
+  color: #3a2420;
+}
+.placed.board {
+  padding: 14px 34px 18px;
+}
+.placed.board .row {
+  font-size: 60px;
+  line-height: 1.22;
+}
+.placed.board .value,
+.placed.fact .value,
+.placed.scale .value {
+  color: #b4471f;
+}
+.placed.fact {
+  padding: 16px 30px 18px;
+}
+.placed.fact .name {
+  font-size: 54px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.placed.fact .row {
+  font-size: 43px;
+  line-height: 1.28;
+  font-weight: 600;
+}
+.placed.side {
+  padding: 14px 30px 18px;
+  border-color: #b3a596;
+  line-height: 1.18;
+}
+.placed.side.wins {
+  border-color: #c08a5c;
+}
+.placed.side .side-name,
+.placed.side .side-outcome {
+  font-size: 54px;
+}
+.placed.side .side-outcome {
+  color: #7d6e62;
+}
+.placed.side.wins .side-outcome {
+  color: #b4471f;
+}
+/* A number in an outcome takes the outcome's own color: the gold of numbers hardly reads on the light plate. */
+.placed.side .value {
+  color: inherit;
+}
+.placed.scale {
+  padding: 12px 30px 24px;
+}
+.placed.scale .digits {
+  font-size: 96px;
+  line-height: 1.05;
+  font-weight: 700;
+  color: #b4471f;
+}
+.placed.scale .word {
+  font-size: 50px;
+  line-height: 1.2;
+}
+.placed.scale .bar {
+  width: 330px;
+  height: 36px;
+  margin-top: 12px;
+  border-radius: 8px;
+  background: #e3cdb0;
+  box-shadow: inset 0 3px 6px rgba(90, 40, 20, 0.35);
+}
+.placed.scale .fill {
+  background: linear-gradient(#f6c048, #e39c18);
+  border-radius: 8px;
+}
+/* Words printed on parts: letters of dark clay laid on. */
+.print {
+  font-family: "Shantell Sans", sans-serif;
+  font-weight: 700;
+  color: #3a2a26;
+}
+/* Captions: cream words. The word being said is dark on a yellow clay tile; the words to come are paler. */
+.line {
+  gap: 6px 20px;
+  font-size: 66px;
+  line-height: 1.16;
+  font-weight: 700;
+  color: #cfc3ac;
+  text-shadow: 0 2px 8px rgba(20, 40, 38, 0.6);
+}
+.line .said {
+  color: #fff4e0;
+}
+.line .on {
+  color: #3a2420;
+  background: #f0b233;
+  border-radius: 14px;
+  box-shadow: 0 0 0 8px #f0b233, 0 5px 0 8px #b97a14;
+  text-shadow: none;
+}
+/* Screens and window cards: a window pressed from tiles of clay. The page is pale oat clay, its words dark, the tone of what
+   counts terracotta or yellow; a window, a bubble, and a bar are tiles with a rolled lower edge. */
+.screen {
+  --paper: #efe0c4;
+  --panel: #f8ecd4;
+  --ink: #3a2420;
+  --muted: #8a6d58;
+  --rule: #d9c09a;
+  --accent: #b4471f;
+  --marker: #f3c04c;
+  --on-marker: #3a2420;
+  --lit: #eaa821;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Shantell Sans", sans-serif;
+  font-weight: 700;
+  font-variation-settings: "BNCE" 10, "INFM" 0;
+}
+.screen .el { color: var(--ink); }
+.screen .el.fill-accent,
+.screen .el.fill-ink,
+.screen .el.fill-paper { border-radius: 26px; box-shadow: inset 0 -8px 0 rgba(60, 24, 10, 0.22), inset 0 6px 0 rgba(255, 246, 226, 0.25); }
+.screen .el.fill-accent { background: var(--lit); --tone: var(--ink); }
+.screen .el.fill-ink { background: var(--ink); --tone: #fff4e0; color: #fff4e0; }
+.screen .el.fill-ink .body { color: #fff4e0; }
+.screen .tone-ink { --tone: var(--ink); color: var(--ink); }
+.screen .tone-accent { --tone: var(--accent); color: var(--accent); }
+.screen .tone-muted { --tone: var(--muted); color: var(--muted); }
+.screen .hl { background: var(--marker); color: var(--on-marker); border-radius: 0.2em; box-shadow: 0 0 0 0.1em var(--marker); }
+.screen .text .body { width: 100%; }
+.screen .text.size-display { font-size: 140px; font-weight: 800; line-height: 1; }
+.screen .text.size-title { font-size: 68px; font-weight: 800; line-height: 1.08; }
+.screen .text.size-body { font-size: 44px; line-height: 1.2; }
+.screen .text.size-note { font-size: 32px; line-height: 1.2; color: var(--muted); }
+.screen .number .value { font-size: 104px; font-weight: 800; line-height: 1; color: var(--accent); white-space: nowrap; }
+.screen .number.size-display .value { font-size: 170px; }
+.screen .number.size-title .value { font-size: 120px; }
+.screen .number.size-body .value { font-size: 76px; }
+.screen .number .caption { margin-top: 8px; font-size: 38px; line-height: 1.15; color: var(--ink); }
+/* Bars are rolls of clay laid in a groove; the one that counts is yellow. */
+.screen .chart-bars { justify-content: space-evenly; gap: 24px; }
+.screen .chart-bars .bar { display: flex; flex-direction: column; flex: 1 1 0; min-height: min-content; max-height: 230px; }
+.screen .bar .head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; white-space: nowrap; margin-bottom: 8px; font-size: 48px; font-weight: 700; color: var(--ink); }
+.screen .bar .amount { font-weight: 800; }
+.screen .bar .track { flex: 1; min-height: 44px; max-height: 110px; border-radius: 999px; background: #d8bf98; box-shadow: inset 0 6px 8px rgba(90, 48, 20, 0.35); overflow: hidden; }
+.screen .bar .fill { display: block; height: 100%; min-height: 44px; border-radius: 999px; background: #5f9d96; box-shadow: inset 0 -10px 0 rgba(20, 50, 48, 0.28), inset 0 8px 0 rgba(255, 250, 230, 0.28); }
+.screen .bar.accent .head { color: var(--accent); }
+.screen .bar.accent .fill { background: var(--lit); box-shadow: inset 0 -10px 0 rgba(140, 70, 0, 0.35), inset 0 8px 0 rgba(255, 246, 210, 0.45); }
+.screen .chart-line { --tone: var(--accent); }
+.screen .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.screen .chart-line .base { stroke: var(--rule); stroke-width: 8; stroke-linecap: round; }
+.screen .chart-line .trace { stroke: var(--tone); stroke-width: 16; stroke-linejoin: round; stroke-linecap: round; }
+.screen .chart-line .area { fill: rgba(180, 71, 31, 0.14); }
+.screen .chart-line .dot { fill: var(--lit); stroke: var(--ink); stroke-width: 6; r: 17px; }
+.screen .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 36px; color: var(--muted); }
+.screen .chart-line .amount { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 64px; font-weight: 800; line-height: 0.9; color: var(--ink); }
+.screen .chart-units .cell { stroke: var(--muted); stroke-width: 3; opacity: 0.5; }
+.screen .chart-units .cell.on { fill: var(--lit); opacity: 1; }
+.screen .icon svg { width: 100%; height: 100%; stroke: var(--accent); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.screen .window { background: var(--panel); border-radius: 30px; box-shadow: inset 0 0 0 4px var(--rule), inset 0 -10px 0 #cfb084; }
+.screen .window .bar { height: 78px; gap: 14px; padding: 0 30px; border-bottom: 4px solid var(--rule); font-size: 38px; font-weight: 700; color: var(--ink); justify-content: flex-start; }
+.screen .window .bar .light { display: none; }
+.screen .window .bar .sign { width: 42px; height: 42px; margin: 0 4px 0 0; stroke: var(--accent); stroke-width: 4; }
+.screen .window .bar .title { margin: 0; }
+.screen .window .lines { padding: 24px 0 20px; font-size: 48px; line-height: 88px; font-weight: 700; }
+.screen .window .row { height: 88px; padding: 0 32px; }
+.screen .window .row.kind-removed { color: var(--muted); }
+.screen .window .row.kind-added { color: var(--accent); }
+.screen .window .gutter { width: 62px; color: var(--muted); }
+.screen .window .caret { width: 6px; height: 46px; border-radius: 3px; background: var(--accent); }
+.screen .window .chat { gap: 20px; padding: 26px 32px; font-size: 46px; line-height: 1.2; }
+.screen .window .author { font-size: 28px; color: var(--muted); }
+.screen .window .bubble { padding: 16px 30px 22px; border: none; border-radius: 34px; border-bottom-left-radius: 10px; background: #dcc49c; color: var(--ink); box-shadow: inset 0 -8px 0 rgba(90, 48, 20, 0.2); }
+.screen .window .side-right .bubble { border-radius: 34px; border-bottom-right-radius: 10px; background: var(--lit); color: var(--ink); }
+.screen .window .bubble.dots i { background: var(--muted); }
+.screen .window .bubble .caret,
+.screen .window .draft .caret { width: 6px; height: 46px; margin: 3px 0 0 3px; background: var(--ink); }
+.screen .window .draft { margin: auto 32px 34px; padding: 8px 10px 8px 28px; border: 4px solid var(--rule); border-radius: 40px; background: #fff6e2; font-size: 40px; color: var(--ink); }
+.screen .window .draft .send { width: 58px; height: 58px; padding: 12px; border-radius: 50%; background: var(--accent); stroke: #fff4e0; stroke-width: 4.5; }
+.screen .cursor .arrow { fill: var(--ink); stroke: #fff4e0; stroke-width: 3; }
+.screen .cursor .name { background: var(--accent); color: #fff4e0; font-size: 30px; border-radius: 12px; }
+.screen .kind-source { background: var(--panel); border-radius: 24px; box-shadow: inset 0 0 0 4px var(--rule); }
+.screen .kind-divider { color: var(--muted); font-size: 34px; }
+.screen.card {
+  border-radius: 34px;
+  box-shadow: 0 0 0 6px #c08a5c, 0 9px 0 6px #a87148, 0 24px 34px rgba(24, 40, 38, 0.5);
+}

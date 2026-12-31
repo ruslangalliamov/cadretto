@@ -49,6 +49,12 @@ Write into a section only when the user says so, through the `channel` skill. Wh
 
 When the user says a video went out, how many views it has, or what they learned from it, record it through the `channel` skill: `tools/release.mjs` writes the release marks and the views, and `results.md` in the channel folder holds what the videos taught the channel. When the user asks for topics, the `intake` skill reads the release marks and `results.md`.
 
+## The panel
+
+The panel is a page in the user's browser with every style, system and custom: its picture, its clip, and what it shows well and badly. Open it with the `panel` skill, which the user can also call as `/panel`, when the user wants to see the styles, to choose between them, or to look at one. It only shows: the user still names a style in chat.
+
+Each style keeps a short clip for that page, pressed small. `node tools/style-clip.mjs <style-id>` shoots it, and the `make-style` skill does so for a custom style. When the user asks to see a style's clip at full size, run `node tools/style-clip.mjs <style-id> --full` and show them `clip-full.mp4` from the style's folder.
+
 ## Rules for this folder
 
 - Keep only what the system needs to run and to be used.

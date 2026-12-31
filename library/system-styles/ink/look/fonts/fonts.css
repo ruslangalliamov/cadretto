@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url(caveat.ttf) format("truetype");
+}

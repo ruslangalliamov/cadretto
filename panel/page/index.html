@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Cadretto</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/panel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="#/styles" aria-label="Cadretto">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-246.2 -80.8 492.4 161.6" aria-hidden="true">
+          <path d="M-213.8 -78.1 H-243.5 V-48.4 M213.8 -78.1 H243.5 V-48.4 M213.8 78.1 H243.5 V48.4 M-213.8 78.1 H-243.5 V48.4" fill="none" stroke="#15120F" stroke-width="5.4" stroke-linecap="square" />
+          <g transform="translate(-200 38.45) scale(0.2848)">
+            <text x="0" y="0" font-size="400" letter-spacing="-10" fill="#15120F">cadre</text>
+            <g transform="translate(925.27 0)">
+              <path d="M33 -251.3 L67 -270 V0 H33 Z" fill="#15120F" />
+              <path d="M188 -251.3 L222 -270 V0 H188 Z" fill="#15120F" />
+              <rect x="0" y="-218" width="269" height="28" fill="#15120F" />
+              <rect x="76.52" y="-180.48" width="101.96" height="180.48" rx="4.08" fill="#FF3D17" />
+            </g>
+            <text x="1194.57" y="0" font-size="400" letter-spacing="-10" fill="#15120F">o</text>
+          </g>
+        </svg>
+      </a>
+      <span class="where" id="where"></span>
+    </header>
+    <main id="view"></main>
+    <div class="drawer" id="drawer" hidden></div>
+    <div class="lost" id="lost" role="status" hidden></div>
+    <script type="module" src="/panel.js"></script>
+  </body>
+</html>

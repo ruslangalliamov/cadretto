@@ -57,7 +57,7 @@ node tools/styles.mjs check
 
 6. **Tell the user,** in their language and plain words:
    - which version of Cadretto they have now: `version` in `package.json`;
-   - what is new for them, from `git log --no-merges --format=%B <the version before>..origin/HEAD`, or what else shows it, such as the changes to `README.md`. Say what they can do now, not which files changed;
+   - what is new for them, from `CHANGELOG.md`: every section above the version they had, which `git show <the version before>:package.json` names. Start with what is to do on their side, if anything. Say what they can do now, not which files changed;
    - what you decided where versions clashed;
    - which of their styles you changed, and what in them;
    - that videos already started are made as before, and new ones use the new version. The skills in this chat are the old ones, so the next video is best started in a new chat.

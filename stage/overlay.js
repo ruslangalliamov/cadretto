@@ -60,8 +60,11 @@ function rollNodes(out, into, e, step = 1) {
   into.style.transform = `translateY(${100 * step * (1 - e)}%)`;
 }
 
-// How many words of the voice stand on screen at once when the style doesn't say: the most that fit the captions' place.
+// How many words of the voice stand on screen at once when the style doesn't say. Long words can make it fewer: a
+// caption never takes more room than its place in the frame has.
 const CAPTION_WORDS = 5;
+// How far the words of a caption may stand out of the captions' place, in pixels, before it counts as out of it.
+export const CAPTION_SLACK = 4;
 // In a pause the scene's text asks for, a caption stays this many seconds after its last word, unless the next one
 // comes within CAPTION_GAP after that: then it stays until then, so the captions don't blink.
 const CAPTION_HOLD = 1.2;
@@ -91,6 +94,26 @@ function phrases(words, most, rests) {
     for (let i = 0; i < item.length; i += size) groups.push(item.slice(i, i + size));
   }
   return groups;
+}
+
+// Where a run of words can be cut in two, the best place first: no word stands alone when there are four or more, and
+// the two parts are as even as they can be. widths: how wide each word is, with the gap after it.
+function cuts(widths) {
+  const all = widths.reduce((sum, width) => sum + width, 0);
+  const alone = (cut) => Number(widths.length >= 4 && (cut === 1 || cut === widths.length - 1));
+  const uneven = (cut) => Math.abs(all - 2 * widths.slice(0, cut).reduce((sum, width) => sum + width, 0));
+  return widths.slice(1).map((_, i) => i + 1).sort((a, b) => alone(a) - alone(b) || uneven(a) - uneven(b));
+}
+
+// How many words stand on each row of a caption, as the page has laid them.
+function rowsOf(nodes) {
+  const middle = (node) => node.offsetTop + node.offsetHeight / 2;
+  const rows = [];
+  nodes.forEach((node, i) => {
+    if (i && middle(node) - middle(nodes[i - 1]) <= node.offsetHeight / 2) rows[rows.length - 1] += 1;
+    else rows.push(1);
+  });
+  return rows;
 }
 
 // How long a label needs on screen, fades included: one second, plus 0.3 s for each word after the first.
@@ -147,7 +170,8 @@ export function createOverlay(root, timing, callouts, { beat, mark, word, window
     ? { top: captions.offsetTop, bottom: captions.offsetTop + captions.offsetHeight }
     : { top: frame.ANCHOR_BOX.bottom, bottom: FRAME.height });
 
-  // Where the words of the captions on screen stand in the frame, and what they say, or null when none show.
+  // Where the words of the captions on screen stand in the frame, and what they say, or null when none show. place:
+  // the captions' place in the frame, which they have to stay in.
   const captionBox = () => {
     const line = [...captions.children].find((item) => item.style.opacity === "1");
     if (!line) return null;
@@ -157,6 +181,7 @@ export function createOverlay(root, timing, callouts, { beat, mark, word, window
     if (!words.length) return null;
     return {
       text: line.textContent.trim(),
+      place: { left: captions.offsetLeft, right: captions.offsetLeft + captions.offsetWidth, top: captions.offsetTop, bottom: captions.offsetTop + captions.offsetHeight },
       box: {
         left: left + Math.min(...words.map((word) => word.offsetLeft)),
         right: left + Math.max(...words.map((word) => word.offsetLeft + word.offsetWidth)),
@@ -182,22 +207,83 @@ export function createOverlay(root, timing, callouts, { beat, mark, word, window
     const said = timing.words[last].end + CAPTION_HOLD;
     return Math.min(scene ? scene.start : until, until - said >= CAPTION_GAP ? said : until);
   };
-  const groups = phrases(timing.words, counts ? most : CAPTION_WORDS, rests).map((words, index, all) => {
+  // Puts the words of one caption into the page, all on one line of the captions.
+  const write = (words) => {
     const line = document.createElement("div");
     line.className = "line";
     const nodes = words.map((word) => {
       const node = document.createElement("span");
       node.textContent = word.text;
+      // A word such as "twenty-one" stays whole.
+      node.style.whiteSpace = "nowrap";
       line.append(node, " ");
       return node;
     });
     captions.appendChild(line);
-    const start = words[0].start;
-    const next = all[index + 1];
-    // The closing line stays until the video ends.
-    const end = leaves(timing.words.indexOf(words.at(-1)), next ? next[0].start : timing.duration);
-    return { line, nodes, words, start, end };
-  });
+    return { line, nodes, words };
+  };
+  // The gap between two words, and how wide each word is with the gap after it.
+  const gapOf = (line) => parseFloat(getComputedStyle(line).columnGap) || 0;
+  const widthsOf = ({ line, nodes }) => {
+    const gap = gapOf(line);
+    return nodes.map((node) => {
+      const { marginLeft, marginRight } = getComputedStyle(node);
+      return node.offsetWidth + parseFloat(marginLeft) + parseFloat(marginRight) + gap;
+    });
+  };
+  // Lays a caption on one row, or on two even ones, and says whether it fits its place. A row ends where the next word
+  // has no room, so the first of two rows gets room of its own at its sides: enough for the next word to go down, with
+  // half of that word's width to spare both ways, should the style make the word being said wider.
+  const lay = (caption) => {
+    const { line, nodes } = caption;
+    const css = getComputedStyle(line);
+    const room = Math.min(line.clientWidth, captions.clientWidth) - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+    const last = nodes.at(-1);
+    if (rowsOf(nodes).length === 1) return Math.abs(last.offsetLeft - nodes[0].offsetLeft) + last.offsetWidth <= room + CAPTION_SLACK;
+    const widths = widthsOf(caption);
+    const align = css.display.includes("flex") ? css.justifyContent : css.textAlign;
+    const before = /center/.test(align) ? 0.5 : /end|right/.test(align) ? 1 : 0;
+    const wide = (from, to) => widths.slice(from, to).reduce((sum, width) => sum + width, -gapOf(line));
+    for (const cut of cuts(widths)) {
+      const row = wide(0, cut);
+      if (Math.max(row, wide(cut)) > room + CAPTION_SLACK) continue;
+      const spare = Math.max(room - row - widths[cut] / 2, 0);
+      const [first, end] = [nodes[0], nodes[cut - 1]];
+      const own = [parseFloat(getComputedStyle(first).marginLeft), parseFloat(getComputedStyle(end).marginRight)];
+      first.style.marginLeft = `${own[0] + spare * before}px`;
+      end.style.marginRight = `${own[1] + spare * (1 - before)}px`;
+      const rows = rowsOf(nodes);
+      const tall = last.offsetTop + last.offsetHeight - nodes[0].offsetTop;
+      if (rows.length === 2 && rows[0] === cut && tall <= captions.clientHeight + CAPTION_SLACK) return true;
+      first.style.marginLeft = "";
+      end.style.marginRight = "";
+    }
+    return false;
+  };
+  // A phrase that doesn't fit the captions' place is said in two captions, one after the other. A single word that
+  // doesn't may break where it has a hyphen.
+  const fit = (words) => {
+    const caption = write(words);
+    if (lay(caption)) return [caption];
+    if (words.length === 1) {
+      caption.nodes[0].style.whiteSpace = "";
+      return [caption];
+    }
+    const [cut] = cuts(widthsOf(caption));
+    caption.line.remove();
+    return [...fit(words.slice(0, cut)), ...fit(words.slice(cut))];
+  };
+  // The captions of the video. They are laid by the width of their words, so the stage calls this once the fonts are in.
+  let groups = [];
+  function setCaptions() {
+    captions.replaceChildren();
+    groups = phrases(timing.words, counts ? most : CAPTION_WORDS, rests).flatMap(fit).map((caption, index, all) => {
+      const next = all[index + 1];
+      // The closing line stays until the video ends.
+      const end = leaves(timing.words.indexOf(caption.words.at(-1)), next ? next.words[0].start : timing.duration);
+      return { ...caption, start: caption.words[0].start, end };
+    });
+  }
 
   const sceneAt = (t) => timing.scenes.find((item) => t >= item.start && t < item.end) ?? timing.scenes[timing.scenes.length - 1];
 
@@ -870,5 +956,6 @@ export function createOverlay(root, timing, callouts, { beat, mark, word, window
 
   // What other texts can read about the real object: metres in one unit of the scene, or null, and how much slower
   // than in life the picture runs at time t, 1 where it isn't slowed, with the scene's slowed stretches.
-  return { draw, learnChanges, labels, texts: placedTexts.items, issues, safe: SAFE, scale: metres, slowAt: slowed.at, slowed: slowed.stretches };
+  // captionTimes: when each caption comes on.
+  return { draw, setCaptions, captionTimes: () => groups.map((group) => group.start), learnChanges, labels, texts: placedTexts.items, issues, safe: SAFE, scale: metres, slowAt: slowed.at, slowed: slowed.stretches };
 }

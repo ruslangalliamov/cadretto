@@ -1,5 +1,7 @@
 # Cadretto
 
+[![Checks](https://github.com/ruslangalliamov/cadretto/actions/workflows/check.yml/badge.svg)](https://github.com/ruslangalliamov/cadretto/actions/workflows/check.yml)
+
 Cadretto turns a topic into a finished short vertical video. You give the topic in chat, and Claude Code does the rest on your own computer: the script, the voice, the animated picture, the sound, the render, the cover, and the texts to post with it.
 
 It is free and open, under the MIT license. There is no service behind it and no account to make with us: the system is a folder of instructions and tools that Claude Code follows.
@@ -8,7 +10,7 @@ It is free and open, under the MIT license. There is no service behind it and no
 
 - **A topic in, a video out.** Claude Code writes the script and checks its facts, records the voice, builds the picture, makes the sound effects and the music, renders the video, checks it, and makes the cover.
 - **The picture is code, not a generated film.** Every frame is a scene written for your topic, in 3D or flat, and rendered on your computer. That makes it exact and repeatable.
-- **A look from your own words.** One system style comes with Cadretto, Glass Mechanism, for how things work inside. For another look, describe it, and the agent makes a custom style for the video and keeps it. A new style comes out as a draft: see how it turned out, and say what to change.
+- **A look from your own words.** Thirteen system styles come with Cadretto. Five are 3D: Glass Mechanism, for how things work inside, and Clay, Toon, Voxel, and Hologram, which each build anything in a manner of their own. Eight are flat and each draw anything in a manner of their own: Pixel, Blueprint, Ink, Chalk, Paper Cut, Riso, Woodblock, and Isometric. For another look, describe it, and the agent makes a custom style for the video and keeps it. A new style comes out as a draft: see how it turned out, and say what to change.
 - **Your channel is yours.** Whatever you want to hold for every video, you write in plain words in your channel folder. What you leave unsaid, the agent decides for each video and tells you at the end.
 
 It is made for people who already use Claude Code and want short explainers about how things work.
@@ -123,7 +125,9 @@ You can ask for a look in your own words, together with the topic:
 Make a video about how compound interest works, as 2D animation in pixel art.
 ```
 
-The agent makes that look into a custom style, saves it in `library/custom-styles/`, and tells you its name. Any later video, in any of your channels, can be made in it: name it, or make it the style of your channel. A new custom style is a draft made for one video, so look at how it came out, and say what to change.
+To see the styles there are, type `/panel`, or ask the agent to show them. A page opens in your browser with a short clip of every style, all of them playing, and the page of a style says what it shows well and badly. The clips are pressed small to keep Cadretto light: ask the agent to show a style's clip at full size, and it shoots it on your computer. The page closes itself down half an hour after you leave it; `/panel` opens it again.
+
+The agent makes a look of your own into a custom style, saves it in `library/custom-styles/`, and tells you its name. Any later video, in any of your channels, can be made in it: name it, or make it the style of your channel. A new custom style is a draft made for one video, so look at how it came out, and say what to change.
 
 ## What you get
 
@@ -211,8 +215,10 @@ It carries a few works of others, each under its own license:
 
 | What | Where | License |
 |---|---|---|
-| three.js, three-gpu-pathtracer, and three-mesh-bvh, bundled in one file | `worlds/solid/vendor/three-path-tracer.min.js` | MIT: the notices are inside the file and in the `LICENSE.txt` files next to it |
+| three.js 0.180.0, three-gpu-pathtracer 0.0.24, and three-mesh-bvh 0.9.5, bundled in one file | `worlds/solid/vendor/three-path-tracer.min.js` | MIT: the notices are inside the file and in the `LICENSE.txt` files next to it. `README.md` there says how the file is built |
 | glslSmartDeNoise | `worlds/solid/vendor/` | BSD 2-Clause: `glslSmartDeNoise.LICENSE.txt` |
+| Inter Tight and JetBrains Mono, the fonts of the panel | `panel/page/fonts/` | SIL Open Font License 1.1: `OFL-InterTight.txt` and `OFL-JetBrainsMono.txt` |
 | Inter Tight, the font of Glass Mechanism | `library/system-styles/glass-mechanism/look/fonts/` | SIL Open Font License 1.1: `OFL.txt` |
+| The fonts of Blueprint, Ink, Chalk, Paper Cut, Riso, Woodblock, Isometric, Clay, Toon, Voxel, and Hologram | `library/system-styles/<style>/look/fonts/` | SIL Open Font License 1.1: the text of each license lies beside its font |
 
 The video engine, [HyperFrames](https://www.npmjs.com/package/hyperframes), is installed by `npm install` under its own Apache 2.0 license. Claude Code and ElevenLabs are separate services with their own terms, which also say what you may do with the videos, voices, and music you make with them.

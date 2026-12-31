@@ -1,0 +1,33 @@
+/* The cover in Riso: the paper of the videos, the hook in narrow heavy capitals of the first ink with the
+   second ink's shadow off register, its marked words on a stroke of the second ink, over one thick bar of the first.
+   The colors are the video's pair of inks, as look.css and the palette set them. The system's cover layout places
+   them; this file gives only their look. */
+/* The ground a cover's frame stands on: the paper of the videos. */
+:root {
+  --ground: var(--paper, #f4efe4);
+}
+html,
+body {
+  background: var(--paper, #f4efe4);
+}
+#hook {
+  font-family: "Anton", "Bricolage Grotesque", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink-a, #0078bf);
+  text-shadow: 7px 6px 0 var(--ink-b, #ff48b0);
+  padding-bottom: 34px;
+  border-bottom: 16px solid var(--ink-a, #0078bf);
+}
+#hook em {
+  font-style: normal;
+  color: var(--both, #1a2a7c);
+  text-shadow: none;
+  /* As tall as the capitals, so it stays off the line above. */
+  background: linear-gradient(var(--ink-b, #ff48b0), var(--ink-b, #ff48b0)) 0 53% / 100% 66% no-repeat;
+  padding: 0 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

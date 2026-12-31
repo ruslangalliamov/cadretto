@@ -1,0 +1,27 @@
+/* The three fonts of Riso, all under the SIL Open Font License 1.1. Each license's full text is next to this
+   file: OFL-Anton.txt, OFL-BricolageGrotesque.txt, OFL-JetBrainsMono.txt. Each holds the Latin alphabet.
+   Anton (The Anton Project Authors): headlines, big numbers, and the values of charts: narrow, heavy capitals, as a
+   flyer sets them. One weight.
+   Bricolage Grotesque (Atelier Triay), variable: plain words, notes, captions, labels.
+   JetBrains Mono (JetBrains), variable: the lines of files and terminals. */
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(anton.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: block;
+  src: url(bricolage-grotesque.woff2) format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: block;
+  src: url(jetbrains-mono.woff2) format("woff2");
+}

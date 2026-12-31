@@ -1,7 +1,7 @@
 // The flat world: a picture drawn on a page, with no camera, no depth, and no floor. The scene describes what is
-// on screen as data, and the world draws it: text, numbers, charts, and icons, each standing in cells of the grid
-// and coming in and going out at moments of the voice. Everything is computed from time, so every frame can be
-// drawn on its own.
+// on screen as data: text, numbers, charts, and icons, which the world draws, and drawings of anything, which the
+// scene draws with the style's tools. Each stands in cells of the grid and comes in and goes out at its moment.
+// Everything is computed from time, so every frame can be drawn on its own.
 //
 // The picture is drawn with the page itself: HTML for words and numbers, SVG for charts and icons. The render
 // engine captures the page as it is, so text is set by the browser in the style's font, sharp at any size, and
@@ -16,8 +16,8 @@
 //   callouts, claims, sounds   as in every world: labels, what the narration says is true, and sound events
 // The kit gives scene.js the stage's beat(), mark(), and word() for timing, grid for the size of the grid,
 // timing, and shows() and claimShows() to hold the numbers on screen to the voice. An element of type "custom"
-// is the way out for a picture the ready elements can't make: it draws itself into its own node with
-// draw(node, t, box).
+// draws itself into its own node with draw(node, t, box): the whole picture, in a style that draws, or what the
+// ready elements can't make.
 //
 // How to write a scene for this world, and how to check it, is in scenes.md next to this file.
 //

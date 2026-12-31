@@ -1,0 +1,271 @@
+/* The look of Ink: warm paper, words written in the same black ink as the drawing, and red ink with a thin red wash for
+   the one thing that matters. Boxes are lines of the pen, never quite straight, and tone is hatching. Where elements
+   stand is the grid's, set in look.js; where captions, labels, and the stage's texts sit is the stage's. */
+:root {
+  --paper: #f3ead8;
+  --ink: #1f1a17;
+  --accent: #c2391f;   /* red ink */
+  --muted: #75695d;    /* the ink with water */
+  --marker: #f0b9a2;   /* a stroke of thin red wash */
+  --on-marker: #1f1a17;
+  --hand: "Caveat", cursive;
+  --box: 26px 10px 30px 12px / 12px 28px 10px 26px;   /* the corners of a box drawn by hand */
+  --ring: 50% 44% 52% 46% / 54% 48% 50% 46%;
+  --hatch: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%2764%27%20viewBox%3D%270%200%20240%2064%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%231f1a17%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M16.9%202.5Q-1.2%2032%20-22.8%2057.9%27%20stroke-width%3D%272.8%27%2F%3E%3Cpath%20d%3D%27M256.9%202.5Q238.8%2032%20217.2%2057.9%27%20stroke-width%3D%272.8%27%2F%3E%3Cpath%20d%3D%27M33.0%206.3Q12.5%2032%20-6.6%2059.2%27%20stroke-width%3D%273.6%27%2F%3E%3Cpath%20d%3D%27M273.0%206.3Q252.5%2032%20233.4%2059.2%27%20stroke-width%3D%273.6%27%2F%3E%3Cpath%20d%3D%27M46.9%202.7Q27.6%2032%207.2%2060.4%27%20stroke-width%3D%273.7%27%2F%3E%3Cpath%20d%3D%27M286.9%202.7Q267.6%2032%20247.2%2060.4%27%20stroke-width%3D%273.7%27%2F%3E%3Cpath%20d%3D%27M60.1%205.8Q41.0%2032%2020.4%2059.7%27%20stroke-width%3D%272.3%27%2F%3E%3Cpath%20d%3D%27M300.1%205.8Q281.0%2032%20260.4%2059.7%27%20stroke-width%3D%272.3%27%2F%3E%3Cpath%20d%3D%27M74.3%204.6Q55.7%2032%2034.6%2056.5%27%20stroke-width%3D%272.5%27%2F%3E%3Cpath%20d%3D%27M85.9%207.4Q66.7%2032%2046.3%2056.6%27%20stroke-width%3D%273.3%27%2F%3E%3Cpath%20d%3D%27M97.1%203.3Q76.6%2032%2057.4%2061.9%27%20stroke-width%3D%273.8%27%2F%3E%3Cpath%20d%3D%27M109.7%207.6Q89.5%2032%2070.0%2059.1%27%20stroke-width%3D%272.8%27%2F%3E%3Cpath%20d%3D%27M125.2%202.9Q106.9%2032%2085.5%2059.1%27%20stroke-width%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M136.9%207.4Q116.7%2032%2097.2%2062.6%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M149.1%207.5Q128.6%2032%20109.4%2059.4%27%20stroke-width%3D%273.4%27%2F%3E%3Cpath%20d%3D%27M160.9%203.6Q140.7%2032%20121.2%2060.0%27%20stroke-width%3D%272.8%27%2F%3E%3Cpath%20d%3D%27M174.9%202.6Q155.1%2032%20135.2%2056.7%27%20stroke-width%3D%273.4%27%2F%3E%3Cpath%20d%3D%27M188.6%205.4Q170.2%2032%20148.9%2059.4%27%20stroke-width%3D%273.4%27%2F%3E%3Cpath%20d%3D%27M201.9%203.8Q182.8%2032%20162.2%2058.0%27%20stroke-width%3D%273.9%27%2F%3E%3Cpath%20d%3D%27M-26.6%203.3Q-46.1%2032%20-66.3%2060.3%27%20stroke-width%3D%272.9%27%2F%3E%3Cpath%20d%3D%27M213.4%203.3Q193.9%2032%20173.7%2060.3%27%20stroke-width%3D%272.9%27%2F%3E%3Cpath%20d%3D%27M-10.4%206.7Q-28.8%2032%20-50.1%2062.5%27%20stroke-width%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M229.6%206.7Q211.2%2032%20189.9%2062.5%27%20stroke-width%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M0.3%208.0Q-20.9%2032%20-39.4%2061.5%27%20stroke-width%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M240.3%208.0Q219.1%2032%20200.6%2061.5%27%20stroke-width%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M14.6%205.2Q-6.6%2032%20-25.1%2062.0%27%20stroke-width%3D%273.1%27%2F%3E%3Cpath%20d%3D%27M254.6%205.2Q233.4%2032%20214.9%2062.0%27%20stroke-width%3D%273.1%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --hatch-red: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%2764%27%20viewBox%3D%270%200%20240%2064%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c2391f%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M21.7%207.2Q3.4%2032%20-17.9%2056.6%27%20stroke-width%3D%274.4%27%2F%3E%3Cpath%20d%3D%27M261.7%207.2Q243.4%2032%20222.1%2056.6%27%20stroke-width%3D%274.4%27%2F%3E%3Cpath%20d%3D%27M31.0%202.7Q10.3%2032%20-8.7%2062.5%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M271.0%202.7Q250.3%2032%20231.3%2062.5%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M37.6%206.2Q18.2%2032%20-2.1%2059.6%27%20stroke-width%3D%273.0%27%2F%3E%3Cpath%20d%3D%27M277.6%206.2Q258.2%2032%20237.9%2059.6%27%20stroke-width%3D%273.0%27%2F%3E%3Cpath%20d%3D%27M50.7%202.6Q29.8%2032%2011.0%2060.4%27%20stroke-width%3D%274.3%27%2F%3E%3Cpath%20d%3D%27M290.7%202.6Q269.8%2032%20251.0%2060.4%27%20stroke-width%3D%274.3%27%2F%3E%3Cpath%20d%3D%27M61.6%201.0Q40.2%2032%2021.9%2056.6%27%20stroke-width%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M301.6%201.0Q280.2%2032%20261.9%2056.6%27%20stroke-width%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M70.5%207.3Q52.3%2032%2030.8%2061.7%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M81.9%202.9Q62.4%2032%2042.3%2061.4%27%20stroke-width%3D%273.9%27%2F%3E%3Cpath%20d%3D%27M88.5%206.4Q68.9%2032%2048.9%2058.1%27%20stroke-width%3D%272.7%27%2F%3E%3Cpath%20d%3D%27M100.8%201.8Q81.0%2032%2061.1%2056.6%27%20stroke-width%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M108.2%201.3Q89.1%2032%2068.5%2056.8%27%20stroke-width%3D%274.4%27%2F%3E%3Cpath%20d%3D%27M121.5%206.4Q103.6%2032%2081.8%2060.1%27%20stroke-width%3D%274.5%27%2F%3E%3Cpath%20d%3D%27M128.7%203.8Q109.8%2032%2089.0%2061.4%27%20stroke-width%3D%274.3%27%2F%3E%3Cpath%20d%3D%27M139.4%203.5Q121.1%2032%2099.7%2058.6%27%20stroke-width%3D%273.7%27%2F%3E%3Cpath%20d%3D%27M150.9%204.0Q130.4%2032%20111.2%2061.6%27%20stroke-width%3D%274.0%27%2F%3E%3Cpath%20d%3D%27M159.0%205.4Q141.1%2032%20119.3%2056.9%27%20stroke-width%3D%274.6%27%2F%3E%3Cpath%20d%3D%27M171.7%201.9Q150.7%2032%20132.0%2059.5%27%20stroke-width%3D%273.9%27%2F%3E%3Cpath%20d%3D%27M180.1%204.4Q161.3%2032%20140.4%2061.7%27%20stroke-width%3D%274.5%27%2F%3E%3Cpath%20d%3D%27M189.6%204.7Q168.4%2032%20149.9%2059.1%27%20stroke-width%3D%273.9%27%2F%3E%3Cpath%20d%3D%27M199.9%206.3Q181.1%2032%20160.2%2062.8%27%20stroke-width%3D%273.3%27%2F%3E%3Cpath%20d%3D%27M208.9%206.1Q189.3%2032%20169.3%2061.0%27%20stroke-width%3D%273.0%27%2F%3E%3Cpath%20d%3D%27M-21.3%201.5Q-40.6%2032%20-61.0%2057.6%27%20stroke-width%3D%273.4%27%2F%3E%3Cpath%20d%3D%27M218.7%201.5Q199.4%2032%20179.0%2057.6%27%20stroke-width%3D%273.4%27%2F%3E%3Cpath%20d%3D%27M-8.7%205.8Q-26.9%2032%20-48.4%2056.3%27%20stroke-width%3D%274.4%27%2F%3E%3Cpath%20d%3D%27M231.3%205.8Q213.1%2032%20191.6%2056.3%27%20stroke-width%3D%274.4%27%2F%3E%3Cpath%20d%3D%27M-2.3%206.1Q-21.1%2032%20-42.0%2056.7%27%20stroke-width%3D%273.8%27%2F%3E%3Cpath%20d%3D%27M237.7%206.1Q218.9%2032%20198.0%2056.7%27%20stroke-width%3D%273.8%27%2F%3E%3Cpath%20d%3D%27M7.8%201.8Q-13.5%2032%20-31.9%2062.4%27%20stroke-width%3D%272.7%27%2F%3E%3Cpath%20d%3D%27M247.8%201.8Q226.5%2032%20208.1%2062.4%27%20stroke-width%3D%272.7%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  /* A box in a line of the pen, for border-image: its corners stay, its sides stretch. */
+  --pen: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27300%27%20height%3D%27300%27%20viewBox%3D%270%200%20300%20300%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%231f1a17%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M35.5%2020.1Q84.3%2018.9%20105.8%2019.0Q127.3%2019.1%20151.6%2019.3Q175.9%2019.5%20198.7%2021.2Q221.4%2022.9%20244.7%2022.0L267.9%2021.2%27%20stroke-width%3D%278.0%27%2F%3E%3Cpath%20d%3D%27M266%2020.5Q279%2021%20280%2036%27%20stroke-width%3D%278.8%27%2F%3E%3Cpath%20d%3D%27M280.3%2032.9Q279.8%2077.4%20279.6%20102.0Q279.3%20126.7%20280.9%20148.4Q282.6%20170.1%20282.6%20194.0Q282.6%20217.8%20281.6%20240.8L280.6%20263.7%27%20stroke-width%3D%2710.0%27%2F%3E%3Cpath%20d%3D%27M281%20262Q280%20280%20264%20280%27%20stroke-width%3D%278.8%27%2F%3E%3Cpath%20d%3D%27M264.1%20279.7Q216.6%20279.2%20195.0%20279.9Q173.4%20280.6%20150.3%20281.7Q127.1%20282.7%20103.5%20281.6Q79.8%20280.4%2057.8%20280.5L35.8%20280.5%27%20stroke-width%3D%2710.4%27%2F%3E%3Cpath%20d%3D%27M38%20281Q21%20280%2020%20264%27%20stroke-width%3D%278.8%27%2F%3E%3Cpath%20d%3D%27M19.5%20263.9Q18.5%20217.3%2020.3%20195.6Q22.2%20174.0%2021.9%20150.5Q21.7%20126.9%2022.0%20105.2Q22.3%2083.5%2021.8%2059.9L21.3%2036.2%27%20stroke-width%3D%277.6%27%2F%3E%3Cpath%20d%3D%27M21%2038Q21%2021%2038%2020%27%20stroke-width%3D%278.8%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --pen-red: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27300%27%20height%3D%27300%27%20viewBox%3D%270%200%20300%20300%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c2391f%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M36.1%2019.8Q82.0%2020.2%20105.4%2020.4Q128.8%2020.7%20152.5%2021.0Q176.1%2021.3%20199.1%2021.5Q222.2%2021.8%20245.3%2021.6L268.4%2021.3%27%20stroke-width%3D%278.0%27%2F%3E%3Cpath%20d%3D%27M266%2020.5Q279%2021%20280%2036%27%20stroke-width%3D%278.8%27%2F%3E%3Cpath%20d%3D%27M280.5%2032.9Q280.1%2081.1%20281.3%20103.0Q282.4%20124.8%20280.6%20147.9Q278.8%20170.9%20280.6%20194.8Q282.4%20218.7%20281.8%20241.6L281.2%20264.5%27%20stroke-width%3D%2710.0%27%2F%3E%3Cpath%20d%3D%27M281%20262Q280%20280%20264%20280%27%20stroke-width%3D%278.8%27%2F%3E%3Cpath%20d%3D%27M264.3%20279.7Q217.3%20281.5%20194.2%20281.8Q171.1%20282.1%20149.8%20281.7Q128.5%20281.2%20105.5%20281.1Q82.5%20281.0%2059.2%20281.2L35.9%20281.4%27%20stroke-width%3D%2710.4%27%2F%3E%3Cpath%20d%3D%27M38%20281Q21%20280%2020%20264%27%20stroke-width%3D%278.8%27%2F%3E%3Cpath%20d%3D%27M20.1%20264.4Q19.2%20219.2%2019.7%20195.8Q20.1%20172.4%2019.7%20150.0Q19.3%20127.6%2019.5%20105.4Q19.7%2083.3%2020.5%2059.6L21.3%2035.8%27%20stroke-width%3D%277.6%27%2F%3E%3Cpath%20d%3D%27M21%2038Q21%2021%2038%2020%27%20stroke-width%3D%278.8%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --grain: url(paper.png);
+}
+html,
+body {
+  background: var(--paper);
+}
+.flat {
+  background-color: var(--paper);
+  background-image: var(--grain), radial-gradient(ellipse 85% 75% at 46% 42%, rgba(255, 250, 238, 0.55), rgba(255, 250, 238, 0) 70%), radial-gradient(ellipse 100% 92% at 50% 48%, rgba(150, 110, 60, 0) 62%, rgba(150, 110, 60, 0.16) 100%);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-weight: 700;
+}
+/* A cover's frame stands on plain paper. */
+.flat.cover {
+  background-image: none;
+}
+
+/* ---- The elements of the flat world. */
+.flat .el {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 0 50%;
+  color: var(--tone);
+}
+.flat .tone-ink { --tone: var(--ink); }
+.flat .tone-accent { --tone: var(--accent); }
+.flat .tone-muted { --tone: var(--muted); }
+.flat .tone-paper { --tone: var(--paper); }
+.flat .align-center { text-align: center; align-items: center; transform-origin: 50% 50%; }
+.flat .align-right { text-align: right; align-items: flex-end; transform-origin: 100% 50%; }
+.flat .valign-middle { justify-content: center; }
+.flat .valign-bottom { justify-content: flex-end; }
+/* Words over a drawing stand on a scrap of clean paper with a pen line around it; the accent one is washed thinly
+   in red. */
+.flat .el.fill-ink,
+.flat .el.fill-accent {
+  --tone: var(--ink);
+  padding: 8px 30px 12px;
+  background: var(--paper);
+  border: 5px solid var(--ink);
+  border-radius: var(--box);
+  border-image: var(--pen) 44 / 26px / 9px stretch;
+}
+.flat .el.fill-accent {
+  background: var(--marker);
+}
+
+/* Text: one pen hand, four sizes. */
+.flat .text .body { width: 100%; }
+.flat .text.size-display { font-size: 210px; line-height: 0.86; letter-spacing: -0.01em; }
+.flat .text.size-title { font-size: 128px; line-height: 0.92; }
+.flat .text.size-body { font-size: 76px; line-height: 1; }
+.flat .text.size-note { font-size: 58px; line-height: 1.05; }
+.flat .text.face-body { font-weight: 600; }
+/* A program's words: the same hand, set wider on a scrap of paper. */
+.flat .text.face-code { font-weight: 600; letter-spacing: 0.04em; }
+.flat .text .strong { color: var(--accent); }
+.flat .hl { display: inline-block; padding: 0 0.14em; margin: 0 -0.06em; line-height: inherit; }
+.flat .hl-ink { line-height: inherit; background: var(--marker); color: var(--ink); border-radius: 0.34em 0.12em 0.4em 0.16em / 0.5em 0.3em 0.6em 0.4em; }
+.flat .fill-accent .hl-ink { background: var(--paper); }
+
+/* A source card: a scrap of paper in a pen line, its tag in red ink. */
+.flat .text.kind-source .card {
+  width: 100%;
+  align-items: baseline;
+  gap: 0 20px;
+  padding: 12px 28px 18px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: var(--box);
+  border-image: var(--pen) 44 / 26px / 9px stretch;
+}
+.flat .text.kind-source .source-tag { flex: none; font-size: 54px; line-height: 1.1; color: var(--accent); }
+.flat .text.kind-source .what { flex: 1 1 300px; text-wrap: balance; font-size: 60px; font-weight: 600; line-height: 1; }
+/* A divider: one stroke across, the words written over a gap in it. */
+.flat .text.kind-divider .divider-rule { height: 20px; margin-top: -10px; opacity: 1; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%2011C60%207%20120%2014%20200%2010S330%207%20398%2012L396%2013.5C330%2010%20270%2014.5%20200%2013S70%2011%203%2013.5Z%27%20fill%3D%27%231f1a17%27%2F%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat; }
+.flat .text.kind-divider .body { align-self: flex-start; width: auto; padding: 0 20px 6px; background: var(--paper); font-size: 64px; }
+.flat .text.kind-divider.align-center .body { align-self: center; }
+
+/* Numbers: large, in red ink, with a stroke of the pen under them. */
+.flat .number .value { width: 100%; white-space: nowrap; line-height: 0.8; padding-top: 0.06em; font-variant-numeric: tabular-nums; }
+.flat .number.size-display .value { font-size: 270px; letter-spacing: -0.02em; }
+.flat .number.size-title .value { font-size: 180px; }
+.flat .number.size-body .value { font-size: 110px; }
+.flat .number.size-note .value { font-size: 76px; }
+.flat .number.size-display .value,
+.flat .number.size-title .value { width: auto; align-self: flex-start; padding-bottom: 0.13em; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%2011C60%207%20120%2014%20200%2010S330%207%20398%2012L396%2013.5C330%2010%20270%2014.5%20200%2013S70%2011%203%2013.5Z%27%20fill%3D%27%231f1a17%27%2F%3E%3C%2Fsvg%3E") 0 100% / 100% 0.1em no-repeat; }
+.flat .number.align-center .value { align-self: center; }
+.flat .number.align-right .value { align-self: flex-end; }
+.flat .number .caption { margin-top: 14px; font-size: 66px; font-weight: 600; line-height: 0.95; color: var(--ink); }
+
+/* Bars: a box of the pen for each, hatched by hand; the one that matters in red. */
+.flat .chart-bars { justify-content: flex-end; gap: 20px; }
+.flat .bar .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 66px; font-weight: 600; line-height: 0.95; white-space: nowrap; }
+.flat .bar .amount { font-weight: 700; font-size: 74px; font-variant-numeric: tabular-nums; }
+.flat .bar .track { height: 62px; margin-top: 6px; }
+.flat .bar .fill {
+  display: block;
+  height: 100%;
+  background: var(--hatch) 0 50% / 240px 64px repeat-x;
+  border: 5px solid var(--ink);
+  border-radius: 12px 4px 14px 5px / 5px 13px 4px 11px;
+  border-image: var(--pen) 44 / 26px / 9px stretch;
+}
+.flat .bar.accent .fill { background: var(--hatch-red) 0 50% / 240px 64px repeat-x, var(--marker); border-color: var(--accent); border-image-source: var(--pen-red); }
+.flat .bar.accent .amount { color: var(--accent); }
+
+/* A line: the pen's own, over a thin wash; its head a red dot with the value written beside it. */
+.flat .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.flat .chart-line .base { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.flat .chart-line .trace { stroke: var(--ink); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+.flat .chart-line .area { fill: var(--marker); opacity: 0.6; }
+.flat .chart-line .dot { fill: var(--accent); stroke: var(--paper); stroke-width: 5; }
+.flat .chart-line .amount { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 118px; line-height: 0.95; color: var(--accent); font-variant-numeric: tabular-nums; }
+.flat .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 56px; font-weight: 600; line-height: 1; color: var(--muted); }
+
+/* A field of units: small boxes of the pen, the counted ones filled with red ink. */
+.flat .chart-units .cell { rx: 7px; ry: 5px; fill: none; stroke: var(--ink); stroke-width: 3.5; opacity: 0.55; }
+.flat .chart-units .cell.on { fill: var(--accent); stroke: var(--ink); opacity: 1; }
+.flat .chart-units.tone-muted .cell.on { fill: var(--tone); }
+
+.flat .icon svg { width: 100%; height: 100%; stroke: var(--tone); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* A program's window: a sheet in a pen line, its name over one stroke. A marked line is washed in thin red, a removed
+   one struck through. */
+.flat .window { overflow: visible; background: var(--paper); color: var(--ink); border: 5px solid var(--ink); border-radius: var(--box); border-image: var(--pen) 44 / 26px / 9px stretch; }
+.flat .window .bar { display: flex; flex-direction: row; align-items: center; height: 98px; gap: 14px; padding: 4px 34px 0; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%2011C60%207%20120%2014%20200%2010S330%207%20398%2012L396%2013.5C330%2010%20270%2014.5%20200%2013S70%2011%203%2013.5Z%27%20fill%3D%27%231f1a17%27%2F%3E%3C%2Fsvg%3E") 50% 100% / 94% 16px no-repeat; color: var(--ink); font-size: 66px; }
+.flat .window .bar .light { width: 22px; height: 22px; background: transparent; border: 4px solid var(--ink); border-radius: var(--ring); }
+.flat .window .bar .sign { width: 48px; height: 48px; stroke: var(--ink); stroke-width: 3.6; }
+.flat .window .lines { display: flex; flex-direction: column; flex: 1; overflow: hidden; padding: 12px 0 20px; font-size: 66px; font-weight: 600; line-height: 1.05; }
+.flat .window .row { flex: 1 0 82px; max-height: 116px; padding: 0 32px 0 26px; }
+.flat .window .row.kind-gap { flex: 0 0 30px; }
+.flat .window .gutter { width: 60px; min-width: 60px; color: var(--muted); }
+.flat .window .row.kind-command,
+.flat .window .row.kind-added { font-weight: 700; }
+.flat .window .row.tone-muted,
+.flat .window .row.kind-removed { color: var(--muted); }
+.flat .window .strike { height: 6px; background: var(--ink); border-radius: 3px; transform: rotate(-1.2deg); }
+.flat .window .stub { gap: 18px; }
+.flat .window .stub i { height: 8px; background: var(--ink); opacity: 0.45; border-radius: 8px 3px 6px 4px; }
+.flat .window .mark-bar { left: 20px; right: 18px; top: 10px; bottom: 8px; background: var(--marker); border-radius: 0.34em 0.12em 0.4em 0.16em / 0.5em 0.3em 0.6em 0.4em; }
+.flat .window .row.on { color: var(--ink); }
+.flat .window .caret { width: 5px; height: 56px; margin-left: 4px; background: var(--accent); border-radius: 3px; }
+.flat .window .line-tag { padding: 0 6px; color: var(--accent); font-size: 66px; line-height: 1; }
+.flat .window .row.on .line-tag { color: #8f2411; }
+.flat .window .row.kind-button .words { border: 4px solid var(--ink); border-radius: var(--box); border-image: var(--pen) 44 / 26px / 9px stretch; }
+.flat .window .row.kind-button.pressed .words { background: var(--marker); }
+.flat .window .chat { padding-bottom: 24px; font-size: 58px; font-weight: 600; line-height: 1; }
+.flat .window .bubble { border: 4px solid var(--ink); border-radius: 28px 20px 30px 8px / 22px 30px 20px 10px; border-image: var(--pen) 44 / 26px / 9px stretch; background: var(--paper); color: var(--ink); }
+.flat .window .side-right .bubble { background: var(--marker); border-radius: 20px 28px 8px 30px / 30px 22px 10px 20px; }
+.flat .window .author { font-size: 46px; color: var(--muted); }
+.flat .window .draft { border: 4px solid var(--ink); border-radius: var(--box); border-image: var(--pen) 44 / 26px / 9px stretch; font-size: 54px; }
+
+/* A cursor: an arrow in a pen line; a click is a red ring. */
+.flat .cursor .arrow { fill: var(--paper); stroke: var(--ink); }
+.flat .cursor .ring { border: 5px solid var(--accent); border-radius: var(--ring); }
+.flat .cursor .name { padding: 0 18px 4px; background: var(--paper); color: var(--ink); border: 4px solid var(--ink); border-radius: var(--box); border-image: var(--pen) 44 / 26px / 9px stretch; font-family: var(--hand); font-size: 50px; line-height: 1; }
+
+/* The slug: the page's heading over one stroke, the part of the story in red ink. */
+.flat .slug .slug-bar { align-items: baseline; gap: 24px; padding: 0 4px 14px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%2011C60%207%20120%2014%20200%2010S330%207%20398%2012L396%2013.5C330%2010%20270%2014.5%20200%2013S70%2011%203%2013.5Z%27%20fill%3D%27%231f1a17%27%2F%3E%3C%2Fsvg%3E") 0 100% / 100% 16px no-repeat; font-size: 62px; line-height: 1; }
+.flat .slug .part { color: var(--accent); }
+
+/* ---- The text layer: captions and labels, written on the page. No shade and no vignette: the paper is light. */
+.overlay {
+  font-family: var(--hand);
+  font-weight: 700;
+  color: var(--ink);
+}
+.vignette,
+.shade {
+  display: none;
+}
+/* Captions: an edge of paper around each word keeps it clear of a drawing. The spoken word is in red ink. */
+.captions { --caption-words: 4; }
+.line {
+  gap: 0 20px;
+  font-size: 88px;
+  line-height: 0.98;
+  color: #8a7c6d;
+}
+.line > * {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 12px var(--paper);
+}
+.line .said { color: var(--ink); }
+.line .on { color: var(--accent); }
+.leaders polyline { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.leaders circle { fill: var(--ink); }
+.leaders polyline.imagined { stroke: var(--accent); stroke-dasharray: 14 14; }
+.leaders circle.imagined { fill: var(--accent); }
+.tag {
+  padding: 0 22px 6px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: var(--box);
+  border-image: var(--pen) 44 / 26px / 9px stretch;
+  font-size: 58px;
+  line-height: 1.05;
+}
+.tag.imagined { border-image: none; border-color: var(--accent); border-style: dashed; color: var(--accent); }
+.tag .state { color: var(--accent); }
+.step {
+  min-width: 96px;
+  height: 92px;
+  padding: 0 14px 6px;
+  border: 5px solid var(--ink);
+  border-radius: var(--ring);
+  background: var(--paper);
+  font-size: 68px;
+  line-height: 1;
+}
+.step.imagined { border-color: var(--accent); border-style: dashed; }
+
+/* ---- Text in its own place. */
+.placed { color: var(--ink); font-family: var(--hand); font-weight: 700; }
+.placed .value { color: var(--accent); }
+.placed.number .digits,
+.placed.number .unit,
+.placed.number .note,
+.placed.title .words,
+.placed.story .words {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 14px var(--paper);
+}
+.placed.number .figure { flex-wrap: wrap; justify-content: center; gap: 10px 20px; max-width: 760px; }
+.placed.number .digits { font-size: 250px; line-height: 0.86; color: var(--accent); }
+.placed.number .unit { font-size: 104px; line-height: 1; }
+.placed.number .note { margin-top: 6px; font-size: 62px; font-weight: 600; line-height: 1; }
+.placed.title .words { font-size: 134px; line-height: 0.9; }
+.placed.story .words { font-size: 84px; line-height: 1; }
+.placed.board,
+.placed.fact,
+.placed.side {
+  padding: 14px 32px 20px;
+  background: var(--paper);
+  border: 5px solid var(--ink);
+  border-radius: var(--box);
+  border-image: var(--pen) 44 / 26px / 9px stretch;
+}
+.placed.board .row { font-size: 64px; line-height: 1.1; }
+.placed.fact .name { font-size: 74px; line-height: 1; color: var(--accent); }
+.placed.fact .row { font-size: 58px; font-weight: 600; line-height: 1.1; }
+.placed.side .side-name { font-size: 74px; line-height: 1; }
+.placed.side .side-outcome { font-size: 62px; font-weight: 600; line-height: 1.05; }
+.placed.side.wins { background: var(--marker); }
+
+/* ---- The frame a cover is cut from: the picture alone. */
+[data-composition-id]:has(.flat.cover) .captions,
+.flat.cover .slug {
+  display: none;
+}

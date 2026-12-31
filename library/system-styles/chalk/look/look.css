@@ -1,0 +1,400 @@
+/* The look of Chalk: a dark slate board with the traces of what was rubbed out, white chalk words, and one yellow
+   chalk for the thing that matters. Every word is in Shantell Sans, a clear hand, and carries the board's grain.
+   Where elements stand is the grid's, set in look.js; where captions and labels sit is the stage's. The drawings
+   take their two colors, --chalk and --accent, from here. */
+:root {
+  --board: #1f2f28;
+  --board-deep: #18251f;
+  --chalk: #f1efe4;
+  --accent: #f5d35a;
+  --muted: #a9b9b0;
+  --faint: #46594f;   /* chalk rubbed almost away: empty squares, blank bars */
+  --hand: "Shantell Sans", sans-serif;
+}
+html,
+body {
+  background: var(--board);
+}
+
+/* ---- The board, over the whole frame: board.jpg holds the clouds and streaks of chalk the cloth left, slate.png the
+   board's own fine grain. */
+.flat {
+  background: url(slate.png) 0 0 / 330px 330px, url(board.jpg) 0 0 / 100% 100%;
+  color: var(--chalk);
+  font-family: var(--hand);
+}
+/* A cover is cut from a clean board. */
+.flat.cover {
+  background: var(--board);
+}
+.flat .el {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 0 50%;
+}
+/* Every word and line of the stage carries the board's tooth. What stands straight on the board has holes where the
+   stick skipped, by grain.png. What stands on a place wiped clean has the same holes as specks
+   of the board's color over it, by specks.png: the place itself must not let the drawing under it through. */
+.flat .el:not(.custom, .fill-ink, .fill-accent, .window, .kind-source),
+.overlay .line,
+.placed.number,
+.placed.title,
+.placed.story {
+  -webkit-mask: url(grain.png) 0 0 / 330px 330px;
+  mask: url(grain.png) 0 0 / 330px 330px;
+}
+.flat .el.fill-ink::after,
+.flat .kind-source .card::after,
+.flat .window::after,
+.tag::after,
+.step::after,
+.placed.board::after,
+.placed.fact::after,
+.placed.side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url(specks.png) 0 0 / 330px 330px;
+}
+/* The specks reach over the box's own line too. */
+.flat .window::after,
+.tag::after,
+.placed.board::after,
+.placed.fact::after,
+.placed.side::after { inset: -5px; }
+.flat .tone-ink { --tone: var(--chalk); }
+.flat .tone-accent { --tone: var(--accent); }
+.flat .tone-muted { --tone: var(--muted); }
+.flat .tone-paper { --tone: var(--board); }
+.flat .el { color: var(--tone); text-shadow: 0 0 3px rgba(241, 239, 228, 0.22); }
+/* Words over a drawing stand on a block. "ink" is a place wiped clean, with soft edges; "accent" is a patch of yellow
+   chalk rubbed in flat, its words left dark in it. */
+.flat .el.fill-accent { background: url(specks.png) 0 0 / 330px 330px, var(--accent); --tone: var(--board-deep); padding: 10px 26px; text-shadow: none; }
+.flat .el.fill-ink { background: var(--board); box-shadow: 0 0 22px 14px var(--board); padding: 4px 18px; }
+.flat .align-center { text-align: center; align-items: center; transform-origin: 50% 50%; }
+.flat .align-right { text-align: right; align-items: flex-end; transform-origin: 100% 50%; }
+.flat .valign-middle { justify-content: center; }
+.flat .valign-bottom { justify-content: flex-end; }
+
+/* Text: four sizes of one hand, heavier as they grow. A note is a small hand. */
+.flat .text .body { width: 100%; }
+.flat .text.size-display { font-size: 138px; font-weight: 800; line-height: 1.02; letter-spacing: -0.01em; }
+.flat .text.size-title { font-size: 80px; font-weight: 800; line-height: 1.0; }
+.flat .text.size-body { font-size: 56px; font-weight: 600; line-height: 1.2; }
+.flat .text.size-note { font-size: 44px; font-weight: 600; line-height: 1.22; }
+.flat .text.face-head { font-weight: 800; }
+/* A program's words: the same hand, set apart in a chalk box. */
+.flat .text.face-code .body { width: auto; align-self: flex-start; padding: 0.02em 0.3em 0.08em; border: 4px solid var(--muted); font-family: var(--hand); font-weight: 700; letter-spacing: 0.02em; }
+.flat .text.align-center.face-code .body { align-self: center; }
+.flat .text .strong { font-weight: 700; color: var(--accent); }
+.flat .text .ln.marked { line-height: 1.3; }
+/* The marker: the phrase gone over again in yellow chalk, with a yellow stroke under it. */
+.flat .hl { padding: 0 0.06em 0.1em; margin: 0 -0.02em; }
+.flat .hl-ink { color: var(--accent); background: linear-gradient(180deg, transparent 0 86%, var(--accent) 86% 95%, transparent 95%); }
+.flat .fill-accent .hl-ink { color: var(--board-deep); background: linear-gradient(180deg, transparent 0 86%, var(--board-deep) 86% 95%, transparent 95%); }
+
+/* A source card: a chalk box, the tag in yellow at its left, the source beside it. */
+.flat .text.kind-source .card { position: relative; background: var(--board); width: 100%; align-items: baseline; gap: 6px 24px; padding: 18px 24px 20px; border: 4px solid var(--chalk); border-radius: 6px; }
+.flat .text.kind-source .source-tag { flex: 0 0 230px; color: var(--accent); font-family: var(--hand); font-size: 44px; font-weight: 700; line-height: 1.16; }
+.flat .text.kind-source .what { flex: 1 1 320px; text-wrap: balance; font-size: 46px; font-weight: 600; line-height: 1.18; }
+
+/* A divider: a chalk line across, its words written over it with the board rubbed clean around them. */
+.flat .text.kind-divider .divider-rule { height: 6px; margin-top: -3px; background: var(--chalk); opacity: 0.85; }
+.flat .text.kind-divider .body { align-self: flex-start; width: auto; padding: 4px 22px 8px; border: 0; background: var(--board); color: var(--chalk); font-family: var(--hand); font-size: 46px; font-weight: 700; }
+.flat .text.kind-divider.align-center .body { align-self: center; }
+
+/* Numbers: written large in the hand, the caption smaller under them. */
+.flat .number .value { width: 100%; white-space: nowrap; font-weight: 800; line-height: 0.95; font-variant-numeric: tabular-nums; }
+.flat .number.size-display .value { font-size: 162px; letter-spacing: -0.02em; }
+.flat .number.size-title .value { font-size: 132px; letter-spacing: -0.01em; }
+.flat .number.size-body .value { font-size: 76px; }
+.flat .number.size-note .value { font-size: 46px; }
+.flat .number .caption { margin-top: 14px; font-size: 48px; font-weight: 600; line-height: 1.16; color: var(--chalk); }
+/* On the yellow block the caption takes the block's words, as the number does. */
+.flat .number.fill-accent .caption { color: var(--board-deep); }
+.flat .number.size-display .caption { margin-top: 22px; }
+
+/* Bars: laid with the side of the stick, slanted strokes beside each other inside a chalk outline. The accent bar in
+   yellow, pressed harder. */
+.flat .chart-bars { justify-content: flex-end; gap: 30px; }
+.flat .chart-bars .bar { display: flex; flex-direction: column; flex: 1 1 0; min-height: min-content; max-height: 230px; }
+.flat .bar .head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; white-space: nowrap; margin-bottom: 8px; font-size: 48px; font-weight: 600; line-height: 1.16; }
+.flat .bar .amount { font-weight: 800; }
+.flat .bar .track { flex: 1; min-height: 54px; }
+.flat .bar .fill { position: relative; display: block; height: 100%; min-height: 54px; border: 6px solid var(--tone); border-radius: 9px 5px 11px 6px; }
+.flat .bar .fill::before { content: ""; position: absolute; inset: 5px; opacity: 0.62; background: repeating-linear-gradient(-52deg, var(--tone) 0 24px, transparent 24px 31px); }
+.flat .bar.accent { color: var(--accent); }
+.flat .bar.accent .fill { border-color: var(--accent); }
+.flat .bar.accent .fill::before { opacity: 0.9; background: repeating-linear-gradient(-52deg, var(--accent) 0 26px, transparent 26px 30px); }
+
+/* Line: a thick chalk line over a faint hatch, the value written large at its head, the axis words below. */
+.flat .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.flat .chart-line .base { stroke: var(--chalk); stroke-width: 5; stroke-linecap: round; }
+.flat .chart-line .trace { stroke: var(--tone); stroke-width: 12; stroke-linejoin: round; stroke-linecap: round; }
+.flat .chart-line .area { fill: var(--tone); opacity: 0.1; }
+.flat .chart-line .dot { fill: var(--tone); }
+.flat .chart-line .amount { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 96px; font-weight: 700; line-height: 1; }
+.flat .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 44px; color: var(--muted); }
+
+/* A field of units: squares drawn in chalk, the filled ones rubbed in, the rest faint outlines. */
+.flat .chart-units .cell { fill: none; stroke: var(--faint); stroke-width: 3; opacity: 1; }
+.flat .chart-units .cell.on { fill: var(--tone); stroke: var(--tone); }
+
+/* Icons: chalk lines with round ends. */
+.flat .icon svg { width: 100%; height: 100%; stroke: var(--tone); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* A program's window: a box drawn in chalk, its name over a chalk rule, three small chalk rings at the left. */
+.flat .window { border: 5px solid var(--chalk); border-radius: 8px; background: var(--board); color: var(--chalk); }
+.flat .window .bar { height: 76px; gap: 12px; padding: 0 24px; border-bottom: 4px solid var(--chalk); color: var(--chalk); font-family: var(--hand); font-size: 40px; font-weight: 700; }
+.flat .window .bar .light { width: 18px; height: 18px; border: 3px solid var(--muted); border-radius: 50%; }
+.flat .window .lines { display: flex; flex-direction: column; flex: 1; padding: 18px 0 22px; font-size: 48px; font-weight: 600; line-height: 74px; }
+.flat .window .row { flex: 1 0 76px; max-height: 114px; padding: 0 24px; }
+.flat .window .row.kind-gap { flex: 0 0 28px; }
+.flat .window .gutter { width: 48px; min-width: 48px; color: var(--muted); font-weight: 700; }
+.flat .window .row.kind-command { font-weight: 700; }
+.flat .window .row.kind-added { font-weight: 700; }
+.flat .window .row.tone-muted,
+.flat .window .row.kind-removed { color: var(--muted); }
+.flat .window .strike { height: 5px; background: var(--chalk); }
+.flat .window .stub { gap: 16px; }
+.flat .window .stub i { height: 22px; border-radius: 11px; background: var(--faint); opacity: 1; }
+.flat .window .mark-bar { background: transparent; border-bottom: 6px solid var(--accent); }
+.flat .window .row.on { color: var(--accent); font-weight: 700; }
+.flat .window .caret { width: 6px; height: 50px; margin-left: 6px; background: var(--chalk); }
+.flat .window .row.on .caret { background: var(--accent); }
+.flat .window .line-tag { padding: 0 14px 2px; border: 3px solid var(--accent); border-radius: 6px; color: var(--accent); font-size: 34px; font-weight: 700; line-height: 50px; }
+.flat .window .bubble { border: 4px solid var(--chalk); border-radius: 26px; font-family: var(--hand); }
+.flat .window .side-right .bubble { border-color: var(--accent); color: var(--accent); }
+.flat .window .author { color: var(--muted); font-family: var(--hand); }
+.flat .window .draft { border: 4px dashed var(--muted); border-radius: 20px; font-family: var(--hand); }
+/* A window that holds things: a chalk box with its name above a rule; what it holds stands inside. */
+.flat .window.holds-pane { background: transparent; }
+
+/* A cursor: a chalk arrow, its name written beside it in yellow. */
+.flat .cursor .arrow { fill: var(--chalk); stroke: var(--board); }
+.flat .cursor .ring { border-color: var(--accent); }
+.flat .cursor .name { border: 3px solid var(--accent); background: var(--board); color: var(--accent); font-family: var(--hand); font-weight: 700; }
+
+/* The slug: the story's name and the part of the story, over a double chalk rule. */
+.flat .slug .slug-bar { padding-bottom: 12px; border-bottom: 4px solid var(--chalk); box-shadow: 0 9px 0 -5px var(--muted); font-size: 42px; font-weight: 600; line-height: 1.15; }
+.flat .slug .name { font-family: var(--hand); font-weight: 700; }
+
+/* ---- The text layer: captions and labels, over the board. No vignette and no shade: the board is dark itself. */
+.overlay {
+  font-family: var(--hand);
+  color: var(--chalk);
+}
+.vignette,
+.shade {
+  display: none;
+}
+.leaders polyline {
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.leaders circle {
+  fill: var(--chalk);
+}
+/* A label: words written in a chalk box with the board rubbed clean inside. */
+.tag {
+  padding: 4px 18px 8px;
+  border: 4px solid var(--chalk);
+  border-radius: 8px;
+  background: var(--board);
+  color: var(--chalk);
+  font-size: 44px;
+  font-weight: 700;
+}
+/* The label of an imagined thing, one that shows what would go wrong, is yellow. */
+.leaders polyline.imagined {
+  stroke: var(--accent);
+  stroke-dasharray: 14 12;
+}
+.leaders circle.imagined {
+  fill: var(--accent);
+}
+.tag.imagined {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.line {
+  gap: 0 16px;
+  font-size: 64px;
+  line-height: 1.14;
+  font-weight: 700;
+  color: rgba(241, 239, 228, 0.6);
+}
+.line .said {
+  color: var(--chalk);
+}
+.line .on {
+  color: var(--accent);
+}
+
+/* The state word of a label: written under the name, past a chalk rule. */
+.tag.stated {
+  align-items: stretch;
+  padding: 0;
+  text-align: center;
+}
+.tag.stated > :first-child {
+  padding: 4px 18px 6px;
+}
+.tag .state {
+  padding: 2px 14px 6px;
+  border-top: 3px solid var(--chalk);
+  color: var(--accent);
+  font-weight: 700;
+}
+.tag.imagined .state {
+  border-color: var(--accent);
+}
+/* A step number: a chalk ring with the number in it. */
+.step {
+  min-width: 92px;
+  height: 92px;
+  padding: 0 14px 6px;
+  border: 5px solid var(--chalk);
+  border-radius: 50%;
+  background: var(--board);
+  color: var(--chalk);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+}
+.step.imagined {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---- Text in its own place. An edge of board around each sign keeps it clear of the chalk behind. */
+.placed {
+  color: var(--chalk);
+  font-weight: 600;
+}
+.placed .value {
+  font-weight: 700;
+}
+.placed.number .digits,
+.placed.number .unit,
+.placed.number .note,
+.placed.title .words,
+.placed.story .words {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 12px var(--board);
+}
+.placed.number .figure {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 22px;
+  max-width: 760px;
+}
+.placed.number .digits {
+  font-size: 190px;
+  font-weight: 700;
+  line-height: 0.95;
+}
+.placed.number .unit {
+  font-size: 78px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+.placed.number .note {
+  margin-top: 10px;
+  font-size: 50px;
+  color: var(--muted);
+}
+.placed.title .words {
+  font-family: var(--hand);
+  font-size: 104px;
+  font-weight: 700;
+  line-height: 1.06;
+}
+.placed.story .words {
+  font-size: 72px;
+  line-height: 1.16;
+}
+/* A board: a chalk box with the board rubbed clean inside, its lines in the hand. */
+.placed.board {
+  padding: 12px 28px 18px;
+  border: 5px solid var(--chalk);
+  border-radius: 10px;
+  background: var(--board);
+}
+.placed.board .row {
+  font-size: 54px;
+  line-height: 1.24;
+}
+/* A fact card: the thing's name over a double chalk rule, a short line over each fact. */
+.placed.fact {
+  align-items: stretch;
+  min-width: 290px;
+  padding: 10px 26px 14px;
+  border: 4px solid var(--chalk);
+  border-radius: 10px;
+  background: var(--board);
+}
+.placed.fact .name {
+  padding-bottom: 10px;
+  border-bottom: 4px solid var(--chalk);
+  box-shadow: 0 9px 0 -5px var(--muted);
+  color: var(--accent);
+  font-family: var(--hand);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.placed.fact .row {
+  padding: 8px 0 8px;
+  border-top: 2px dashed var(--muted);
+  font-size: 46px;
+  line-height: 1.2;
+}
+.placed.fact .name + .row {
+  border-top: 0;
+  margin-top: 10px;
+}
+/* Two sides: each a chalk box, its name over a rule and its outcome under it; the side that wins in yellow. */
+.placed.side {
+  align-items: stretch;
+  min-width: 330px;
+  border: 5px solid var(--chalk);
+  border-radius: 10px;
+  background: var(--board);
+  color: var(--chalk);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.placed.side .side-name {
+  padding: 6px 24px 10px;
+  border-bottom: 4px solid var(--chalk);
+  font-family: var(--hand);
+  font-size: 58px;
+}
+.placed.side .side-open {
+  color: var(--muted);
+}
+.placed.side .side-outcome {
+  padding: 6px 24px 10px;
+  font-size: 56px;
+}
+.placed.side.wins {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.placed.side.wins .side-name {
+  border-color: var(--accent);
+}
+
+/* ---- The frame a cover is cut from: the picture without the captions, the slug, and the notes. */
+[data-composition-id]:has(.flat.cover) .captions,
+.flat.cover .slug,
+.flat.cover .text.size-note:not(.kind-divider):not(.kind-source) {
+  display: none;
+}

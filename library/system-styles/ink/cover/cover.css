@@ -1,0 +1,23 @@
+/* The cover in Ink: the paper of the videos, the hook in black ink over one stroke of the pen, its marked words in red
+   ink. The system's cover layout places them; this file gives only their look. */
+:root {
+  --ground: #f3ead8;
+}
+html,
+body {
+  background: #f3ead8;
+}
+.backdrop {
+  background: #f3ead8;
+}
+#hook {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  color: #1f1a17;
+}
+#hook em {
+  font-style: normal;
+  color: #c2391f;
+}

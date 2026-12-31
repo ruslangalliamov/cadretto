@@ -3,7 +3,7 @@
 // are made for one video alone, in the same folders of its project.
 // A video without a voice ("voiceless": true in direction.json) is mixed its own way: see mixVideo.
 import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { channelOf, env, fail, isVoiceless, readJson, run, writeJson } from "./lib.mjs";
 
@@ -26,10 +26,11 @@ const CROSSFADE = 2;
 const TONE_LEVEL = 0.2;
 // Without a voice, the music has nothing to sit under: at a volume of 1 it plays beside the mechanism's sounds.
 const MUSIC_BESIDE = 0.55;
-// Without a voice, the whole mix is turned up or down by one amount toward this loudness, unless that would
-// take its true peak past the ceiling: the level a mix with a voice ends at, which leaves the encoder room to
-// overshoot on sharp clicks.
-const VOICELESS_LOUDNESS = -14; // LUFS
+// Every video ends at this loudness, with a voice or without: the last step turns the whole mix up or down by one
+// amount toward it.
+const LOUDNESS = -14; // LUFS
+// Without a voice, the turn stops before the true peak passes this ceiling, which leaves the encoder room to
+// overshoot on sharp clicks. With a voice, a limiter holds the peaks instead: see mixVideo.
 const VOICELESS_CEILING = -2; // dBTP
 
 // The sounds a video can use. The channel's: the sound effects its sounds/sounds.json lists, kept next to it, and its
@@ -360,7 +361,7 @@ function loudness(file) {
 // Silence reads -120. before: filters to run first.
 const STEP = 0.1;
 function momentary(file, before = "") {
-  const out = run("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-af", `${before}ebur128=metadata=1,ametadata=print:key=lavfi.r128.M`, "-f", "null", "-"], { allowFailure: true }).stderr;
+  const out = run("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-vn", "-af", `${before}ebur128=metadata=1,ametadata=print:key=lavfi.r128.M`, "-f", "null", "-"], { allowFailure: true }).stderr;
   return [...out.matchAll(/pts_time:([\d.]+)\s*\n[^\n]*lavfi\.r128\.M=(\S+)/g)].map((match) => {
     const value = Number(match[2]);
     return [Number(match[1]), Number.isFinite(value) ? value : -120];
@@ -373,15 +374,43 @@ function loudestMoment(file) {
   return Math.max(-120, ...momentary(file, "apad=pad_dur=0.4,").map(([, value]) => value));
 }
 
+// Where the sound of a finished video is first heard and where it is last heard, in seconds. from: when its momentary
+// loudness first passes the level start, in LUFS. to: when it stops for good. An ending fades, so there only silence
+// counts. Null when nothing is that loud.
+const SILENCE = -60; // LUFS
+const WINDOW = 0.4; // seconds, the stretch a momentary loudness looks back over
+export function heard(file, start) {
+  const levels = momentary(file);
+  const first = levels.find(([, value]) => value > start);
+  const last = levels.findLast(([, value]) => value > SILENCE);
+  const round = (value) => Math.round(value * 10) / 10;
+  return first && last ? { from: first[0] <= WINDOW ? 0 : round(first[0]), to: round(last[0] - WINDOW + STEP) } : null;
+}
+
+// How long a music file plays before it falls silent for good, in seconds. Made music often ends with a few seconds
+// of silence, which would leave a hole in the video. Silence here is MUSIC_SILENT under the music's own loudness: in
+// a finished video, music that quiet reads as silence. A tail shorter than TAIL_LEAST is the music's own ending and
+// counts as music.
+const MUSIC_SILENT = 30; // dB
+const TAIL_LEAST = 1; // seconds
+function musicLength(file, own) {
+  const length = seconds(file);
+  const last = Number.isFinite(own) ? momentary(file).findLast(([, value]) => value > own - MUSIC_SILENT) : null;
+  return last && length - last[0] >= TAIL_LEAST ? last[0] : length;
+}
+
 // How the voice stands over the music and the sound effects while it speaks, from two files of the same length:
 // the voice, and everything else as it is mixed. under: how many dB under the voice the rest sits at the middle of
 // the speech. covered: each stretch where the rest is louder than the voice, from and to in seconds of the video,
-// and by how many dB at most. Null when the voice is silent.
+// and by how many dB at most. Null when the voice is silent, or when the two files differ in length: the rest would
+// read as silent from the end of the shorter one on.
 function voiceOnTop(voiceFile, restFile) {
   const own = loudness(voiceFile).loudness;
   if (!Number.isFinite(own)) return null;
+  const voice = momentary(voiceFile);
   const rest = momentary(restFile);
-  const speech = momentary(voiceFile)
+  if (Math.abs(voice.length - rest.length) > 1) return null;
+  const speech = voice
     .map(([time, value], index) => [time, value, value - (rest[index]?.[1] ?? -120)])
     .filter(([, value]) => value > own - SPEECH_RANGE);
   if (!speech.length) return null;
@@ -434,10 +463,10 @@ function spaceVoice(file, silence, output) {
 // A "musicLevel" in direction.json moves the music by that many dB and is noted in output/sound.json.
 // A video without a voice has no voice to sit the rest under. Its mix keeps every sound at the level the scene
 // gave it, with no lift or dip anywhere, and then turns the whole track up or down by one amount: toward
-// VOICELESS_LOUDNESS, unless its true peak would pass VOICELESS_CEILING. The music plays only when
+// LOUDNESS, unless its true peak would pass VOICELESS_CEILING. The music plays only when
 // direction.json asks for it, and nothing dips it.
 export function mixVideo({ dir, timing, picture, output, events, kit }) {
-  const slug = dir.split("/").pop();
+  const slug = basename(dir);
   const voiceless = isVoiceless(dir);
   const effects = events.filter((event) => event.sound !== undefined);
   const tones = events.filter((event) => event.tone !== undefined);
@@ -536,21 +565,27 @@ export function mixVideo({ dir, timing, picture, output, events, kit }) {
     mixParts.push("[effects]");
   }
 
-  // The music, looped with a crossfade when the video is longer than the track.
+  // The music, looped with a crossfade when the video is longer than the track. Silence at the end of the file is not
+  // part of the track: see musicLength.
   if (music) {
     const index = inputs.filter((item) => item === "-i").length;
     inputs.push("-i", music);
-    const length = seconds(music);
+    const musicLoudness = loudness(music).loudness;
+    const length = musicLength(music, musicLoudness);
+    const short = length < seconds(music);
+    const cut = short ? `atrim=0:${length},asetpts=PTS-STARTPTS,` : "";
     let copies = 1;
     // A track as long as the video plays once. A second copy would cross over in the video's last two seconds, and
     // the mix loses the music there when the crossing ends exactly with the video. A track's length is read rounded,
-    // so one a few hundredths of a second short still counts as long enough: the fade-out covers it.
-    while (copies * length - (copies - 1) * CROSSFADE < duration - 0.05 && copies < 8) copies += 1;
+    // so one a few hundredths of a second short still counts as long enough: the fade-out covers it. A track that
+    // falls silent less than TAIL_LEAST before the video ends has ended with it, and keeps its own ending.
+    const spare = short ? TAIL_LEAST : 0.05;
+    while (copies * length - (copies - 1) * CROSSFADE < duration - spare && copies < 8) copies += 1;
     const base = `[${index}:a]aformat=sample_rates=${RATE}:channel_layouts=stereo`;
     if (copies === 1) {
       graph.push(`${base}[music0]`);
     } else {
-      graph.push(`${base},asplit=${copies}${Array.from({ length: copies }, (_, i) => `[m${i}]`).join("")}`);
+      graph.push(`${base},${cut}asplit=${copies}${Array.from({ length: copies }, (_, i) => `[m${i}]`).join("")}`);
       let chain = "[m0]";
       for (let i = 1; i < copies; i++) {
         graph.push(`${chain}[m${i}]acrossfade=d=${CROSSFADE}[c${i}]`);
@@ -559,7 +594,6 @@ export function mixVideo({ dir, timing, picture, output, events, kit }) {
       graph.push(`${chain}anull[music0]`);
     }
     // A music file too quiet to measure plays as it is. With a voice, "musicLevel" moves it from its usual place.
-    const musicLoudness = voiceless ? null : loudness(music).loudness;
     const volume = voiceless ? plan.volume : Number.isFinite(musicLoudness) ? scaled(1, fromDb(follow + VOICE_REFERENCE - MUSIC_UNDER_VOICE + plan.offset - musicLoudness)) : 1;
     const [fadeIn, fadeOut] = plan.fade;
     graph.push(`[music0]atrim=0:${duration},asetpts=PTS-STARTPTS,afade=t=in:d=${fadeIn},afade=t=out:st=${Math.max(0, duration - fadeOut)}:d=${fadeOut},volume=${volume}[musicRaw]`);
@@ -575,25 +609,39 @@ export function mixVideo({ dir, timing, picture, output, events, kit }) {
   let level = null;
   let onTop = null;
   if (!voiceless) {
-    // Beside the mix, the voice and everything else as they go into it, two files to measure the voice against
-    // the rest. The finish after the mix turns them alike, so it doesn't change how they stand.
+    // Beside the mix, the voice and everything else as they go into it, to measure the voice against the rest. The
+    // finish after the mix turns them alike, so it doesn't change how they stand. The effects and the music go into
+    // a file each and are put together afterwards: a mix fed by another mix sometimes ends at the first sound's end.
     const under = mixParts.splice(1).map((label, i) => {
       graph.push(`${label}asplit=2[part${i}][partCheck${i}]`);
       mixParts.push(`[part${i}]`);
       return `[partCheck${i}]`;
     });
     const checks = { voice: join(dir, "audio", "voice.check.wav"), rest: join(dir, "audio", "rest.check.wav") };
+    const parts = under.map((_, i) => join(dir, "audio", `rest${i}.check.wav`));
     const measure = [];
     if (under.length) {
       graph.push(`[voiceCheck]atrim=0:${duration}[voiceOut]`);
-      graph.push(`${under.join("")}${under.length > 1 ? `amix=inputs=${under.length}:normalize=0,` : ""}apad=whole_dur=${duration},atrim=0:${duration}[restOut]`);
-      measure.push("-map", "[voiceOut]", "-c:a", "pcm_f32le", checks.voice, "-map", "[restOut]", "-c:a", "pcm_f32le", checks.rest);
+      measure.push("-map", "[voiceOut]", "-c:a", "pcm_f32le", checks.voice);
+      under.forEach((label, i) => {
+        graph.push(`${label}atrim=0:${duration}[restOut${i}]`);
+        measure.push("-map", `[restOut${i}]`, "-c:a", "pcm_f32le", parts[i]);
+      });
     } else graph.push("[voiceCheck]anullsink");
-    graph.push(`${mixParts.join("")}amix=inputs=${mixParts.length}:normalize=0,alimiter=limit=0.9,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=${RATE},alimiter=limit=0.8:level=false[out]`);
-    run("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", graph.join(";"), "-map", "[out]", "-c:a", "pcm_s16le", mixed, ...measure]);
+    graph.push(`${mixParts.join("")}amix=inputs=${mixParts.length}:normalize=0,alimiter=limit=0.9,loudnorm=I=${LOUDNESS}:TP=-1.5:LRA=11,aresample=${RATE}[out]`);
+    const levelled = join(dir, "audio", "mix.levelled.wav");
+    run("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", graph.join(";"), "-map", "[out]", "-c:a", "pcm_f32le", levelled, ...measure]);
+    // loudnorm works in one pass and lands short of the loudness it is given, by up to 2 dB for a voice with tall
+    // peaks. So what it made is measured and turned the rest of the way, and the limiter holds the peaks.
+    const reached = loudness(levelled).loudness;
+    const turn = Number.isFinite(reached) ? LOUDNESS - reached : 0;
+    run("ffmpeg", ["-v", "error", "-y", "-i", levelled, "-af", `volume=${turn.toFixed(2)}dB,alimiter=limit=0.8:level=false`, "-c:a", "pcm_s16le", mixed]);
+    rmSync(levelled);
     if (under.length) {
+      const together = parts.length > 1 ? `amix=inputs=${parts.length}:normalize=0,` : "";
+      run("ffmpeg", ["-v", "error", "-y", ...parts.flatMap((file) => ["-i", file]), "-filter_complex", `${together}apad=whole_dur=${duration},atrim=0:${duration}`, "-c:a", "pcm_f32le", checks.rest]);
       onTop = voiceOnTop(checks.voice, checks.rest);
-      Object.values(checks).forEach((file) => rmSync(file, { force: true }));
+      [...Object.values(checks), ...parts].forEach((file) => rmSync(file, { force: true }));
     }
   } else {
     // Every sound at its own level first, then the whole track turned by one amount.
@@ -604,7 +652,7 @@ export function mixVideo({ dir, timing, picture, output, events, kit }) {
     else graph.push(`anullsrc=r=${RATE}:cl=stereo,atrim=0:${duration}[out]`);
     run("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", graph.join(";"), "-map", "[out]", "-c:a", "pcm_f32le", raw]);
     const measured = loudness(raw);
-    const gain = Math.min(VOICELESS_LOUDNESS - measured.loudness, VOICELESS_CEILING - measured.peak);
+    const gain = Math.min(LOUDNESS - measured.loudness, VOICELESS_CEILING - measured.peak);
     level = { measured: measured.loudness, peak: measured.peak, gain: Number.isFinite(gain) ? Math.round(gain * 100) / 100 : 0 };
     run("ffmpeg", ["-v", "error", "-y", "-i", raw, "-af", `volume=${level.gain}dB`, "-c:a", "pcm_s16le", mixed]);
     rmSync(raw);

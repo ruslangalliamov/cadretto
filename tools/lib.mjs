@@ -6,7 +6,6 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const HYPERFRAMES = join(ROOT, "node_modules", ".bin", "hyperframes");
 
 // Warnings the engine gives every video, whatever its world. They need no fix.
 const EXPECTED = {
@@ -826,7 +825,7 @@ export function syncStage(dir, extra = {}) {
   const timing = readJson(join(dir, "timing.json"));
   const { scenes, labels = {} } = readJson(join(dir, "scenes.json"));
   const timed = timingState(dir, timing, scenes);
-  if (!timed.ok) fail(`${timed.reason}. Run: node tools/${timingTool(dir)}.mjs ${dir.split("/").pop()}`);
+  if (!timed.ok) fail(`${timed.reason}. Run: node tools/${timingTool(dir)}.mjs ${basename(dir)}`);
   const marks = videoMarks(dir, timing, scenes);
   // The stage formats numbers, and picks the word that goes with each, in the video's language. The checks the
   // channel asks of its pictures, from "checks" in its channel.json, go along: the scene checks run them besides
@@ -846,7 +845,17 @@ export function hyperframes(dir, args, options = {}) {
 
 // Runs the engine in any folder that holds a page to capture, such as a cover.
 export function engineIn(folder, args, options = {}) {
-  return run(HYPERFRAMES, args, { cwd: folder, allowFailure: true, ...options });
+  return run(process.execPath, [enginePath(), ...args], { cwd: folder, allowFailure: true, ...options });
+}
+
+// The engine's own script, which this Node.js runs. The launcher in node_modules/.bin is a link to it on macOS and
+// Linux and a script for the command line on Windows, where a program can't start it.
+function enginePath() {
+  const folder = join(ROOT, "node_modules", "hyperframes");
+  const about = join(folder, "package.json");
+  if (!existsSync(about)) fail("The video engine isn't installed. Run: npm install");
+  const { bin } = readJson(about);
+  return join(folder, typeof bin === "string" ? bin : bin.hyperframes);
 }
 
 // Captures still frames of the page in `folder` and returns their paths, in the order of `times`.

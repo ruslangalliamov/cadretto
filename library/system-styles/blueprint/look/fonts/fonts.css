@@ -1,0 +1,19 @@
+/* The two fonts of Blueprint, both under the SIL Open Font License 1.1. Their full license texts are next to this
+   file: Overpass (The Overpass Project Authors) in OFL-Overpass.txt, and JetBrains Mono (The JetBrains Mono Project
+   Authors) in OFL-JetBrainsMono.txt. Each is one variable file with every weight, for the Latin alphabet.
+   Overpass, a lettering made for signs read at a glance, sets the drawing's titles, numbers, and notes, as the
+   even capitals of a draughtsman's stencil; JetBrains Mono sets a program's words. */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url(overpass.woff2) format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: block;
+  src: url(jetbrains-mono.woff2) format("woff2");
+}

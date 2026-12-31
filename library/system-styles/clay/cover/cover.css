@@ -1,0 +1,23 @@
+/* The cover in Clay: the plain grey-green clay wall, and the hook in Shantell Sans as letters cut from cream clay, standing
+   a little off the wall, the marked words sunflower yellow. The system's cover layout places them; this file gives only
+   their look. */
+/* The ground a cover's frame stands on, as look.js and its film draw it. */
+:root {
+  --ground: #437c72;
+}
+html,
+body,
+.backdrop {
+  background: #437c72;
+}
+#hook {
+  font-family: "Shantell Sans", sans-serif;
+  font-weight: 800;
+  font-variation-settings: "BNCE" 14, "INFM" 0;
+  color: #fff4e0;
+  text-shadow: 0 3px 0 #e2c49c, 0 7px 0 #a0623c, 0 10px 0 #7f4326, 0 18px 30px rgba(20, 38, 36, 0.6);
+}
+#hook em {
+  font-style: normal;
+  color: #ffd15c;
+}

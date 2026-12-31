@@ -1,0 +1,383 @@
+/* The look of the text layer of Hologram: words of pale light in Exo 2 on plates of dark glass with a hairline of cold
+   light round them. Numbers burn white, and what is marked is warm. Where they sit is the stage's, in stage.css. */
+html,
+body {
+  background: #020509;
+}
+.overlay {
+  font-family: "Exo 2", sans-serif;
+  font-weight: 600;
+  color: #dff2fd;
+  --ice: #5cc4f4;
+  --hot: #ffffff;
+  --warm: #ffb669;
+  --wrong: #ff6f78;
+  --glass: rgba(3, 9, 18, 0.82);
+  --hair: rgba(92, 196, 244, 0.6);
+}
+/* Dark behind the captions, so light words read over any part. */
+.shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 600px;
+  background: linear-gradient(rgba(2, 5, 9, 0), rgba(2, 5, 9, 0.86) 24%, rgba(2, 5, 9, 0.9) 60%, rgba(2, 5, 9, 0.5));
+}
+/* A leader: a hairline of light, with a small bright point at the part. */
+.leaders polyline {
+  fill: none;
+  stroke: #9adcf9;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 5px rgba(92, 196, 244, 0.9));
+}
+.leaders circle {
+  fill: #ffffff;
+  stroke: #5cc4f4;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px rgba(92, 196, 244, 0.9));
+}
+.tag {
+  padding: 8px 20px 10px;
+  background: var(--glass);
+  border: 2px solid var(--hair);
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(92, 196, 244, 0.28);
+  font-size: 42px;
+  font-weight: 650;
+  line-height: 1.12;
+  color: #eaf7ff;
+}
+.leaders polyline.imagined {
+  stroke: #ff6f78;
+  stroke-dasharray: 10 8;
+  filter: drop-shadow(0 0 5px rgba(255, 68, 82, 0.8));
+}
+.leaders circle.imagined {
+  stroke: #ff6f78;
+}
+.tag.imagined {
+  border-color: rgba(255, 111, 120, 0.8);
+  box-shadow: 0 0 20px rgba(255, 68, 82, 0.35);
+  color: #ffd9dc;
+}
+.tag .state {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--warm);
+}
+.tag.imagined .state {
+  color: var(--wrong);
+}
+/* Plates. */
+.counter,
+.readout,
+.placed.board,
+.placed.fact,
+.placed.side,
+.placed.scale {
+  background: var(--glass);
+  border: 2px solid var(--hair);
+  border-radius: 14px;
+  box-shadow: 0 0 26px rgba(92, 196, 244, 0.26);
+}
+.counter,
+.readout {
+  padding: 12px 28px 14px;
+}
+.counter .digits,
+.readout .digits {
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--hot);
+  text-shadow: 0 0 20px rgba(92, 196, 244, 0.85);
+}
+.counter .unit,
+.readout .unit {
+  font-size: 36px;
+  line-height: 1.25;
+  color: #a5daf2;
+}
+.counter.imagined,
+.readout.imagined {
+  border-color: rgba(255, 111, 120, 0.8);
+}
+.counter.imagined .digits,
+.readout.imagined .digits {
+  color: var(--wrong);
+}
+/* A measure: a line of light with arrowheads and the size on it. */
+.leaders .measure polygon {
+  fill: #9adcf9;
+}
+.leaders .measure polyline {
+  stroke-width: 2.5;
+}
+.leaders .measure.imagined polyline {
+  stroke: #ff6f78;
+}
+.leaders .measure.imagined polygon {
+  fill: #ff6f78;
+}
+.tag.measured {
+  padding: 6px 18px 8px;
+  font-size: 50px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--hot);
+  text-shadow: 0 0 14px rgba(92, 196, 244, 0.8);
+}
+/* A step number: a round plate with a ring of light. */
+.step {
+  box-sizing: border-box;
+  min-width: 78px;
+  height: 78px;
+  padding: 9px 12px 0;
+  border-radius: 39px;
+  background: var(--glass);
+  border: 3px solid #bfe9fc;
+  box-shadow: 0 0 20px rgba(92, 196, 244, 0.7);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--hot);
+}
+.step.imagined {
+  border-color: #ff6f78;
+}
+/* A big number: white heat with a cold glow. */
+.placed.number .digits {
+  font-size: 210px;
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hot);
+  text-shadow: 0 0 10px rgba(92, 196, 244, 0.8), 0 0 46px rgba(92, 196, 244, 0.75);
+}
+.placed.number .unit {
+  font-size: 76px;
+  margin-left: 16px;
+  font-weight: 700;
+  color: #8fd8f8;
+  text-shadow: 0 0 20px rgba(92, 196, 244, 0.7), 0 0 6px #020509;
+}
+.placed.number .note {
+  font-size: 46px;
+  font-weight: 600;
+  color: #dff2fd;
+  text-shadow: 0 0 6px #020509, 0 0 14px #020509, 0 0 20px rgba(92, 196, 244, 0.5);
+}
+.placed.title .words {
+  font-size: 112px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: #eefaff;
+  text-shadow: 0 0 10px rgba(92, 196, 244, 0.6), 0 0 40px rgba(92, 196, 244, 0.7), 0 0 8px #020509;
+}
+.placed.story .words {
+  display: inline-block;
+  font-size: 58px;
+  font-weight: 650;
+  line-height: 1.18;
+  color: #eaf7ff;
+  text-shadow: 0 0 6px #020509, 0 0 12px #020509, 0 0 26px rgba(92, 196, 244, 0.6);
+}
+.placed .value {
+  color: var(--hot);
+}
+.placed.board {
+  padding: 16px 30px 18px;
+}
+.placed.board .row {
+  font-size: 48px;
+  line-height: 1.28;
+}
+.placed.fact {
+  padding: 16px 28px 20px;
+}
+.placed.fact .name {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.16;
+  color: #8fd8f8;
+}
+.placed.fact .row {
+  font-size: 38px;
+  line-height: 1.32;
+  color: #d5ecf9;
+}
+.placed.side {
+  padding: 12px 26px 16px;
+  line-height: 1.18;
+}
+.placed.side .side-name {
+  font-size: 50px;
+  font-weight: 700;
+}
+.placed.side .side-outcome {
+  font-size: 40px;
+  color: #8fb3c8;
+}
+.placed.side.wins {
+  border-color: #ffb669;
+  box-shadow: 0 0 28px rgba(255, 148, 48, 0.45);
+}
+.placed.side.wins .side-outcome {
+  color: var(--warm);
+}
+/* A scale: a tube of dark glass that fills with warm light. */
+.placed.scale {
+  padding: 14px 28px 24px;
+}
+.placed.scale .digits {
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 1.04;
+  font-variant-numeric: tabular-nums;
+  color: var(--hot);
+  text-shadow: 0 0 20px rgba(92, 196, 244, 0.8);
+}
+.placed.scale .word {
+  font-size: 38px;
+  line-height: 1.25;
+}
+.placed.scale .bar {
+  width: 330px;
+  height: 26px;
+  margin-top: 14px;
+  border: 2px solid var(--hair);
+  border-radius: 13px;
+  background: rgba(92, 196, 244, 0.1);
+}
+.placed.scale .fill {
+  border-radius: 11px;
+  background: #ffb669;
+  box-shadow: 0 0 20px rgba(255, 148, 48, 0.9);
+}
+/* Words printed on parts. */
+.print {
+  font-family: "Exo 2", sans-serif;
+  font-weight: 700;
+  color: #ffffff;
+}
+/* Captions: pale light. The word being said burns white; the words to come wait in dim blue. */
+.line {
+  gap: 4px 17px;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #587b92;
+}
+.line .said {
+  color: #cfeafa;
+}
+.line .on {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(92, 196, 244, 0.95), 0 0 34px rgba(92, 196, 244, 0.85);
+}
+/* Screens and window cards: a window drawn in light on dark glass. */
+.screen {
+  --paper: #030913;
+  --panel: rgba(12, 32, 54, 0.72);
+  --ink: #e2f4fe;
+  --muted: #8cc0da;
+  --accent: #ffb669;
+  --rule: #235a7a;
+  --marker: #5cc4f4;
+  --on-marker: #020509;
+  --edge: #5cc4f4;
+  background: #000000;
+  color: var(--ink);
+  font-family: "Exo 2", sans-serif;
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+}
+.screen .el {
+  color: var(--ink);
+}
+.screen .tone-ink {
+  --tone: var(--ink);
+}
+.screen .tone-accent {
+  --tone: var(--accent);
+  color: var(--accent);
+}
+.screen .tone-muted {
+  --tone: var(--muted);
+  color: var(--muted);
+}
+.screen .tone-paper {
+  --tone: var(--paper);
+  color: var(--paper);
+}
+.screen .fill-accent {
+  background: #ffb669;
+  color: #140a02;
+  border-radius: 12px;
+}
+.screen .fill-ink {
+  background: #dff2fd;
+  color: #03101b;
+  border-radius: 12px;
+}
+.screen .hl {
+  padding: 0 0.16em;
+}
+.screen .text .body { width: 100%; }
+.screen .text.size-display { font-size: 132px; font-weight: 700; line-height: 1; letter-spacing: -0.015em; }
+.screen .text.size-title { font-size: 72px; font-weight: 700; line-height: 1.06; }
+.screen .text.size-body { font-size: 46px; line-height: 1.2; }
+.screen .text.size-note { font-size: 34px; line-height: 1.22; color: var(--muted); }
+.screen .face-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 500; }
+.screen .number .value { width: 100%; white-space: nowrap; font-size: 120px; font-weight: 700; line-height: 0.96; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #ffffff; text-shadow: 0 0 26px rgba(92, 196, 244, 0.7); }
+.screen .number.size-display .value { font-size: 250px; }
+.screen .number.size-title .value { font-size: 176px; }
+.screen .number.size-body .value { font-size: 100px; }
+.screen .number.size-note .value { font-size: 60px; }
+.screen .number.tone-accent .value { color: #ffd2a0; text-shadow: 0 0 30px rgba(255, 148, 48, 0.8); }
+.screen .number .caption { margin-top: 14px; font-size: 52px; font-weight: 600; line-height: 1.15; color: var(--muted); }
+.screen .chart-bars { justify-content: space-evenly; gap: 26px; }
+.screen .chart-bars .bar { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.screen .chart-bars .head { display: flex; justify-content: space-between; align-items: baseline; font-size: 46px; line-height: 1.1; color: var(--muted); }
+.screen .chart-bars .amount { font-size: 56px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.screen .chart-bars .track { height: 46px; border-radius: 8px; background: rgba(92, 196, 244, 0.13); overflow: hidden; }
+.screen .chart-bars .fill { display: block; height: 100%; border-radius: 8px; background: #2f86b4; }
+.screen .chart-bars .accent .name,
+.screen .chart-bars .accent .amount { color: #ffd2a0; }
+.screen .chart-bars .accent .fill { background: #e8761c; }
+.screen .chart-line .plot { position: absolute; left: 0; top: 0; overflow: visible; }
+.screen .chart-line .base { stroke: var(--rule); stroke-width: 4; }
+.screen .chart-line .trace { stroke: #ffb669; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+.screen .chart-line .area { fill: #ff9430; opacity: 0.16; }
+.screen .chart-line .dot { fill: #ffffff; stroke: #ff9430; stroke-width: 5; }
+.screen .chart-line .amount { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 84px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: #ffffff; }
+.screen .chart-line .axis { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 34px; color: var(--muted); }
+.screen .icon svg { width: 100%; height: 100%; stroke: var(--tone, var(--marker)); stroke-width: 2.6; fill: none; }
+.screen .window { background: var(--panel); border: 2px solid var(--marker); border-radius: 18px; }
+.screen .window .bar { height: 70px; gap: 14px; padding: 0 28px; border-bottom: 2px solid var(--rule); font-size: 30px; font-weight: 650; color: var(--marker); }
+.screen .window .bar .light { width: 14px; height: 14px; border-radius: 50%; background: var(--rule); }
+.screen .window .bar .sign { order: 5; width: 34px; height: 34px; margin-left: 14px; stroke: var(--marker); stroke-width: 3; }
+.screen .window .lines { padding: 20px 0 24px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 34px; font-weight: 500; line-height: 56px; }
+.screen .window .row { height: 56px; padding: 0 28px; }
+.screen .window .gutter { width: 54px; color: var(--muted); }
+.screen .window .caret { width: 16px; height: 36px; background: var(--accent); }
+.screen .window .chat { gap: 20px; padding: 26px 30px; font-size: 42px; font-weight: 600; line-height: 1.2; }
+.screen .window .author { font-size: 30px; font-weight: 650; color: var(--muted); }
+.screen .window .bubble { padding: 14px 26px 18px; border: 2px solid var(--rule); border-radius: 24px; background: rgba(16, 44, 70, 0.8); color: var(--ink); }
+.screen .window .side-right .bubble { border-color: var(--marker); background: rgba(38, 104, 142, 0.75); color: #ffffff; }
+.screen .window .bubble.dots i { background: var(--marker); }
+.screen .window .bubble .caret,
+.screen .window .draft .caret { width: 5px; height: 44px; margin: 3px 0 0 3px; background: var(--accent); }
+.screen .window .draft { margin: auto 30px 26px; padding: 8px 12px 8px 28px; border: 2px solid var(--rule); border-radius: 36px; background: rgba(4, 14, 26, 0.9); font-size: 34px; color: var(--muted); }
+.screen .window .draft .send { width: 54px; height: 54px; padding: 11px; border-radius: 50%; background: var(--marker); stroke: var(--on-marker); stroke-width: 4; }
+.screen .cursor .arrow { fill: #ffffff; stroke: #020509; }
+.screen .cursor .name { background: var(--marker); color: var(--on-marker); border-radius: 8px; font-size: 28px; font-weight: 700; }
+.screen.card {
+  background: rgba(3, 9, 18, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 0 0 2px var(--edge), 0 0 34px rgba(92, 196, 244, 0.4);
+}
